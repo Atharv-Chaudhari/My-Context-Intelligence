@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteNav from "../components/SiteNav.astro";
+---
+<BaseLayout title="Architecture — Learning World">
+  <SiteNav />
+  <main class="shell max-w-4xl py-12">
+    <div class="eyebrow mb-3">Built for iteration</div>
+    <h1 class="text-4xl font-extrabold">An expandable foundation.</h1>
+    <p class="mt-5 leading-8 text-slate-400">Keep content, reusable UI and heavyweight interactive experiences separate. Most pages remain static and fast; React islands hydrate only when a feature needs client-side behavior.</p>
+    <div class="mt-10 space-y-4">
+      {[
+        ["Content","src/content/notes/ — MDX documents with validated frontmatter."],
+        ["Pages","src/pages/ — Astro routes and page composition."],
+        ["Components","src/components/ — small reusable React/Astro modules."],
+        ["3D & motion","RunnerScene.tsx is a lightweight React Three Fiber seed. GSAP is installed for future timeline/scroll choreography."],
+        ["Media","public/media/, public/models/, public/textures/ — keep assets organized by type."],
+        ["Experiments","src/pages/lab/ — a sandbox for demos before promoting them into learning notes."]
+      ].map(([title,desc]) => <div class="panel p-5"><h2 class="font-bold">{title}</h2><p class="mt-2 text-sm leading-7 text-slate-400">{desc}</p></div>)}
+    </div>
+    <h2 class="mt-12 text-2xl font-bold">Add a new note</h2>
+    <pre class="mt-4 overflow-auto rounded-xl border border-slate-700 bg-slate-950 p-5 text-xs leading-6 text-sky-200">---
+title: "My new topic"
+description: "What this note teaches."
+category: "Machine Learning"
+level: "Intermediate"
+tags: ["ml", "experiments"]
+---
+
+## Concept
+
+Write your explanation here.</pre>
+    <h2 class="mt-12 text-2xl font-bold">Development commands</h2>
+    <pre class="mt-4 rounded-xl border border-slate-700 bg-slate-950 p-5 text-xs leading-6 text-emerald-200">npm install
+npm run dev
+npm run check
+npm run build
+npm run preview</pre>
+  </main>
+</BaseLayout>

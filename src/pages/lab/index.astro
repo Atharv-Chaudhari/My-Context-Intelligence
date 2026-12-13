@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import CodePlayground from "../../components/CodePlayground";
+import MermaidDiagram from "../../components/MermaidDiagram";
+import MathBlock from "../../components/MathBlock";
+import LiveChart from "../../components/LiveChart";
+import PythonPlayground from "../../components/PythonPlayground";
+const chart = `flowchart TD
+  A[Input data] --> B[Feature engineering]
+  B --> C[Model training]
+  C --> D[Evaluation]
+  D -->|Improve| B
+  D -->|Deploy| E[Model serving]`;
+---
+<BaseLayout title="Interactive Lab — Learning World">
+  <SiteNav />
+  <main class="shell py-12">
+    <div class="eyebrow mb-3">Experimentation workspace</div>
+    <h1 class="text-4xl font-extrabold">Interactive Lab</h1>
+    <p class="mt-4 max-w-2xl leading-8 text-slate-400">A component gallery and safe starting point for code demos, diagrams, equations and future visualizers.</p>
+    <section class="mt-12">
+      <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">01 / Code playground</h2><span class="eyebrow">Monaco editor</span></div>
+      <CodePlayground client:visible />
+    </section>
+    <section class="mt-14">
+      <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">02 / System diagrams</h2><span class="eyebrow">Mermaid</span></div>
+      <MermaidDiagram client:visible chart={chart} />
+    </section>
+    <section class="mt-14">
+      <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">05 / Mathematical notation</h2><span class="eyebrow">KaTeX</span></div>
+      <div class="panel p-6"><MathBlock expression="\\nabla_\\theta J(\\theta)=\\mathbb{E}_{\\pi_\\theta}\\left[\\nabla_\\theta\\log\\pi_\\theta(a|s)\\,G_t\\right]" /></div>
+    </section>
+    <section class="panel mt-14 p-6">
+      <h2 class="text-xl font-bold">06 / Future component slots</h2>
+      <p class="mt-3 text-sm leading-7 text-slate-400">Add React Three Fiber visualizers, Pyodide notebooks, timeline animations, chart components, audio/video players and interactive simulations as independent components under <code>src/components/</code>.</p>
+    </section>
+  </main>
+</BaseLayout>

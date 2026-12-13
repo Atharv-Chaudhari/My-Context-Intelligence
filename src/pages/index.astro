@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import RunnerScene from "../components/RunnerScene";
+---
+<BaseLayout title="Learning World — Explore, build, understand">
+  <SiteNav />
+  <main>
+    <section class="shell relative isolate grid min-h-[620px] items-center overflow-hidden rounded-[30px] border border-slate-700/70 bg-[#0b1423] px-7 py-20 md:px-16">
+      <div class="grid-bg absolute inset-0 -z-10 opacity-60"></div>
+      <div class="absolute inset-0 -z-0 bg-gradient-to-r from-[#0b1423] via-[#0b1423]/90 to-transparent"></div>
+      <div class="absolute inset-0 -z-0"><RunnerScene client:visible /></div>
+      <div class="relative z-10 max-w-2xl">
+        <div class="eyebrow mb-6">A personal universe for learning & building</div>
+        <h1 class="text-5xl font-extrabold leading-[1.08] tracking-tight md:text-7xl">Explore ideas.<br/><span class="text-sky-300">Build understanding.</span></h1>
+        <p class="mt-7 max-w-xl text-base leading-8 text-slate-300">A growing knowledge world for notes, code, experiments, visual explanations, media and everything you discover along the way.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="/library/" class="rounded-full bg-sky-300 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-sky-200">Enter the library ↗</a>
+          <a href="/lab/" class="rounded-full border border-slate-500 px-6 py-3 text-sm font-semibold hover:border-sky-300">Open the lab</a>
+        </div>
+        <div class="mt-12 flex flex-wrap gap-x-7 gap-y-2 font-mono text-[10px] uppercase tracking-widest text-slate-500"><span>01 / Discover</span><span>02 / Experiment</span><span>03 / Connect</span><span>04 / Create</span></div>
+      </div>
+    </section>
+    <section class="shell py-24">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div><div class="eyebrow mb-3">The platform</div><h2 class="text-3xl font-bold md:text-4xl">A toolkit for curious minds.</h2></div>
+        <p class="max-w-md text-sm leading-7 text-slate-400">Start with a simple page. Add richer components only when a topic needs them.</p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        <FeatureCard number="01" tag="CONTENT" title="Knowledge library" description="Organize MDX notes, tutorials, images, video embeds, references and learning paths." href="/library/" />
+        <FeatureCard number="02" tag="EXPERIMENT" title="Interactive lab" description="Prototype code, diagrams and visual explanations in reusable React islands." href="/lab/" />
+        <FeatureCard number="03" tag="SYSTEM" title="Grow by modules" description="A clean architecture for adding new content types and experiences over time." href="/about/" />
+      </div>
+    </section>
+    <section class="shell pb-24">
+      <div class="panel grid gap-8 p-7 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+        <div><div class="eyebrow mb-3">Start small, expand freely</div><h2 class="text-2xl font-bold">Your next idea has a place here.</h2><p class="mt-2 max-w-xl text-sm leading-7 text-slate-400">Add a note, embed a diagram, build a visualizer, or create an entirely new section without rebuilding the foundation.</p></div>
+        <a href="/about/" class="rounded-full border border-slate-600 px-5 py-3 text-center text-sm hover:border-sky-300">See how to extend it ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell border-t border-slate-800 py-8 text-xs text-slate-500">LEARNING.WORLD <span class="float-right">Built to keep growing.</span></footer>
+</BaseLayout>

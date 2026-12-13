@@ -1,0 +1,55 @@
+---
+title: "First principles: build your knowledge graph"
+description: "A starter note showing the MDX content workflow and component composition."
+category: "Learning systems"
+level: "Beginner"
+tags: ["meta-learning", "notes"]
+---
+import CodePlayground from "../../components/CodePlayground";
+import MermaidDiagram from "../../components/MermaidDiagram";
+import MathBlock from "../../components/MathBlock";
+import LiveChart from "../../components/LiveChart";
+import PythonPlayground from "../../components/PythonPlayground";
+
+## Welcome to your learning library
+
+This page is an **MDX document**. Write normal Markdown, then import interactive React components wherever they add value.
+
+### A simple learning loop
+
+1. Capture the question.
+2. Explain the concept in your own words.
+3. Test the explanation with code or a diagram.
+4. Link it to related concepts.
+5. Revisit and improve it.
+
+<MermaidDiagram client:visible chart={`flowchart LR
+  Q[Question] --> N[Note]
+  N --> C[Code experiment]
+  C --> V[Visual explanation]
+  V --> R[Review and connect]
+  R --> N`} />
+
+### Add runnable examples
+
+<CodePlayground client:visible />
+
+> The included JavaScript runner is a local starter demo, not a secure multi-tenant execution service. Read `SECURITY.md` before expanding it.
+
+### Add a live graph\n\n<LiveChart client:visible title="Explore a sine wave" />\n\n### Run Python in the note\n\n<PythonPlayground client:visible />\n\n### Add mathematics
+
+<MathBlock expression="Q(s,a) \\leftarrow Q(s,a) + \\alpha\\left[r + \\gamma \\max_{a'}Q(s',a') - Q(s,a)\\right]" />
+
+### Add media
+
+Use ordinary Markdown for images:
+
+```md
+![Describe the image](/media/your-diagram.webp)
+```
+
+For video, use a responsive iframe embed from a trusted provider, or build a dedicated video component. Keep large media in `public/media/` or external object storage as your library grows.
+
+### Keep notes connected
+
+Add tags in the frontmatter and link related notes with relative or absolute site links. Later, you can add backlinks, full-text search, progress tracking and a graph view without changing the content format.
