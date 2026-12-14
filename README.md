@@ -80,3 +80,24 @@ This is a **base version**, not a fully implemented production platform. The exi
 The archive has not been dependency-installed or build-tested in this environment. Run `npm install`, `npm run check` and `npm run build` locally before deployment. Do not treat the presence of a deployment workflow as proof that Cloudflare credentials or account configuration are ready.
 
 Read `BASE-START-HERE.md`, `docs/ARCHITECTURE.md`, `docs/DEPLOY-CLOUDFLARE.md` and `SECURITY.md` before deploying.
+
+
+## GitHub Pages (optional parallel deployment)
+
+The repository includes `.github/workflows/deploy-github-pages.yml`. In GitHub, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Do not use “Deploy from a branch”: that invokes Jekyll against the Astro source tree and can report YAML front-matter errors for `.astro` files. The Pages workflow builds Astro into `dist/` with the repository base path `/My-Context-Intelligence/`.
+
+## Cloudflare deployment diagnostics
+
+The Cloudflare workflow builds and validates the site before running `npx wrangler deploy --log-level debug` directly. This prints the underlying Wrangler error instead of only the wrapper action's generic `npx` exit code. Set the GitHub Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+
+## Deployment targets
+
+This project supports two static deployment targets from the same source:
+
+- **Cloudflare Workers (Git integration):** in Workers & Pages → your Worker → Settings → Builds, set the root directory to `/`, the build command to `npm run build`, and the deploy command to `npx wrangler deploy`. Cloudflare must build before running Wrangler so that `./dist` exists.
+- **GitHub Pages:** set Repository Settings → Pages → Source to **GitHub Actions** (not Deploy from a branch). The `deploy-github-pages.yml` workflow builds with `DEPLOY_TARGET=github-pages` and publishes `dist/` as a Pages artifact.
+
+GitHub Pages uses the project base path `/My-Context-Intelligence/`; Cloudflare uses `/`. Internal navigation and public asset references should use `import.meta.env.BASE_URL`.
+
+The optional `.github/workflows/deploy-cloudflare.yml` is manual-dispatch only. Do not run it when using Cloudflare's native Git integration; that integration is the normal Cloudflare deployment owner.

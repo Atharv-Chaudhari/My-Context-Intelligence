@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteNav from "../../components/SiteNav.astro";
 import { getCollection, render } from "astro:content";
+const base = import.meta.env.BASE_URL;
 export async function getStaticPaths() {
   const notes = await getCollection("notes");
   return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
@@ -12,7 +13,7 @@ const { Content } = await render(note);
 <BaseLayout title={`${note.data.title} — My Context Intelligence`} description={note.data.description}>
   <SiteNav />
   <main class="shell max-w-4xl py-12">
-    <a href="/library/" class="text-sm text-sky-300">← Library</a>
+    <a href={`${base}library/`} class="text-sm text-sky-300">← Library</a>
     <div class="eyebrow mt-10">{note.data.category} · {note.data.level}</div>
     <h1 class="mt-3 text-4xl font-extrabold">{note.data.title}</h1>
     <p class="mt-4 text-slate-400">{note.data.description}</p>

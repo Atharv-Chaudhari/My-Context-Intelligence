@@ -36,16 +36,24 @@ This page is an **MDX document**. Write normal Markdown, then import interactive
 
 > The included JavaScript runner is a local starter demo, not a secure multi-tenant execution service. Read `SECURITY.md` before expanding it.
 
-### Add a live graph\n\n<LiveChart client:only="react" title="Explore a sine wave" />\n\n### Run Python in the note\n\n<PythonPlayground client:only="react" />\n\n### Add mathematics
+### Add a live graph
 
-<MathBlock expression="Q(s,a) \\leftarrow Q(s,a) + \\alpha\\left[r + \\gamma \\max_{a'}Q(s',a') - Q(s,a)\\right]" />
+<LiveChart client:only="react" title="Explore a sine wave" />
+
+### Run Python in the note
+
+<PythonPlayground client:only="react" />
+
+### Add mathematics
+
+<MathBlock client:only="react" expression="Q(s,a) \\leftarrow Q(s,a) + \\alpha\\left[r + \\gamma \\max_{a'}Q(s',a') - Q(s,a)\\right]" />
 
 ### Add media
 
 Use ordinary Markdown for images:
 
 ```md
-![Describe the image](/media/your-diagram.webp)
+<img src={`${import.meta.env.BASE_URL}media/your-diagram.webp`} alt="Describe the image" />
 ```
 
 For video, use a responsive iframe embed from a trusted provider, or build a dedicated video component. Keep large media in `public/media/` or external object storage as your library grows.

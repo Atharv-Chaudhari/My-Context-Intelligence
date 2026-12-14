@@ -56,3 +56,10 @@ Official guide: https://docs.astro.build/en/guides/deploy/cloudflare/
 - JavaScript execution is intended for trusted personal snippets. Do not execute untrusted code in the main application context.
 - Docker, unrestricted shell, GPU training and distributed workloads need a separate execution service.
 - No authentication, database, cloud note sync or private-content authorization is configured in this base.
+
+
+### GitHub Pages is a separate build target
+
+If also deploying to GitHub Pages, set **Settings → Pages → Source → GitHub Actions**. Do not select branch-based Jekyll publishing. The dedicated workflow builds with `DEPLOY_TARGET=github-pages`, while Cloudflare builds at the root path.
+
+The Cloudflare workflow invokes Wrangler directly with debug logging. If deployment fails, inspect the Wrangler error above the exit code; common causes include an invalid API token, missing account ID, insufficient token permissions, or a Worker-name conflict.

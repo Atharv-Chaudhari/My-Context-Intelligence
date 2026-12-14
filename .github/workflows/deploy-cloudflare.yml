@@ -1,8 +1,8 @@
 name: Deploy to Cloudflare Workers
 
+# Optional manual fallback only. Normal Cloudflare deployment is handled by
+# Cloudflare Workers Builds connected to this GitHub repository.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,25 +12,24 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout SHA-256 compatible source
+      - name: Checkout SHA-256 repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Install dependencies
         run: npm install
       - name: Validate Astro project
         run: npm run check
-      - name: Build static site
+      - name: Build for Cloudflare
         run: npm run build
-      - name: Confirm Cloudflare output exists
-        run: test -d dist
-      - name: Deploy static assets to Cloudflare Workers
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
+      - name: Verify build output
+        run: test -f dist/index.html
+      - name: Deploy with Wrangler (debug output enabled)
+        run: npx wrangler deploy --log-level debug
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
