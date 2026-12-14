@@ -60,6 +60,20 @@ Official guide: https://docs.astro.build/en/guides/deploy/cloudflare/
 
 ### GitHub Pages is a separate build target
 
-If also deploying to GitHub Pages, set **Settings → Pages → Source → GitHub Actions**. Do not select branch-based Jekyll publishing. The dedicated workflow builds with `DEPLOY_TARGET=github-pages`, while Cloudflare builds at the root path.
+If also publishing the GitHub Pages landing page, set **Settings → Pages → Source → GitHub Actions**. Do not select branch-based Jekyll publishing. The Pages workflow publishes only the standalone `github-pages/` landing page; it does not run the Astro build.
 
 The Cloudflare workflow invokes Wrangler directly with debug logging. If deployment fails, inspect the Wrangler error above the exit code; common causes include an invalid API token, missing account ID, insufficient token permissions, or a Worker-name conflict.
+
+
+## Cloudflare Workers Builds (Git integration)
+
+The Cloudflare dashboard build configuration must build Astro before Wrangler deploys the static assets. Use these settings:
+
+- Root directory: `/`
+- Production branch: `main`
+- Build command: `bun run build`
+- Deploy command: `npx wrangler deploy`
+
+`bun run build` runs `astro check && astro build` and creates `dist/`. `wrangler.jsonc` points Workers Static Assets at `./dist`; do not change that directory to a source folder. If Cloudflare runs only `npx wrangler deploy` without the build command, deployment fails because `dist/` has not been generated.
+
+GitHub Pages is a separate landing page under `github-pages/`; it is not a second Astro deployment. The Cloudflare app remains served from the Worker/custom domain.
