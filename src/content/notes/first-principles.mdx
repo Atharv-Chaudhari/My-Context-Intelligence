@@ -23,7 +23,7 @@ This page is an **MDX document**. Write normal Markdown, then import interactive
 4. Link it to related concepts.
 5. Revisit and improve it.
 
-<MermaidDiagram client:visible chart={`flowchart LR
+<MermaidDiagram client:only="react" chart={`flowchart LR
   Q[Question] --> N[Note]
   N --> C[Code experiment]
   C --> V[Visual explanation]
@@ -32,11 +32,11 @@ This page is an **MDX document**. Write normal Markdown, then import interactive
 
 ### Add runnable examples
 
-<CodePlayground client:visible />
+<CodePlayground client:only="react" />
 
 > The included JavaScript runner is a local starter demo, not a secure multi-tenant execution service. Read `SECURITY.md` before expanding it.
 
-### Add a live graph\n\n<LiveChart client:visible title="Explore a sine wave" />\n\n### Run Python in the note\n\n<PythonPlayground client:visible />\n\n### Add mathematics
+### Add a live graph\n\n<LiveChart client:only="react" title="Explore a sine wave" />\n\n### Run Python in the note\n\n<PythonPlayground client:only="react" />\n\n### Add mathematics
 
 <MathBlock expression="Q(s,a) \\leftarrow Q(s,a) + \\alpha\\left[r + \\gamma \\max_{a'}Q(s',a') - Q(s,a)\\right]" />
 

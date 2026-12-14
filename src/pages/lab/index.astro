@@ -21,11 +21,11 @@ const chart = `flowchart TD
     <p class="mt-4 max-w-2xl leading-8 text-slate-400">A component gallery and safe starting point for code demos, diagrams, equations and future visualizers.</p>
     <section class="mt-12">
       <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">01 / Code playground</h2><span class="eyebrow">Monaco editor</span></div>
-      <CodePlayground client:visible />
+      <CodePlayground client:only="react" />
     </section>
     <section class="mt-14">
       <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">02 / System diagrams</h2><span class="eyebrow">Mermaid</span></div>
-      <MermaidDiagram client:visible chart={chart} />
+      <MermaidDiagram client:only="react" chart={chart} />
     </section>
     <section class="mt-14">
       <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">05 / Mathematical notation</h2><span class="eyebrow">KaTeX</span></div>
