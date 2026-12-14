@@ -24,3 +24,7 @@ See `README.md`, `docs/ARCHITECTURE.md`, `docs/DEPLOY-CLOUDFLARE.md` and `SECURI
 ## Honest implementation status
 
 The base includes working component implementations in source, but it has not been dependency-installed or build-tested in this generated archive. Treat the first local `npm install` + `npm run check` + `npm run build` as the validation gate before deployment. Authentication, private content, persistent cloud storage, remote execution, GPU jobs and AI provider integrations are extension points, not completed services.
+
+
+### Deployment fix in this revision
+Wrangler now runs `npm run build` before deployment through `wrangler.jsonc`. GitHub Actions no longer assumes a lockfile exists, so the initial workflow uses `npm install`. Commit the generated `package-lock.json` after your first install for reproducible future builds.

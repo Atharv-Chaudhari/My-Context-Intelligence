@@ -16,10 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - run: npm install
       - run: npm run check
-      - run: npm run build
       - name: Deploy static assets to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
