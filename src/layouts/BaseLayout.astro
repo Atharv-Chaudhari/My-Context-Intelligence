@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-const { title = "Learning World", description = "An expandable personal learning universe." } = Astro.props;
+const { title = "My Context Intelligence", description = "An expandable personal engineering knowledge workspace." } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -8,7 +8,11 @@ const { title = "Learning World", description = "An expandable personal learning
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#080d18" />
+    <meta name="theme-color" content="#070c16" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <title>{title}</title>
   </head>
   <body>

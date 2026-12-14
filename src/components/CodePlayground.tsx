@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Editor from "@monaco-editor/react";
 
-const starter = `// A tiny interactive starting point\nconst topics = ["Machine Learning", "Agentic AI", "Data Engineering"];\n\nconsole.log("Learning World is ready!");\ntopics.forEach((topic, index) => {\n  console.log(index + 1, topic);\n});`;
+const starter = `// A tiny interactive starting point\nconst topics = ["Machine Learning", "Agentic AI", "Data Engineering"];\n\nconsole.log("My Context Intelligence is ready!");\ntopics.forEach((topic, index) => {\n  console.log(index + 1, topic);\n});`;
 
 export default function CodePlayground() {
   const [code, setCode] = useState(starter);

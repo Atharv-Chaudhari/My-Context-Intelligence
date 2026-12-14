@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 const { note } = Astro.props;
 const { Content } = await render(note);
 ---
-<BaseLayout title={`${note.data.title} — Learning World`} description={note.data.description}>
+<BaseLayout title={`${note.data.title} — My Context Intelligence`} description={note.data.description}>
   <SiteNav />
   <main class="shell max-w-4xl py-12">
     <a href="/library/" class="text-sm text-sky-300">← Library</a>

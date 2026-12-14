@@ -2,7 +2,7 @@
 
 An extensible personal engineering knowledge workspace: technical notes, executable examples, browser-based code runners, interactive visualizations and immersive 3D experiments.
 
-This base is built with **Astro + React + MDX** and configured for **Cloudflare Workers Static Assets**. GitHub remains the source-control and CI/CD home; Cloudflare serves the deployed application.
+This base is built with **Astro + React + MDX** and configured for **Cloudflare Workers Static Assets**. GitHub remains the source-control and CI/CD home; Cloudflare serves the deployed application. The GitHub workflows use `actions/checkout@v7`, which supports SHA-256 Git repositories.
 
 ## Quick start
 
@@ -16,6 +16,8 @@ npm run dev
 Open the local URL printed by Astro (usually `http://localhost:4321`).
 
 ## Validate and build
+
+The workflows currently use `npm install` so the repository can build even before a lockfile is committed. After your first successful local install, commit `package-lock.json` and you can switch the workflows to `npm ci` for reproducible installs.
 
 ```bash
 npm run check

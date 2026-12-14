@@ -1,7 +1,7 @@
 ---
 const { number, title, description, href, tag } = Astro.props;
 ---
-<a href={href} class="panel group block p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:shadow-glow">
+<a href={href} class="panel feature-card group block p-6 transition duration-300">
   <div class="mb-8 flex items-center justify-between">
     <span class="eyebrow">{number} / {tag}</span><span class="text-slate-500 transition group-hover:translate-x-1 group-hover:text-sky-200">↗</span>
   </div>

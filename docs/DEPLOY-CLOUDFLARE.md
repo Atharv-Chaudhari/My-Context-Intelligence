@@ -36,7 +36,9 @@ In GitHub repository Settings → Secrets and variables → Actions, add:
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
 
-Push to `main`. The workflow validates, builds and deploys the `dist/` directory.
+Push to `main`. The workflow uses `actions/checkout@v7` (required for this repository’s SHA-256 Git object format), installs dependencies with `npm install`, validates Astro, builds the site, verifies that `dist/` exists, and deploys it. The build step must complete before Wrangler deploys because `wrangler.jsonc` points to `./dist`.
+
+The repository currently has no committed `package-lock.json`, so CI uses `npm install` and does not enable setup-node dependency caching. After running `npm install` locally and committing the generated lockfile, you can change CI to `npm ci` and enable npm caching.
 
 ## 4. Custom domain
 
@@ -54,22 +56,3 @@ Official guide: https://docs.astro.build/en/guides/deploy/cloudflare/
 - JavaScript execution is intended for trusted personal snippets. Do not execute untrusted code in the main application context.
 - Docker, unrestricted shell, GPU training and distributed workloads need a separate execution service.
 - No authentication, database, cloud note sync or private-content authorization is configured in this base.
-
-
-## Build-before-deploy safeguard
-
-The Wrangler configuration now includes `build.command: npm run build`. This makes a direct `npx wrangler deploy` run the Astro production build before Wrangler uploads `./dist`. The same build step is therefore not duplicated in the GitHub Actions deploy workflow. The `npm run deploy` script delegates to Wrangler and uses this configured build command.
-
-The supplied baseline did not include a `package-lock.json`, so the GitHub workflows use `npm install` rather than `npm ci`. After the first successful install, commit the generated `package-lock.json`; you can then switch the workflows to `npm ci` and enable npm caching for reproducible CI installs.
-
-## Cloudflare dashboard settings
-
-If deploying through Cloudflare Workers Builds, use:
-
-- Build command: `npm install && npm run build` (or `npm run build` when dependencies are installed by the build environment).
-- Deploy command: `npx wrangler deploy`.
-- Production branch: `main`.
-
-Do not configure the deploy command as only `npx wrangler deploy` while omitting the build step unless Wrangler is reading this repository's `build.command` configuration. This archive includes that safeguard.
-
-For GitHub Actions deployment, configure repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Ensure the token has permission to deploy Workers. The workflow checks out the branch tip, installs dependencies, runs `astro check`, and deploys via Wrangler.
