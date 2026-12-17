@@ -1,0 +1,83 @@
+---
+title: Dijkstra's Shortest Path
+description: Trace the greedy single-source shortest-path algorithm, inspect distance
+  relaxation and understand why negative edge weights invalidate its guarantee.
+category: Algorithms
+subtopic: Graphs & Networks
+model: dijkstra
+level: Intermediate
+tags:
+- graphs
+- greedy
+- priority queue
+- shortest path
+estimatedMinutes: 18
+related:
+- dijkstra-shortest-path
+- graph-algorithms
+- graph-traversal-and-pathfinding
+featured: true
+draft: false
+learningObjectives:
+- Trace distance relaxation and vertex finalization.
+- Explain why all edge weights must be non-negative.
+prerequisites:
+- Weighted graphs
+- Greedy algorithms and priority queues
+missions:
+- Select a source vertex and follow the smallest tentative distance.
+- Inspect an edge relaxation that improves a neighbor distance.
+- Trace the predecessor chain to the final shortest path.
+- Explain why a negative edge invalidates the greedy guarantee.
+questions:
+- q: Dijkstra is correct when edge weights are…
+  options:
+  - All non-negative
+  - All negative
+  - Only zero
+  - Arbitrary signed values
+  answer: 0
+  why: Non-negative weights ensure a settled minimum distance cannot later improve.
+- q: What does relaxation test?
+  options:
+  - Whether d[u] + w(u,v) improves d[v]
+  - Whether a vertex has even degree
+  - Whether the graph is acyclic
+  - Whether the queue is empty
+  answer: 0
+  why: Relaxation updates a neighbor when a shorter path is found.
+- q: With a binary heap, a common complexity is…
+  options:
+  - O(V²)
+  - O((V+E) log V)
+  - O(E²)
+  - O(1)
+  answer: 1
+  why: Heap operations across edge relaxations give the familiar sparse-graph bound.
+references:
+- Cormen et al., Introduction to Algorithms, 4th ed., Single-Source Shortest Paths.
+---
+
+## Problem definition
+
+Given a weighted graph with non-negative edge weights and a source vertex, compute the minimum path cost from the source to every reachable vertex.
+
+## Greedy invariant
+
+At each iteration, the unsettled vertex with the smallest tentative distance is extracted. Because all edge weights are non-negative, no path through an unsettled vertex can later reduce this settled distance.
+
+## Edge relaxation
+
+For an edge \((u,v,w)\), test whether \(d[u]+w<d[v]\). If so, update the tentative distance and predecessor for \(v\).
+
+## Complexity
+
+With a binary min-heap, the common bound is \(O((V+E)\log V)\). An array-based implementation is \(O(V^2)\), which can be competitive for dense graphs. The adjacency representation and priority-queue implementation affect the precise bound.
+
+## Failure condition
+
+Negative edge weights invalidate the greedy finalization argument. Use Bellman–Ford when negative weights are permitted (and detect reachable negative cycles when required).
+
+## Further investigation
+
+Compare a binary heap with an array-based priority queue, inspect stale queue entries in lazy-deletion implementations, and relate the all-unit-weight case to breadth-first search.

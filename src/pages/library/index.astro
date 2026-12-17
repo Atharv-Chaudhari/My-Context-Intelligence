@@ -16,6 +16,7 @@ const categories = [...new Set(notes.map((note) => note.data.category))].sort((a
     </div>
     <div id="noNotes" class="no-notes" hidden>No notes match that search. Try another topic or tag.</div>
     <div class="lab-intro-grid"><div class="lab-feature"><div class="feature-icon">⌘</div><h3>Learn by doing</h3><p>Move from a note into a runnable experiment. Change parameters, inspect output and build intuition through interaction.</p><a href="/lab/" style="display:inline-block;margin-top:10px;color:var(--accent);font-size:10px">Enter the playground ↗</a></div><div class="lab-feature"><div class="feature-icon">✳</div><h3>Grow the library</h3><p>Add a new MDX file inside <code>src/content/notes/</code>. Use frontmatter for its title, category, level and tags.</p><a href="/about/" style="display:inline-block;margin-top:10px;color:var(--accent);font-size:10px">See the content structure ↗</a></div></div>
+    <div class="atlas-detail-footer"><a href="/resources/">Open courses, lessons & resources ↗</a><a href="/challenges/">Browse authored challenges ↗</a><a href="/files/">Manage personal files ↗</a></div>
   </main>
   <script>
     const input = document.querySelector<HTMLInputElement>('#noteSearch');

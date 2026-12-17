@@ -1,0 +1,77 @@
+---
+title: Probability Distribution Studio
+description: Change distribution parameters and inspect expected values, spread and
+  samples.
+subtopic: Probability & Statistics
+category: Mathematics
+model: probability
+level: Intermediate
+tags:
+- interactive
+- visualization
+- engineering
+estimatedMinutes: 10
+related: []
+featured: false
+draft: false
+learningObjectives:
+- Explain the core mechanism of Probability Distribution Studio.
+- Interpret the model state and reason about its main trade-offs.
+prerequisites:
+- Probability & Statistics fundamentals
+missions:
+- Inspect the initial state of Probability Distribution Studio.
+- Change one parameter and predict the outcome before advancing.
+- Record at least two state transitions and explain what changed.
+- Identify one simplifying assumption and one real-world limitation.
+questions:
+- q: What is the central idea behind Probability Distribution Studio?
+  options:
+  - 'The binomial distribution models the number of successes in n independent Bernoulli
+    trials with fixed success '
+  - Ignore input conditions and inspect only the final output
+  - Assume every implementation has constant cost
+  - Treat every model as a production-grade system
+  answer: 0
+  why: The correct explanation follows the underlying mechanism described in the model
+    guide.
+- q: What makes an interactive experiment useful?
+  options:
+  - Change multiple variables without recording them
+  - Compare a prediction with a controlled observation
+  - Ignore initial conditions
+  - Only inspect a final screenshot
+  answer: 1
+  why: Controlled observations make cause and effect easier to reason about.
+- q: What should be checked before applying a model to a real system?
+  options:
+  - Its assumptions and limitations
+  - Only its colours
+  - Only the animation speed
+  - Nothing beyond the title
+  answer: 0
+  why: A teaching model simplifies reality; its assumptions define what conclusions
+    are valid.
+references: []
+---
+
+## Section 1 — Interactive model overview
+The binomial distribution models the number of successes in n independent Bernoulli trials with fixed success probability p.
+
+## Section 2 — The idea, step by step
+P(X=k)=C(n,k)p^k(1−p)^(n−k). Its expectation is np and variance is np(1−p). The distribution is discrete over integer counts.
+
+## Section 3 — Mathematical or algorithmic analysis
+P(X=k)=C(n,k)p^k(1−p)^(n−k). Its expectation is np and variance is np(1−p). The distribution is discrete over integer counts.
+
+## Section 4 — Controls and experiment protocol
+Change n and p and inspect how probability mass shifts. Compare the mode with the expected value.
+
+## Section 5 — Common misconceptions and implementation errors
+The model assumes independence and constant success probability. Sampling without replacement from a small population may require a hypergeometric model.
+
+## Section 6 — FAQ
+Does the mean need to be an integer? No; it is a long-run average.
+
+## Section 7 — References and further reading
+Add the exact textbooks, specifications, research papers or official documentation used to validate this model before publishing a production-facing explanation.

@@ -1,0 +1,6 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";import SiteNav from "../../components/SiteNav.astro";import {getCollection,render} from "astro:content";
+export async function getStaticPaths(){const projects=await getCollection('projects',({data})=>!data.draft);return projects.map(project=>({params:{slug:project.id},props:{project}}))}
+const {project}=Astro.props;const {Content}=await render(project);
+---
+<BaseLayout title={`${project.data.title} — MCI Project`} description={project.data.description}><SiteNav/><main class="learning-page"><a class="back-link" href="/projects/">← PROJECT STUDIO</a><div class="learning-kicker" style="margin-top:25px">{project.data.category} / {project.data.status}</div><h1>{project.data.title}</h1><p class="article-intro">{project.data.description}</p><article class="prose-learning"><Content/></article></main></BaseLayout>

@@ -1,0 +1,47 @@
+---
+title: "Operating Systems Knowledge Check"
+description: "Test core understanding of scheduling, virtual memory, concurrency and filesystem behaviour."
+type: "quiz"
+category: "Operating Systems"
+level: "Intermediate"
+tags: [operating-systems, quiz, assessment]
+questions:
+  - q: "Why does an operating system use virtual memory?"
+    options:
+      - "To give processes an isolated virtual address space and manage physical memory mappings."
+      - "To guarantee every memory access is cache-resident."
+      - "To remove the need for page tables."
+      - "To make all processes share one address space."
+    answer: 0
+    why: "Virtual memory provides address-space abstraction, protection and flexible mapping to physical frames or backing storage."
+  - q: "What is a race condition?"
+    options:
+      - "A result depends on the timing or interleaving of concurrent operations."
+      - "A process always finishes before another starts."
+      - "A disk sector is read twice."
+      - "A scheduler uses round robin."
+    answer: 0
+    why: "A race occurs when unsynchronized interleavings affect the observed result."
+  - q: "What is the main trade-off of a very small time quantum in round-robin scheduling?"
+    options:
+      - "More context-switch overhead."
+      - "No preemption."
+      - "No waiting time."
+      - "All CPU bursts become identical."
+    answer: 0
+    why: "A smaller quantum can improve responsiveness but increases context-switch frequency."
+  - q: "What does a page fault indicate?"
+    options:
+      - "A referenced virtual page is not currently mapped as a valid resident page for the access."
+      - "The CPU cache is full."
+      - "A process has used all file descriptors."
+      - "The scheduler has no runnable process."
+    answer: 0
+    why: "The memory-management unit traps so the operating system can validate and resolve the mapping or reject the access."
+estimatedMinutes: 8
+related: [operating-systems, virtual-memory-paging, cpu-scheduling, concurrency-and-threads]
+draft: false
+---
+
+## How to use this check
+Answer before opening the explanations in your notes. For every incorrect response, explain the misconception in your own words and identify the mechanism that resolves it.

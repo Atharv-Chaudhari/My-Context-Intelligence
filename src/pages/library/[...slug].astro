@@ -22,5 +22,9 @@ const { Content } = await render(note);
     <article class="prose-learning mt-10 max-w-none"><Content /></article>
     {note.data.related.length > 0 && <section class="note-outline"><h2>Related concepts</h2><div class="related-note-links">{note.data.related.map((slug) => <a href={`/library/${slug}/`}>{slug.replaceAll("-", " ")} ↗</a>)}</div></section>}
     <div class="panel" style="margin-top:50px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap"><div><div class="learning-kicker">TAKE IT FURTHER</div><h2 style="font:600 18px 'Space Grotesk';margin:8px 0">Turn this concept into an experiment.</h2><p style="font-size:11px;color:var(--muted);margin:0">Open the playground and test an idea with code.</p></div><a class="learning-open" href="/lab/">Open playground ↗</a></div>
+    <div class="atlas-detail-footer"><a href="/library/">← All knowledge notes</a><a href="/simulations/">Explore interactive models ↗</a><a href="/practice/">Practise the concept ↗</a></div>
   </main>
+  <script define:vars={{title:note.data.title,href:`/library/${note.id}/`,category:note.data.category}} is:inline>
+  try{const key='mci-recent-items';const old=JSON.parse(localStorage.getItem(key)||'[]');const next=[{title,href,kind:'GUIDE',category},...old.filter(x=>x.href!==href)].slice(0,8);localStorage.setItem(key,JSON.stringify(next))}catch{}
+  </script>
 </BaseLayout>

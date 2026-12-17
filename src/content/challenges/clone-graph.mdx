@@ -1,0 +1,61 @@
+---
+title: Clone Graph
+description: Return a deep copy of a connected undirected graph given a reference
+  to one node.
+topic: Graphs
+difficulty: Medium
+language: javascript
+tags:
+- graphs
+companies: []
+estimatedMinutes: 25
+starterCode: "function cloneGraph(node) {\n  // Map original nodes to their copies.\n\
+  }"
+examples:
+- input: adjList = [[2,4],[1,3],[2,4],[1,3]]
+  output: '[[2,4],[1,3],[2,4],[1,3]]'
+- input: adjList = [[]]
+  output: '[[]]'
+constraints:
+- Number of nodes is between 0 and 100.
+- Node values are unique.
+hints:
+- Use a map from original node identity to cloned node identity.
+- Create a clone before recursively exploring neighbors to break cycles.
+related: []
+draft: false
+---
+
+## Problem statement
+Return a deep copy of a connected undirected graph given a reference to one node.
+
+## Input and output format
+Implement the function signature in the starter code. Return the required result; do not print it unless the problem statement explicitly requests output.
+
+## Examples
+
+**Example 1**
+
+- Input: `adjList = [[2,4],[1,3],[2,4],[1,3]]`
+- Output: `[[2,4],[1,3],[2,4],[1,3]]`
+
+**Example 2**
+
+- Input: `adjList = [[]]`
+- Output: `[[]]`
+
+## Constraints
+- Number of nodes is between 0 and 100.
+- Node values are unique.
+
+## Approach and invariants
+- Use a map from original node identity to cloned node identity.
+- Create a clone before recursively exploring neighbors to break cycles.
+
+## Complexity target
+State the expected time and auxiliary-space complexity for your chosen approach. Explain the data structure or invariant that achieves it.
+
+## Follow-up questions
+- What changes for the largest valid input?
+- Which edge cases are easy to overlook?
+- Can the solution be improved in memory usage or constant factors?

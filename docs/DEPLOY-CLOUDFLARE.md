@@ -41,7 +41,7 @@ Check the GitHub Actions run for the build and deployment URL. The first deploym
 
 This repository uses GitHub Actions + Wrangler as the single automatic deployment path. If Cloudflare Workers Builds Git integration is also configured to deploy on every push, disable its automatic production deployment (or disconnect that build trigger) to avoid two systems deploying the same Worker concurrently. Keep the Worker and its domain in Cloudflare.
 
-GitHub Pages is separate: it publishes only the static entry/landing page from `github-pages/` using its own workflow. It does not build or host the Astro application.
+There is exactly one repository deployment workflow: `.github/workflows/deploy-cloudflare.yml`. No GitHub Pages or separate CI workflow is included.
 
 ## Local commands
 
@@ -62,7 +62,7 @@ npx wrangler deploy
 
 ## Git repository object format (SHA-256)
 
-This repository uses Git's SHA-256 object format (sometimes mistakenly called "RSA-256"; RSA is a separate public-key cryptography algorithm). The GitHub Actions workflows use `actions/checkout@v7` with shallow checkout (`fetch-depth: 1`) and print `git rev-parse --show-object-format=storage` so the runner's actual checkout format is visible in the logs. Do not downgrade the checkout action or convert the repository format as a deployment workaround.
+This repository uses Git's SHA-256 object format (sometimes mistakenly called "RSA-256"; RSA is a separate public-key cryptography algorithm). The GitHub Actions workflow uses `actions/checkout@v7` with shallow checkout (`fetch-depth: 1`) and print `git rev-parse --show-object-format=storage` so the runner's actual checkout format is visible in the logs. Do not downgrade the checkout action or convert the repository format as a deployment workaround.
 
 ## Automatic deployment trigger
 

@@ -1,0 +1,56 @@
+---
+title: "Queue Stability & Capacity Planning"
+description: "Adjust arrival and service rates to see utilization, stability and expected time change in an M/M/1 queue."
+category: "Systems"
+subtopic: "Performance Engineering"
+model: "queueing"
+level: "Intermediate"
+tags: [interactive, engineering, systems]
+learningObjectives:
+  - "Understand the key state variables and transitions."
+  - "Change parameters and interpret the resulting behaviour."
+  - "Identify assumptions and practical limitations."
+prerequisites: []
+missions:
+  - "Increase arrival rate toward service capacity."
+  - "Observe what happens when arrival rate reaches or exceeds service rate."
+  - "Explain why high utilization increases waiting time."
+questions:
+  - q: "When is an M/M/1 queue stable?"
+    options:
+      - "When arrival rate is lower than service rate."
+      - "When both rates are zero."
+      - "When arrival rate exceeds service rate."
+      - "When the queue has exactly one job."
+    answer: 0
+    why: "For the basic M/M/1 model, stability requires λ < μ; as utilization approaches one, expected waiting time grows sharply."
+references: []
+estimatedMinutes: 12
+related: []
+featured: false
+draft: false
+---
+
+## 1. The engineering question
+Adjust arrival and service rates to see utilization, stability and expected time change in an M/M/1 queue.
+
+## 2. Mental model
+Describe the core abstraction, the state maintained by the system and the events that change that state. Identify what is observable and what is hidden.
+
+## 3. Experiment procedure
+1. Record the initial configuration.
+2. Change one control at a time and predict the outcome.
+3. Advance the model and compare the observed state with the prediction.
+4. Repeat with an edge case or a stressed configuration.
+
+## 4. Interpreting the result
+Explain the mechanism behind the observed behaviour. Connect the output to the relevant invariant, equation or algorithmic property rather than treating the visualization as a black box.
+
+## 5. Production connection
+Discuss where this mechanism appears in real software and infrastructure. Consider throughput, latency, memory, failure handling, concurrency and operational trade-offs where relevant.
+
+## 6. Assumptions and limitations
+This is a deliberately simplified teaching model. It does not replace production benchmarks or protocol conformance testing. Real implementations may include additional state, scheduling effects, concurrency, failure modes and hardware-specific behaviour.
+
+## 7. Further investigation
+Change an input beyond the default range, construct a counterexample, and explain which assumption becomes important first.

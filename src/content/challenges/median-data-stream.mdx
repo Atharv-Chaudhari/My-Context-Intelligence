@@ -1,0 +1,55 @@
+---
+title: Find Median from Data Stream
+description: Design a data structure that supports adding numbers and returning the
+  median of all numbers seen so far.
+topic: Heaps
+difficulty: Hard
+language: javascript
+tags:
+- heaps
+companies: []
+estimatedMinutes: 40
+starterCode: "class MedianFinder {\n  constructor() {}\n  addNum(num) {}\n  findMedian()\
+  \ {}\n}"
+examples:
+- input: addNum(1), addNum(2), findMedian(), addNum(3), findMedian()
+  output: '[1.5,2]'
+constraints:
+- -10⁵ ≤ num ≤ 10⁵
+- At most 5 × 10⁴ calls are made.
+hints:
+- Maintain a max-heap for the lower half and a min-heap for the upper half.
+- Keep heap sizes balanced and ensure every lower-half value is no greater than every
+  upper-half value.
+related: []
+draft: false
+---
+
+## Problem statement
+Design a data structure that supports adding numbers and returning the median of all numbers seen so far.
+
+## Input and output format
+Implement the function signature in the starter code. Return the required result; do not print it unless the problem statement explicitly requests output.
+
+## Examples
+
+**Example 1**
+
+- Input: `addNum(1), addNum(2), findMedian(), addNum(3), findMedian()`
+- Output: `[1.5,2]`
+
+## Constraints
+- -10⁵ ≤ num ≤ 10⁵
+- At most 5 × 10⁴ calls are made.
+
+## Approach and invariants
+- Maintain a max-heap for the lower half and a min-heap for the upper half.
+- Keep heap sizes balanced and ensure every lower-half value is no greater than every upper-half value.
+
+## Complexity target
+State the expected time and auxiliary-space complexity for your chosen approach. Explain the data structure or invariant that achieves it.
+
+## Follow-up questions
+- What changes for the largest valid input?
+- Which edge cases are easy to overlook?
+- Can the solution be improved in memory usage or constant factors?

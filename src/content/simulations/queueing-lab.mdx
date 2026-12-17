@@ -1,0 +1,75 @@
+---
+title: Queueing & Service Systems
+description: Explore arrivals, service rates, waiting time and queue stability.
+subtopic: Performance & Queueing
+category: Systems
+model: queueing
+level: Intermediate
+tags:
+- interactive
+- visualization
+- engineering
+estimatedMinutes: 10
+related: []
+featured: false
+draft: false
+learningObjectives:
+- Explain the core mechanism of Queueing & Service Systems.
+- Interpret the model state and reason about its main trade-offs.
+prerequisites:
+- Performance & Queueing fundamentals
+missions:
+- Inspect the initial state of Queueing & Service Systems.
+- Change one parameter and predict the outcome before advancing.
+- Record at least two state transitions and explain what changed.
+- Identify one simplifying assumption and one real-world limitation.
+questions:
+- q: What is the central idea behind Queueing & Service Systems?
+  options:
+  - An M/M/1 queue models Poisson arrivals, exponential service times and one server.
+  - Ignore input conditions and inspect only the final output
+  - Assume every implementation has constant cost
+  - Treat every model as a production-grade system
+  answer: 0
+  why: The correct explanation follows the underlying mechanism described in the model
+    guide.
+- q: What makes an interactive experiment useful?
+  options:
+  - Change multiple variables without recording them
+  - Compare a prediction with a controlled observation
+  - Ignore initial conditions
+  - Only inspect a final screenshot
+  answer: 1
+  why: Controlled observations make cause and effect easier to reason about.
+- q: What should be checked before applying a model to a real system?
+  options:
+  - Its assumptions and limitations
+  - Only its colours
+  - Only the animation speed
+  - Nothing beyond the title
+  answer: 0
+  why: A teaching model simplifies reality; its assumptions define what conclusions
+    are valid.
+references: []
+---
+
+## Section 1 — Interactive model overview
+An M/M/1 queue models Poisson arrivals, exponential service times and one server.
+
+## Section 2 — The idea, step by step
+Utilization is ρ=λ/μ and stability requires λ<μ. Mean system time is W=1/(μ−λ); waiting time rises sharply as utilization approaches one.
+
+## Section 3 — Mathematical or algorithmic analysis
+Utilization is ρ=λ/μ and stability requires λ<μ. Mean system time is W=1/(μ−λ); waiting time rises sharply as utilization approaches one.
+
+## Section 4 — Controls and experiment protocol
+Change arrival and service rates. Approach the stability boundary from below and observe the expected time increase.
+
+## Section 5 — Common misconceptions and implementation errors
+Stable does not mean fast. Burstiness, service-time variance, finite buffers, priorities and retries affect real systems.
+
+## Section 6 — FAQ
+What is Little’s Law? L=λW relates average population, throughput and average time in a stable system.
+
+## Section 7 — References and further reading
+Add the exact textbooks, specifications, research papers or official documentation used to validate this model before publishing a production-facing explanation.

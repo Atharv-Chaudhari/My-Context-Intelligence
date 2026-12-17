@@ -1,0 +1,61 @@
+---
+title: Word Ladder
+description: Find the length of the shortest transformation sequence from beginWord
+  to endWord, changing one letter at a time with every intermediate word in the dictionary.
+topic: Graphs & BFS
+difficulty: Hard
+language: javascript
+tags:
+- graphs-&-bfs
+companies: []
+estimatedMinutes: 40
+starterCode: "function ladderLength(beginWord, endWord, wordList) {\n  // BFS over\
+  \ word transformations.\n}"
+examples:
+- input: beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]
+  output: '5'
+- input: beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log"]
+  output: '0'
+constraints:
+- 1 ≤ beginWord.length ≤ 10
+- All words have equal length.
+hints:
+- Treat each word as a graph vertex and one-letter transformations as edges.
+- BFS finds the shortest number of edges in an unweighted graph.
+related: []
+draft: false
+---
+
+## Problem statement
+Find the length of the shortest transformation sequence from beginWord to endWord, changing one letter at a time with every intermediate word in the dictionary.
+
+## Input and output format
+Implement the function signature in the starter code. Return the required result; do not print it unless the problem statement explicitly requests output.
+
+## Examples
+
+**Example 1**
+
+- Input: `beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]`
+- Output: `5`
+
+**Example 2**
+
+- Input: `beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log"]`
+- Output: `0`
+
+## Constraints
+- 1 ≤ beginWord.length ≤ 10
+- All words have equal length.
+
+## Approach and invariants
+- Treat each word as a graph vertex and one-letter transformations as edges.
+- BFS finds the shortest number of edges in an unweighted graph.
+
+## Complexity target
+State the expected time and auxiliary-space complexity for your chosen approach. Explain the data structure or invariant that achieves it.
+
+## Follow-up questions
+- What changes for the largest valid input?
+- Which edge cases are easy to overlook?
+- Can the solution be improved in memory usage or constant factors?

@@ -1,0 +1,76 @@
+---
+title: Neural Network Signal Flow
+description: Trace inputs through weighted connections, activations and outputs.
+subtopic: Neural Networks
+category: Artificial Intelligence
+model: neural
+level: Intermediate
+tags:
+- interactive
+- visualization
+- engineering
+estimatedMinutes: 10
+related: []
+featured: false
+draft: false
+learningObjectives:
+- Explain the core mechanism of Neural Network Signal Flow.
+- Interpret the model state and reason about its main trade-offs.
+prerequisites:
+- Neural Networks fundamentals
+missions:
+- Inspect the initial state of Neural Network Signal Flow.
+- Change one parameter and predict the outcome before advancing.
+- Record at least two state transitions and explain what changed.
+- Identify one simplifying assumption and one real-world limitation.
+questions:
+- q: What is the central idea behind Neural Network Signal Flow?
+  options:
+  - A single neuron combines inputs with weights, adds a bias and applies an activation
+    function.
+  - Ignore input conditions and inspect only the final output
+  - Assume every implementation has constant cost
+  - Treat every model as a production-grade system
+  answer: 0
+  why: The correct explanation follows the underlying mechanism described in the model
+    guide.
+- q: What makes an interactive experiment useful?
+  options:
+  - Change multiple variables without recording them
+  - Compare a prediction with a controlled observation
+  - Ignore initial conditions
+  - Only inspect a final screenshot
+  answer: 1
+  why: Controlled observations make cause and effect easier to reason about.
+- q: What should be checked before applying a model to a real system?
+  options:
+  - Its assumptions and limitations
+  - Only its colours
+  - Only the animation speed
+  - Nothing beyond the title
+  answer: 0
+  why: A teaching model simplifies reality; its assumptions define what conclusions
+    are valid.
+references: []
+---
+
+## Section 1 — Interactive model overview
+A single neuron combines inputs with weights, adds a bias and applies an activation function.
+
+## Section 2 — The idea, step by step
+The affine stage computes z=wx+b. ReLU, sigmoid and tanh introduce nonlinear behaviour. Without nonlinear activations, stacked affine layers collapse to one affine transformation.
+
+## Section 3 — Mathematical or algorithmic analysis
+The affine stage computes z=wx+b. ReLU, sigmoid and tanh introduce nonlinear behaviour. Without nonlinear activations, stacked affine layers collapse to one affine transformation.
+
+## Section 4 — Controls and experiment protocol
+Change input, weight, bias and activation. Compare pre-activation z with the final output.
+
+## Section 5 — Common misconceptions and implementation errors
+A single-neuron forward pass is not training. Saturating activations can have small gradients at extreme inputs; bias shifts the activation threshold.
+
+## Section 6 — FAQ
+Why are nonlinear activations essential? They let a network represent nonlinear functions.
+
+## Section 7 — References and further reading
+Add the exact textbooks, specifications, research papers or official documentation used to validate this model before publishing a production-facing explanation.

@@ -1,0 +1,61 @@
+---
+title: Top K Frequent Elements
+description: Return the k most frequent elements. The answer may be returned in any
+  order.
+topic: Heaps & Hashing
+difficulty: Medium
+language: javascript
+tags:
+- heaps-&-hashing
+companies: []
+estimatedMinutes: 25
+starterCode: "function topKFrequent(nums, k) {\n  // Frequency map + heap or bucket\
+  \ sort.\n}"
+examples:
+- input: nums = [1,1,1,2,2,3], k = 2
+  output: '[1,2]'
+- input: nums = [1], k = 1
+  output: '[1]'
+constraints:
+- 1 ≤ nums.length ≤ 10⁵
+- k is between 1 and the number of unique values.
+hints:
+- Count frequencies first.
+- Use a min-heap of size k or bucket values by frequency.
+related: []
+draft: false
+---
+
+## Problem statement
+Return the k most frequent elements. The answer may be returned in any order.
+
+## Input and output format
+Implement the function signature in the starter code. Return the required result; do not print it unless the problem statement explicitly requests output.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1,1,1,2,2,3], k = 2`
+- Output: `[1,2]`
+
+**Example 2**
+
+- Input: `nums = [1], k = 1`
+- Output: `[1]`
+
+## Constraints
+- 1 ≤ nums.length ≤ 10⁵
+- k is between 1 and the number of unique values.
+
+## Approach and invariants
+- Count frequencies first.
+- Use a min-heap of size k or bucket values by frequency.
+
+## Complexity target
+State the expected time and auxiliary-space complexity for your chosen approach. Explain the data structure or invariant that achieves it.
+
+## Follow-up questions
+- What changes for the largest valid input?
+- Which edge cases are easy to overlook?
+- Can the solution be improved in memory usage or constant factors?

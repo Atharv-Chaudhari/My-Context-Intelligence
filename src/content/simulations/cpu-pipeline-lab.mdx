@@ -1,0 +1,77 @@
+---
+title: CPU Instruction Pipeline
+description: Follow instruction stages and understand pipeline overlap, stalls and
+  throughput.
+subtopic: Computer Architecture
+category: Systems
+model: pipeline
+level: Intermediate
+tags:
+- interactive
+- visualization
+- engineering
+estimatedMinutes: 10
+related: []
+featured: true
+draft: false
+learningObjectives:
+- Explain the core mechanism of CPU Instruction Pipeline.
+- Interpret the model state and reason about its main trade-offs.
+prerequisites:
+- Computer Architecture fundamentals
+missions:
+- Inspect the initial state of CPU Instruction Pipeline.
+- Change one parameter and predict the outcome before advancing.
+- Record at least two state transitions and explain what changed.
+- Identify one simplifying assumption and one real-world limitation.
+questions:
+- q: What is the central idea behind CPU Instruction Pipeline?
+  options:
+  - A simplified five-stage in-order pipeline overlaps fetch, decode, execute, memory
+    access and write-back across
+  - Ignore input conditions and inspect only the final output
+  - Assume every implementation has constant cost
+  - Treat every model as a production-grade system
+  answer: 0
+  why: The correct explanation follows the underlying mechanism described in the model
+    guide.
+- q: What makes an interactive experiment useful?
+  options:
+  - Change multiple variables without recording them
+  - Compare a prediction with a controlled observation
+  - Ignore initial conditions
+  - Only inspect a final screenshot
+  answer: 1
+  why: Controlled observations make cause and effect easier to reason about.
+- q: What should be checked before applying a model to a real system?
+  options:
+  - Its assumptions and limitations
+  - Only its colours
+  - Only the animation speed
+  - Nothing beyond the title
+  answer: 0
+  why: A teaching model simplifies reality; its assumptions define what conclusions
+    are valid.
+references: []
+---
+
+## Section 1 — Interactive model overview
+A simplified five-stage in-order pipeline overlaps fetch, decode, execute, memory access and write-back across multiple instructions.
+
+## Section 2 — The idea, step by step
+Pipelining improves throughput by overlapping stages. It does not necessarily reduce the latency of one instruction. Structural, data and control hazards introduce stalls or bubbles.
+
+## Section 3 — Mathematical or algorithmic analysis
+Pipelining improves throughput by overlapping stages. It does not necessarily reduce the latency of one instruction. Structural, data and control hazards introduce stalls or bubbles.
+
+## Section 4 — Controls and experiment protocol
+Advance clock cycles and observe how instructions occupy different stages. Identify the fill and drain phases.
+
+## Section 5 — Common misconceptions and implementation errors
+Unequal stage delays limit the clock period. Forwarding resolves some data hazards but not every dependency; branch misprediction may flush work.
+
+## Section 6 — FAQ
+Why use pipeline registers? They preserve intermediate state at clock boundaries so each stage can work on a different instruction.
+
+## Section 7 — References and further reading
+Add the exact textbooks, specifications, research papers or official documentation used to validate this model before publishing a production-facing explanation.

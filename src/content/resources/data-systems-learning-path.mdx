@@ -1,0 +1,27 @@
+---
+title: "Data Systems Learning Path"
+description: "A structured route through storage, query processing, transactions, distributed data and production reliability."
+type: "course"
+category: "Data Engineering"
+level: "Advanced"
+tags: [data-engineering, databases, distributed-systems]
+estimatedMinutes: 90
+related: [database-indexes, database-transactions-isolation, distributed-systems, data-engineering]
+draft: false
+---
+
+## Course outcomes
+By the end, explain how data moves from ingestion to storage and serving, reason about transaction guarantees, and evaluate reliability and performance trade-offs.
+
+## Modules
+1. **Data foundations:** row/column formats, schemas, serialization and partitioning.
+2. **Query execution:** indexes, scans, joins, statistics and query plans.
+3. **Transactions:** ACID, isolation anomalies, MVCC and concurrency control.
+4. **Distributed data:** replication, partitioning, consistency and consensus.
+5. **Production engineering:** observability, backfills, idempotency, data quality and cost.
+
+## Assessment plan
+For each module, write one mechanism explanation, solve one design scenario and record a measurable trade-off. Finish with a pipeline design that includes failure recovery and data contracts.
+
+## Capstone
+Design a batch-plus-streaming architecture for event data. Include schema evolution, deduplication, late events, storage layout, serving latency and recovery from partial failure.

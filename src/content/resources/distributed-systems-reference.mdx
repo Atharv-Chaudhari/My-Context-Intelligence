@@ -1,0 +1,30 @@
+---
+title: "Distributed Systems Reference Map"
+description: "A compact guide to failure models, replication, partitioning, consensus, consistency and operational design."
+type: "reference"
+category: "Distributed Systems"
+level: "Advanced"
+tags: [distributed-systems, consistency, reliability]
+author: "MCI technical reference"
+estimatedMinutes: 15
+related: [distributed-systems, cryptography, tcp-ip-and-routing]
+draft: false
+---
+
+## Core building blocks
+
+- **Failure model:** crash-stop, crash-recovery, omission and Byzantine assumptions.
+- **Replication:** copies state to improve availability and read throughput; requires a consistency strategy.
+- **Partitioning:** distributes ownership and load; introduces routing and rebalancing concerns.
+- **Consensus:** lets nodes agree on an ordered decision under stated timing and failure assumptions.
+- **Consistency model:** defines which histories and reads are permitted.
+
+## Design questions
+1. What is the source of truth for each piece of state?
+2. What happens during a network partition?
+3. How are retries made idempotent?
+4. How does the system detect and recover from stale replicas?
+5. What is the user-visible consistency guarantee?
+
+## Operational signals
+Track request latency distributions, replication lag, quorum failures, retry rates, queue depth, saturation and recovery time. Averages alone can hide tail behaviour.

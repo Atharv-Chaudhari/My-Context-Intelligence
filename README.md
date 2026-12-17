@@ -1,62 +1,77 @@
-# My Context Intelligence
+# My Context Intelligence (MCI)
 
-MCI is a personal engineering learning environment: a spatial knowledge map, a technical notes library, and a hands-on playground for code and visual experiments.
+MCI is a personal engineering atlas: a SciSim-inspired, subject-first learning environment that combines interactive simulations, deep technical notes, coding practice, reusable learning assets, a 3D concept map, engineering workbench and personal file vault. It borrows the useful learning flow of a simulation catalogue — browse a domain, open a focused model, manipulate it, inspect the explanation and check understanding — while keeping MCI's engineering-focused content and tools.
 
-## Experience map
+## Product areas
 
-- **Workspace (`/`)** — an interactive React Three Fiber knowledge graph. Orbit the scene, select a domain, inspect its learning threads, search domains, and jump into notes or experiments. Light and dark themes are supported and remembered locally.
-- **Notes (`/library/`)** — MDX-based technical notes with category, level and tags. Each note links back into the playground.
-- **Playground (`/lab/`)** — 3D concept studio, algorithm visualizers, CPU pipeline, virtual-memory paging, CPU scheduling, TCP handshake, Monaco multi-language workbench, worker-backed Pyodide Python execution, Mermaid diagrams, KaTeX mathematics and live charts.
-- **Architecture (`/about/`)** — content and component structure plus local development commands.
+- **Discover (`/`)** — subject-first homepage, global search, domain cards, featured models, recent-item continuation and links into every workspace.
+- **Subjects (`/subjects/<slug>/`)** — grouped topic sections joining simulations and technical notes.
+- **Simulations (`/simulations/`)** — searchable catalogue with category, subtopic, level and sort controls; 21 interactive models span algorithms, systems, databases, networks, AI and mathematics.
+- **Simulation detail (`/simulations/<slug>/`)** — interactive model, model guide, objectives, prerequisites, guided missions, quiz, references and related concepts. Sorting, Dijkstra and systems models have dedicated visualizers.
+- **Knowledge library (`/library/`)** — 49 MDX technical notes with search and subject filters.
+- **Coding practice (`/practice/`)** — 16 starter DSA problems, topic paths, difficulty filters, hints, examples, constraints, Monaco editor, sample test runner and browser-local solved progress. This is not a remote online judge or leaderboard.
+- **Authored challenge library (`/challenges/`)** — separate MDX-backed challenge collection with reusable frontmatter, examples, constraints, hints and starter code.
+- **Resources (`/resources/`)** — one reusable content collection for lessons, courses, cheatsheets, videos, datasets, diagrams, flashcards, snippets, worksheets, quizzes, articles and references; five starter assets are included.
+- **Concept constellation (`/explore/`)** — interactive subject graph spanning models and notes.
+- **Engineering workbench (`/lab/`)** — Monaco editors, JavaScript/TypeScript worker, Python/Pyodide notebook, 3D concept and systems labs, Mermaid, KaTeX and live charts.
+- **Files (`/files/`)** — nested folders, text editing, templates, uploads, rename, delete, download, full JSON backup and restore (including binary files). Storage is local to the current browser using IndexedDB; it is not cloud sync or direct GitHub editing.
+- **Projects (`/projects/`)** — project records using a generic MDX template.
+- **Educators (`/educators/`)** — lesson structure and print-friendly teaching workflow.
+- **Request (`/request/`)** — downloadable request for a future note, model or problem.
+- **Spatial workspace (`/workspace/`)** — original 3D knowledge graph remains available as a separate view.
 
-## Deployment roles
-
-- **Cloudflare Workers Static Assets:** hosts the complete Astro application and its interactive experiences.
-- **GitHub Pages:** hosts only the separate public introduction/entry page in `github-pages/`; it links to the Cloudflare application.
-
-## Automatic Cloudflare deployment
-
-GitHub Actions deploys the application to Cloudflare Workers on every push to `main`. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets. Follow `docs/DEPLOY-CLOUDFLARE.md`. The `Build and deploy MCI to Cloudflare Workers` workflow reports the Git object format, installs dependencies, runs `npm run build` (which includes Astro type-checking), verifies `dist/index.html`, and deploys with Wrangler. There is no separate Validate/CI workflow. Keep Cloudflare Dashboard Git builds disabled to avoid duplicate deployments.
-
-## GitHub Pages
-
-1. Set repository Pages source to **GitHub Actions**.
-2. Set the actual Cloudflare application URL in `github-pages/app-config.js`.
-3. Push changes to `main`; the Pages workflow publishes only `github-pages/`.
-
-## Local development
+## Add new content from templates
 
 ```bash
-bun install
-bun run dev
-bun run check
-bun run build
+node scripts/new-content.mjs note distributed-tracing
+node scripts/new-content.mjs simulation consensus-protocol
+node scripts/new-content.mjs challenge sliding-window-maximum
+node scripts/new-content.mjs project local-first-search
+node scripts/new-content.mjs lesson distributed-consensus
+node scripts/new-content.mjs course systems-engineering
+node scripts/new-content.mjs cheatsheet sql-window-functions
+node scripts/new-content.mjs video transformer-walkthrough
+node scripts/new-content.mjs dataset clickstream-events
+node scripts/new-content.mjs diagram agent-runtime-flow
+node scripts/new-content.mjs flashcards operating-systems
+node scripts/new-content.mjs snippet retry-with-backoff
+node scripts/new-content.mjs worksheet tcp-investigation
+node scripts/new-content.mjs quiz operating-systems-check
+node scripts/new-content.mjs component raft-state-machine
 ```
 
-## Computer-science curriculum
+The generated MDX files start as drafts. Complete the frontmatter and body, then set `draft: false` to publish. For a new interactive component, import it into the simulation detail or lab page and add the model mapping. See `docs/FILE-STRUCTURE-INVENTORY.md` for the complete add / modify / delete map.
 
-The library includes 49 MDX notes across algorithms, mathematics, operating systems, architecture, networks, databases, distributed systems, compilers, security, AI/ML, robotics, graphics, quantum computing and more. The lab adds manipulable systems models rather than treating diagrams as substitutes for execution. See `docs/COMPUTER-SCIENCE-CURRICULUM.md` for coverage and authoring standards.
+## Architecture
 
-## Add a note
+- Astro 5 content collections and static routes
+- React 19 for interactive components
+- React Three Fiber / Three.js for 3D models
+- Monaco for code editing
+- Pyodide WebAssembly in a browser Worker for Python
+- D3 and ECharts for visualization utilities
+- IndexedDB for the browser-local file vault and practice progress
+- Cloudflare Workers static assets for deployment
 
-Copy `NOTE-TEMPLATE.mdx` into `src/content/notes/` and adapt its sections and metadata. The template includes learning objectives, prerequisites, reading time, related-note slugs and a linked experiment. See `docs/CONTENT-AUTHORING.md` for the full content model. A minimal frontmatter example is:
+## Deployment
 
-```yaml
----
-title: "A new technical concept"
-description: "What this note explains."
-category: "Machine Learning"
-level: "Intermediate"
-tags: ["ml", "systems", "experiments"]
----
+Cloudflare Workers hosts the full application. Exactly one GitHub Actions workflow builds and deploys it to Cloudflare. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets and follow `docs/DEPLOY-CLOUDFLARE.md`. Keep Cloudflare dashboard Git builds disabled if GitHub Actions performs deployment. The workflow preserves compatibility with the repository's SHA-256 Git object format.
 
-## The core idea
+## Runtime, privacy and safety
 
-Explain the mechanism, add examples, and connect it to related topics.
+- JavaScript and TypeScript execute in a Worker to keep the UI responsive. A Worker is not a security sandbox; do not run untrusted code.
+- Python uses a pinned Pyodide runtime loaded from jsDelivr on first use and needs a network connection for that first load.
+- HTML/CSS previews use a sandboxed iframe.
+- Java, C, C++, Go, Rust, SQL and Bash require a trusted compiler endpoint configured by the user in the workbench.
+- `/files/` stores data in the browser profile only. Use its full backup/restore function when moving browsers. It does not upload to Cloudflare or sync to other devices.
+- Large 3D models, videos and datasets should live in object storage/R2 and be referenced from content records rather than inflating Git with arbitrary gigabytes.
+
+## Commands
+
+```bash
+npm install
+npm run dev
+npm run check
+npm run build
+npm run inventory
 ```
-
-## Important runtime notes
-
-- JavaScript and TypeScript examples execute inside a dedicated browser Worker with a short time limit; a Worker protects UI responsiveness, not against malicious code or network access. HTML/CSS use a sandboxed preview. This is a learning playground, not a server-side execution service.
-- Python runs in a dedicated Web Worker using Pyodide WebAssembly. The worker is served from public/workers/ and loads the pinned runtime from jsDelivr on first use. It captures stdout/stderr, exposes runtime status, and has a 20-second watchdog. The first load requires internet access.
-- Keep large 3D models and media under `public/models/`, `public/textures/` and `public/media/` and load them only in the components that need them.

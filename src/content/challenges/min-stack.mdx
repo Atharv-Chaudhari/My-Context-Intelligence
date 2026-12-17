@@ -1,0 +1,54 @@
+---
+title: Min Stack
+description: Design a stack supporting push, pop, top and retrieving the minimum element
+  in constant time.
+topic: Stack
+difficulty: Medium
+language: javascript
+tags:
+- stack
+companies: []
+estimatedMinutes: 25
+starterCode: "class MinStack {\n  constructor() {}\n  push(val) {}\n  pop() {}\n \
+  \ top() {}\n  getMin() {}\n}"
+examples:
+- input: push(-2), push(0), push(-3), getMin(), pop(), top(), getMin()
+  output: '[-3,0,-2]'
+constraints:
+- Methods are called at most 3 × 10⁴ times.
+- Values fit in signed 32-bit integers.
+hints:
+- Store the minimum seen at each depth or maintain a second stack of minima.
+- The minimum structure must be updated consistently when values are removed.
+related: []
+draft: false
+---
+
+## Problem statement
+Design a stack supporting push, pop, top and retrieving the minimum element in constant time.
+
+## Input and output format
+Implement the function signature in the starter code. Return the required result; do not print it unless the problem statement explicitly requests output.
+
+## Examples
+
+**Example 1**
+
+- Input: `push(-2), push(0), push(-3), getMin(), pop(), top(), getMin()`
+- Output: `[-3,0,-2]`
+
+## Constraints
+- Methods are called at most 3 × 10⁴ times.
+- Values fit in signed 32-bit integers.
+
+## Approach and invariants
+- Store the minimum seen at each depth or maintain a second stack of minima.
+- The minimum structure must be updated consistently when values are removed.
+
+## Complexity target
+State the expected time and auxiliary-space complexity for your chosen approach. Explain the data structure or invariant that achieves it.
+
+## Follow-up questions
+- What changes for the largest valid input?
+- Which edge cases are easy to overlook?
+- Can the solution be improved in memory usage or constant factors?

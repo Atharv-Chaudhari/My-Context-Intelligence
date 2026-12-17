@@ -1,37 +1,43 @@
-# My Context Intelligence — Workspace Edition
+# My Context Intelligence — replacement and deployment guide
 
-This archive updates the MCI frontend into an interactive engineering learning environment:
+This archive contains the complete Astro + React MCI engineering atlas. It keeps one deployment workflow only: GitHub Actions builds the static site and deploys it to Cloudflare Workers with Wrangler.
 
-- 3D spatial knowledge map with selectable domains and orbit controls.
-- Shared, persistent light/dark appearance.
-- MDX technical notes library with search.
-- Monaco JavaScript workbench with browser Worker execution.
-- Pyodide Python playground, Mermaid diagrams, KaTeX and interactive ECharts.
-- Step-through Dijkstra graph, Java inheritance class hierarchy and live activation-function curve experiments.
-- Structured MDX authoring metadata: objectives, prerequisites, estimated reading time, related notes and experiment links.
-- GitHub Actions + Wrangler automatic Cloudflare deployment on pushes to `main`.
-- Responsive layouts for desktop, tablet and mobile.
-
-## Before replacing your repository
+## Replace the repository contents
 
 1. Back up your current repository or create a branch.
-2. Extract the archive into the repository root (the ZIP contents are already at project root).
-3. Review any personal notes, media, models or custom files that were added after the source archive. Merge those into the updated project before pushing.
-4. Install dependencies and run the validation commands below.
-
-## Commands
+2. Extract the ZIP at the repository root, replacing the old project files. Keep the existing `.git/` directory; it is not part of the ZIP.
+3. Preserve any personal assets or notes you added after the archive was prepared, and merge them into `src/content/` or `public/`.
+4. Run the commands below before pushing.
 
 ```bash
-bun install
-bun run dev
-bun run check
-bun run build
+npm install
+npm run check
+npm run build
+npm run inventory
 ```
 
-Add the GitHub Actions repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Pushes to `main` then run the Wrangler deployment workflow. Optionally set the Actions variable `MCI_SITE_URL` to the public Cloudflare URL. Disable Cloudflare Workers Builds automatic Git deployment if you use the GitHub Actions workflow, so only one system deploys the Worker. GitHub Pages remains a separate landing page; set its Cloudflare destination in `github-pages/app-config.js`.
+## Cloudflare deployment
 
-## Validation note
+Add these GitHub Actions repository secrets:
 
-The new TSX component passed a TypeScript transpilation syntax check. A full Astro type-check and production build could not be completed in this environment because dependency installation timed out. Run `bun install`, `bun run check` and `bun run build` locally or let the GitHub Actions workflow run before deploying.
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
 
-Authentication, private content, cloud note sync, remote execution, GPU jobs and AI provider integrations are not included as completed services. See `NOTE-TEMPLATE.mdx` and `docs/CONTENT-AUTHORING.md` before adding a large note collection.
+Optionally add the repository variable `MCI_SITE_URL` with the canonical public URL. Pushes to `main` run `.github/workflows/deploy-cloudflare.yml`. This is the only workflow in the archive. Disable Cloudflare dashboard Git-based automatic builds if GitHub Actions is your deployment controller, to avoid duplicate deployments.
+
+The checkout action is kept compatible with the repository's SHA-256 Git object format. Do not convert the repository to SHA-1 as a deployment workaround.
+
+## Important storage distinction
+
+`/files/` is a browser-local IndexedDB vault. It can create folders, edit files, import assets, apply templates, rename/delete/download and backup/restore binary files. It does not write to GitHub, publish pages or synchronize between browsers. To publish content, use `node scripts/new-content.mjs <type> <slug>` and commit the generated file under `src/content/`.
+
+## Runtime limitations
+
+- JavaScript and TypeScript run in a browser Worker for UI responsiveness; this is not a hardened security sandbox.
+- Python runs through Pyodide in a browser Worker and requires a network connection for its first runtime download.
+- HTML/CSS preview runs in a sandboxed iframe.
+- Java, C, C++, Go, Rust, SQL and Bash require a compiler endpoint you explicitly configure.
+- The practice arena runs JavaScript sample tests locally; it is not a hidden-test judge or global leaderboard.
+- Large media, 3D models and datasets should be stored in object storage/R2 and referenced by URL rather than added as arbitrary gigabytes to Git.
+
+See `README.md`, `docs/FILE-STRUCTURE-INVENTORY.md`, `docs/CONTENT-AUTHORING.md` and `docs/DEPLOY-CLOUDFLARE.md` for the complete map and operating details.

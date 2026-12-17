@@ -1,11 +1,14 @@
-<header class="learning-nav">
-  <a class="learning-brand" href="/"><span class="brand-cube">M</span><span><b>MY CONTEXT <i>INTELLIGENCE</i></b><small>ENGINEERING KNOWLEDGE ENVIRONMENT</small></span></a>
-  <nav aria-label="Workspace navigation"><a href="/">Workspace</a><a href="/library/">Notes library</a><a href="/lab/">Playground</a><a href="/about/">Architecture</a></nav>
-  <div class="learning-nav-actions"><button id="learningTheme" type="button" aria-label="Toggle light and dark theme">☼ <span>Theme</span></button><a class="learning-open" href="/">↗ <span>Workspace</span></a></div>
+<header class="portal-nav">
+  <a class="portal-brand" href="/" aria-label="My Context Intelligence home"><span class="portal-mark">MCI</span><span><b>My Context Intelligence</b><small>INTERACTIVE ENGINEERING ATLAS</small></span></a>
+  <nav class="portal-nav-links" aria-label="Primary navigation">
+    <a href="/subjects/computer-science/">Computer Science</a><a href="/subjects/artificial-intelligence/">AI & ML</a><a href="/subjects/mathematics/">Mathematics</a><a href="/subjects/data-systems/">Data Systems</a>
+    <details class="portal-more"><summary>Explore <span>⌄</span></summary><div class="portal-more-menu"><a href="/simulations/">All simulations</a><a href="/library/">Knowledge library</a><a href="/practice/">Coding practice</a><a href="/challenges/">Challenge library</a><a href="/resources/">Resources & assets</a><a href="/explore/">Concept constellation</a><a href="/lab/">Engineering workbench</a><a href="/projects/">Projects</a><a href="/educators/">Educator studio</a><a href="/request/">Request a topic</a></div></details>
+  </nav>
+  <div class="portal-nav-actions"><a class="portal-files-link" href="/files/">▤ Files</a><button id="learningTheme" type="button" aria-label="Toggle theme">☼</button><button class="portal-menu-toggle" id="portalMenuToggle" aria-label="Open navigation" aria-expanded="false">☰</button></div>
 </header>
 <script is:inline>
-  const themeButton = document.getElementById('learningTheme');
-  const syncTheme = () => { const light = document.documentElement.dataset.theme === 'light'; if (themeButton) themeButton.innerHTML = `${light ? '☾' : '☼'} <span>${light ? 'Dark' : 'Light'}</span>`; };
-  themeButton?.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; try { localStorage.setItem('mci-theme', next); } catch {} syncTheme(); });
-  syncTheme();
+  const themeButton=document.getElementById('learningTheme');
+  const syncTheme=()=>{const light=document.documentElement.dataset.theme==='light';if(themeButton)themeButton.textContent=light?'☾':'☼'};
+  themeButton?.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('mci-theme',next)}catch{}syncTheme()});syncTheme();
+  const menuButton=document.getElementById('portalMenuToggle');menuButton?.addEventListener('click',()=>{const nav=document.querySelector('.portal-nav-links');const open=nav?.classList.toggle('is-open')??false;menuButton.setAttribute('aria-expanded',String(open))});
 </script>

@@ -1,68 +1,93 @@
 # MCI content authoring system
 
-MCI content is organized as **notes (MDX) + reusable interactive components + experiment modules**. Keep explanation content separate from simulation implementation so notes remain easy to write and components can be reused.
+MCI separates **content records**, **interactive React components**, and **static assets**. A topic can have a technical note, a simulation, a coding challenge, and supporting resources without duplicating the page layout.
 
-## Where things go
+## Content collections
 
-- `src/content/notes/*.mdx` — knowledge notes, tutorials and engineering references.
-- `src/components/` — reusable UI such as code editors, diagrams, equations and charts.
-- `src/components/experiments/` — focused interactive experiment components (one concept per module).
-- `public/media/` — diagrams, images, audio and video assets.
-- `public/models/` — optimized 3D models (prefer glTF/GLB).
-- `public/textures/` — textures and environment maps.
-- `docs/` — authoring, architecture and deployment guides.
+- `src/content/notes/*.mdx` — deep technical notes and explanations.
+- `src/content/simulations/*.mdx` — interactive model metadata, learning objectives, missions, quiz questions, references and model guide.
+- `src/content/challenges/*.mdx` — problem statements, difficulty, tags, examples, constraints, hints and starter code.
+- `src/content/projects/*.mdx` — project records and engineering decisions.
+- `src/content/resources/*.mdx` — lessons, courses, cheatsheets, videos, datasets, diagrams, flashcards, snippets, worksheets, articles, references and structured quizzes.
 
-## Note metadata
+Every collection is validated in `src/content.config.ts`. Use `draft: true` while editing. Set `draft: false` to publish. Each collection has a static route generated from the content ID.
 
-Every note supports:
+## Template catalogue
+
+The `templates/` directory contains a template for every supported content type. The recommended scaffold command is:
+
+```bash
+node scripts/new-content.mjs note distributed-tracing
+node scripts/new-content.mjs simulation consensus-protocol
+node scripts/new-content.mjs challenge sliding-window-maximum
+node scripts/new-content.mjs project local-first-search
+node scripts/new-content.mjs lesson distributed-consensus
+node scripts/new-content.mjs course systems-engineering
+node scripts/new-content.mjs cheatsheet sql-window-functions
+node scripts/new-content.mjs video transformer-walkthrough
+node scripts/new-content.mjs dataset clickstream-events
+node scripts/new-content.mjs diagram agent-runtime-flow
+node scripts/new-content.mjs flashcards operating-systems
+node scripts/new-content.mjs snippet retry-with-backoff
+node scripts/new-content.mjs worksheet tcp-investigation
+node scripts/new-content.mjs quiz operating-systems-check
+node scripts/new-content.mjs component raft-state-machine
+```
+
+Resource-like types are generated into `src/content/resources/` and receive a `type` field so the shared resource catalogue can filter them. A `component` is generated under `src/components/experiments/`; it must then be imported into a route or registered in the simulation detail route.
+
+## Simulation metadata
+
+A simulation supports:
 
 | Field | Purpose |
 |---|---|
-| `title`, `description` | Display name and search summary |
-| `category`, `level`, `tags` | Navigation and discovery |
-| `learningObjectives` | Observable outcomes for the reader |
-| `prerequisites` | Concepts to understand first |
-| `estimatedMinutes` | Reading estimate |
-| `related` | Other note slugs for connected learning |
-| `experiment` | Related playground: `none`, `dijkstra`, `inheritance`, `activation`, `neural-network`, `vectors`, `reinforcement-learning` |
-| `draft` | Exclude work-in-progress notes from public release (wire draft filtering before using this flag for private content) |
+| `title`, `description` | Catalogue title and summary |
+| `category`, `subtopic` | Subject and nested topic grouping |
+| `model` | Selects a visualizer; new values must be added to the schema and component registry |
+| `level`, `estimatedMinutes`, `tags` | Discovery and filtering |
+| `learningObjectives`, `prerequisites` | What learners should know and learn |
+| `missions` | Guided investigation prompts |
+| `questions` | Four-option quiz items with answer index and explanation |
+| `references` | Textbook, paper, standard or official documentation sources |
+| `related` | Related note or simulation IDs |
+| `featured`, `draft` | Homepage placement and publication status |
 
-Start from `NOTE-TEMPLATE.mdx`. Copy it into `src/content/notes/` and replace the sample content and metadata.
+The reusable simulation page provides the experiment, explanation, missions, knowledge check, related concepts and share/fullscreen/worksheet controls. Dedicated components are used for sorting, Dijkstra and 3D systems; `ModelVisualizers.tsx` provides focused parameter models for gradient descent, queueing, network latency, probability, linear algebra, database indexing, neurons, graph traversal, dynamic programming, hashing, cache replacement, token-bucket rate limiting, consensus elections and transaction isolation.
 
-## Recommended note structure
+## Note metadata
 
-1. Problem/question and concrete example
-2. Intuition / mental model
-3. Mechanism and state transitions
-4. Mathematics and complexity
-5. Implementation
-6. Visual or runnable experiment
-7. Trade-offs, edge cases and production applications
-8. Knowledge checks
-9. Related concepts
-
-Do not force every heading into every note. Use the structure that helps explain the subject.
+Notes support title, description, category, level, tags, learning objectives, prerequisites, estimated reading time, related concepts, an optional experiment link and draft status. Use `templates/notes/NOTE-TEMPLATE.mdx` as the starting point.
 
 ## Add a new interactive experiment
 
-1. Create a focused component in `src/components/experiments/`.
-2. Use React Three Fiber for spatial scenes; keep camera controls and scene lifecycle inside that component.
-3. Separate algorithm/model state from rendering. Make the state inspectable (step, current node, distances, weights, activations, output).
-4. Provide reset, step/run controls, labels and a short explanation of what the user should notice.
-5. Ensure the scene works in both global themes and has a mobile fallback.
-6. Import the experiment into a route or an MDX note using a client directive.
-7. Add metadata to the note so it can be discovered from the library.
+1. Create a focused component in `src/components/experiments/` (or scaffold one with the `component` command).
+2. Separate model state from rendering. Make important state inspectable.
+3. Provide controls, reset/step behaviour, labels, a short explanation and explicit assumptions.
+4. Ensure responsive behaviour and theme compatibility.
+5. Register the component in `src/pages/simulations/[...slug].astro` or `src/pages/lab/index.astro`.
+6. If the simulation uses a new model key, add it to the `model` enum in `src/content.config.ts`.
+7. Add a simulation MDX entry and document the controls, mathematical model, limitations and references.
 
 ## Example MDX component pattern
 
 ```mdx
-import CodePlayground from "../../components/CodePlayground";
 import MermaidDiagram from "../../components/MermaidDiagram";
 import MathBlock from "../../components/MathBlock";
 
 <MermaidDiagram client:only="react" chart={`flowchart LR; A[Input] --> B[Transform]; B --> C[Output]`} />
 <MathBlock client:only="react" expression="f(x)=\\sigma(wx+b)" />
-<CodePlayground client:only="react" />
 ```
 
-Keep interactive widgets small and purposeful. A note should still make sense if the reader skips the experiment.
+## Browser file vault versus repository authoring
+
+`/files/` is a browser-local IndexedDB workspace for personal working files and imported assets. It can create templates, edit text, upload, rename, delete, download and export/restore a full JSON backup including binary data. It does not modify GitHub or publish pages. Use the repository generator for content that should appear in the deployed site.
+
+## Assets
+
+- `public/media/` — images, audio, video and downloadable material.
+- `public/models/` — optimized glTF/GLB 3D models.
+- `public/textures/` — texture and environment maps.
+- `public/workers/` — worker scripts. Do not include secrets.
+
+Large files should be stored in object storage/R2 and referenced by URL rather than committed as multi-gigabyte Git assets. This keeps clones, builds and deployments practical.

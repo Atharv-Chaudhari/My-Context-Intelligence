@@ -1,0 +1,77 @@
+---
+title: Gradient Descent Landscape
+description: Explore how a parameter update follows a loss gradient toward a local
+  minimum.
+subtopic: Optimization
+category: Machine Learning
+model: gradient-descent
+level: Intermediate
+tags:
+- interactive
+- visualization
+- engineering
+estimatedMinutes: 10
+related: []
+featured: true
+draft: false
+learningObjectives:
+- Explain the core mechanism of Gradient Descent Landscape.
+- Interpret the model state and reason about its main trade-offs.
+prerequisites:
+- Optimization fundamentals
+missions:
+- Inspect the initial state of Gradient Descent Landscape.
+- Change one parameter and predict the outcome before advancing.
+- Record at least two state transitions and explain what changed.
+- Identify one simplifying assumption and one real-world limitation.
+questions:
+- q: What is the central idea behind Gradient Descent Landscape?
+  options:
+  - Gradient descent updates a parameter in the negative gradient direction to reduce
+    an objective function.
+  - Ignore input conditions and inspect only the final output
+  - Assume every implementation has constant cost
+  - Treat every model as a production-grade system
+  answer: 0
+  why: The correct explanation follows the underlying mechanism described in the model
+    guide.
+- q: What makes an interactive experiment useful?
+  options:
+  - Change multiple variables without recording them
+  - Compare a prediction with a controlled observation
+  - Ignore initial conditions
+  - Only inspect a final screenshot
+  answer: 1
+  why: Controlled observations make cause and effect easier to reason about.
+- q: What should be checked before applying a model to a real system?
+  options:
+  - Its assumptions and limitations
+  - Only its colours
+  - Only the animation speed
+  - Nothing beyond the title
+  answer: 0
+  why: A teaching model simplifies reality; its assumptions define what conclusions
+    are valid.
+references: []
+---
+
+## Section 1 — Interactive model overview
+Gradient descent updates a parameter in the negative gradient direction to reduce an objective function.
+
+## Section 2 — The idea, step by step
+The update is θ(t+1)=θ(t)−η∇J(θ(t)). The learning rate η controls step size. A large rate may overshoot or diverge; a small rate converges slowly.
+
+## Section 3 — Mathematical or algorithmic analysis
+The update is θ(t+1)=θ(t)−η∇J(θ(t)). The learning rate η controls step size. A large rate may overshoot or diverge; a small rate converges slowly.
+
+## Section 4 — Controls and experiment protocol
+Change the learning rate and take individual steps on the quadratic loss landscape. Compare the parameter position and loss value.
+
+## Section 5 — Common misconceptions and implementation errors
+A zero gradient is only a stationary point, not proof of a global minimum. Curvature, conditioning and stochastic gradient noise matter in real training.
+
+## Section 6 — FAQ
+Why use adaptive optimizers? They adjust update scales using gradient history or coordinate-wise statistics.
+
+## Section 7 — References and further reading
+Add the exact textbooks, specifications, research papers or official documentation used to validate this model before publishing a production-facing explanation.

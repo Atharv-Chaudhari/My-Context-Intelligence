@@ -1,0 +1,54 @@
+---
+title: LRU Cache
+description: Design a cache with get and put operations in O(1) average time using
+  least-recently-used eviction.
+topic: Design & Data Structures
+difficulty: Medium
+language: javascript
+tags:
+- design-&-data-structures
+companies: []
+estimatedMinutes: 25
+starterCode: "class LRUCache {\n  constructor(capacity) {}\n  get(key) {}\n  put(key,\
+  \ value) {}\n}"
+examples:
+- input: capacity=2; put(1,1); put(2,2); get(1); put(3,3); get(2)
+  output: '[1,-1]'
+constraints:
+- 1 ≤ capacity ≤ 3000
+- get and put are called at most 2 × 10⁵ times.
+hints:
+- Combine a hash map with a doubly linked list.
+- Move every accessed node to the most-recently-used end.
+related: []
+draft: false
+---
+
+## Problem statement
+Design a cache with get and put operations in O(1) average time using least-recently-used eviction.
+
+## Input and output format
+Implement the function signature in the starter code. Return the required result; do not print it unless the problem statement explicitly requests output.
+
+## Examples
+
+**Example 1**
+
+- Input: `capacity=2; put(1,1); put(2,2); get(1); put(3,3); get(2)`
+- Output: `[1,-1]`
+
+## Constraints
+- 1 ≤ capacity ≤ 3000
+- get and put are called at most 2 × 10⁵ times.
+
+## Approach and invariants
+- Combine a hash map with a doubly linked list.
+- Move every accessed node to the most-recently-used end.
+
+## Complexity target
+State the expected time and auxiliary-space complexity for your chosen approach. Explain the data structure or invariant that achieves it.
+
+## Follow-up questions
+- What changes for the largest valid input?
+- Which edge cases are easy to overlook?
+- Can the solution be improved in memory usage or constant factors?

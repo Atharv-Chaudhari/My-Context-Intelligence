@@ -1,0 +1,61 @@
+---
+title: Course Schedule II
+description: Return an ordering of courses that satisfies all prerequisite pairs,
+  or an empty array if impossible.
+topic: Graphs & Topological Sort
+difficulty: Medium
+language: javascript
+tags:
+- graphs-&-topological-sort
+companies: []
+estimatedMinutes: 25
+starterCode: "function findOrder(numCourses, prerequisites) {\n  // Topological sort.\n\
+  }"
+examples:
+- input: numCourses = 2, prerequisites = [[1,0]]
+  output: '[0,1]'
+- input: numCourses = 2, prerequisites = [[1,0],[0,1]]
+  output: '[]'
+constraints:
+- 1 ≤ numCourses ≤ 2000
+- Prerequisite pairs contain valid course IDs.
+hints:
+- Build adjacency lists and indegree counts.
+- Kahn's algorithm repeatedly removes a zero-indegree vertex.
+related: []
+draft: false
+---
+
+## Problem statement
+Return an ordering of courses that satisfies all prerequisite pairs, or an empty array if impossible.
+
+## Input and output format
+Implement the function signature in the starter code. Return the required result; do not print it unless the problem statement explicitly requests output.
+
+## Examples
+
+**Example 1**
+
+- Input: `numCourses = 2, prerequisites = [[1,0]]`
+- Output: `[0,1]`
+
+**Example 2**
+
+- Input: `numCourses = 2, prerequisites = [[1,0],[0,1]]`
+- Output: `[]`
+
+## Constraints
+- 1 ≤ numCourses ≤ 2000
+- Prerequisite pairs contain valid course IDs.
+
+## Approach and invariants
+- Build adjacency lists and indegree counts.
+- Kahn's algorithm repeatedly removes a zero-indegree vertex.
+
+## Complexity target
+State the expected time and auxiliary-space complexity for your chosen approach. Explain the data structure or invariant that achieves it.
+
+## Follow-up questions
+- What changes for the largest valid input?
+- Which edge cases are easy to overlook?
+- Can the solution be improved in memory usage or constant factors?

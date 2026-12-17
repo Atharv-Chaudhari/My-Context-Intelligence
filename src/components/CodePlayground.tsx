@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import Editor from '@monaco-editor/react';
-import * as ts from 'typescript';
+import ts from 'typescript';
 
 type Lang = 'javascript'|'typescript'|'html'|'css'|'python'|'java'|'cpp'|'c'|'go'|'rust'|'sql'|'bash';
 type Log = { kind: 'system'|'log'|'error'|'warn'; text: string };
@@ -28,13 +28,25 @@ function runJavaScript(source: string, setLogs: Dispatch<SetStateAction<Log[]>>,
   const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'})); const worker=new Worker(url); let finished=false;
   const finish=()=>{if(finished)return;finished=true;worker.terminate();URL.revokeObjectURL(url);setRunning(false)};
   const timeout=window.setTimeout(()=>{finish();setLogs(prev=>[...prev,{kind:'error',text:'Stopped after 5 seconds (execution time limit).'}])},5000);
-  worker.onmessage=(event:MessageEvent<WorkerMessage>)=>{if(event.data.kind==='done'){window.clearTimeout(timeout);setLogs(prev=>[...prev.filter(x=>x.kind!=='system'),{kind:'system',text:event.data.text}]);finish()}else setLogs(prev=>[...prev.filter(x=>x.text!=='Executing in an isolated browser Worker…'),event.data])};
+  worker.onmessage=(event:MessageEvent<WorkerMessage>)=>{
+    const message=event.data;
+    if(message.kind==='done'){
+      window.clearTimeout(timeout);
+      const completion:Log={kind:'system',text:message.text};
+      setLogs(prev=>[...prev.filter(item=>item.kind!=='system'),completion]);
+      finish();
+      return;
+    }
+    const log:Log={kind:message.kind,text:message.text};
+    setLogs(prev=>[...prev.filter(item=>item.text!=='Executing in an isolated browser Worker…'),log]);
+  };
   worker.onerror=(event)=>{window.clearTimeout(timeout);setLogs([{kind:'error',text:event.message}]);finish()};
 }
 
-export default function CodePlayground() {
-  const [language,setLanguage]=useState<Lang>('javascript');
-  const [code,setCode]=useState(examples.javascript);
+type PlaygroundProps={initialLanguage?:Lang;initialCode?:string};
+export default function CodePlayground({initialLanguage='javascript',initialCode}:PlaygroundProps) {
+  const [language,setLanguage]=useState<Lang>(initialLanguage);
+  const [code,setCode]=useState(initialCode??examples[initialLanguage]);
   const [logs,setLogs]=useState<Log[]>([{kind:'system',text:'Choose a language. JavaScript and TypeScript run locally; HTML/CSS render in a sandboxed preview.'}]);
   const [running,setRunning]=useState(false);
   const [theme,setTheme]=useState<'vs-dark'|'light'>('vs-dark');

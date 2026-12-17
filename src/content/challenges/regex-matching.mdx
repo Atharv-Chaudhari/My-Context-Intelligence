@@ -1,0 +1,69 @@
+---
+title: Regular Expression Matching
+description: Implement full-string matching with support for . (any character) and
+  * (zero or more of the preceding element).
+topic: Dynamic Programming
+difficulty: Hard
+language: javascript
+tags:
+- dynamic-programming
+companies: []
+estimatedMinutes: 40
+starterCode: "function isMatch(s, p) {\n  // DP over string and pattern prefixes.\n\
+  }"
+examples:
+- input: s = "aa", p = "a"
+  output: 'false'
+- input: s = "aa", p = "a*"
+  output: 'true'
+- input: s = "ab", p = ".*"
+  output: 'true'
+constraints:
+- 1 ≤ s.length ≤ 20
+- 1 ≤ p.length ≤ 30
+hints:
+- Let dp[i][j] represent whether prefixes s[0..i) and p[0..j) match.
+- For *, consider zero occurrences or one-more occurrence when the preceding pattern
+  token matches.
+related: []
+draft: false
+---
+
+## Problem statement
+Implement full-string matching with support for . (any character) and * (zero or more of the preceding element).
+
+## Input and output format
+Implement the function signature in the starter code. Return the required result; do not print it unless the problem statement explicitly requests output.
+
+## Examples
+
+**Example 1**
+
+- Input: `s = "aa", p = "a"`
+- Output: `false`
+
+**Example 2**
+
+- Input: `s = "aa", p = "a*"`
+- Output: `true`
+
+**Example 3**
+
+- Input: `s = "ab", p = ".*"`
+- Output: `true`
+
+## Constraints
+- 1 ≤ s.length ≤ 20
+- 1 ≤ p.length ≤ 30
+
+## Approach and invariants
+- Let dp[i][j] represent whether prefixes s[0..i) and p[0..j) match.
+- For *, consider zero occurrences or one-more occurrence when the preceding pattern token matches.
+
+## Complexity target
+State the expected time and auxiliary-space complexity for your chosen approach. Explain the data structure or invariant that achieves it.
+
+## Follow-up questions
+- What changes for the largest valid input?
+- Which edge cases are easy to overlook?
+- Can the solution be improved in memory usage or constant factors?
