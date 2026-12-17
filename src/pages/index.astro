@@ -1,53 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteNav from "../components/SiteNav.astro";
-import FeatureCard from "../components/FeatureCard.astro";
-import RunnerScene from "../components/RunnerScene";
-const base = import.meta.env.BASE_URL;
+import WorkspaceExperience from "../components/WorkspaceExperience";
 ---
-<BaseLayout title="My Context Intelligence — Personal Engineering Workspace" description="A personal engineering knowledge workspace for technical notes, executable code, interactive visualizations and immersive experiments.">
-  <SiteNav />
-  <main>
-    <section class="shell hero-frame relative isolate grid min-h-[650px] items-center overflow-hidden rounded-[30px] px-6 py-16 sm:px-10 md:min-h-[680px] md:px-16 md:py-20">
-      <div class="grid-bg absolute inset-0 -z-10 opacity-70"></div>
-      <div class="hero-orb"></div>
-      <div class="absolute inset-0 -z-0 bg-gradient-to-r from-[#091322] via-[#091322]/95 via-55% to-transparent"></div>
-      <div class="absolute inset-0 -z-0 opacity-80"><RunnerScene client:only="react" /></div>
-      <div class="relative z-10 max-w-2xl">
-        <div class="hero-kicker mb-7"><span class="status-dot"></span> A living system for connected knowledge</div>
-        <h1 class="text-[2.8rem] font-extrabold leading-[1.04] tracking-[-.055em] sm:text-6xl md:text-[4.5rem]">Think in systems.<br/><span class="gradient-text">Build beyond notes.</span></h1>
-        <p class="mt-7 max-w-xl text-sm leading-8 text-slate-300 sm:text-base">A personal engineering workspace where ideas become structured knowledge, code becomes an experiment, and complex concepts become interactive experiences.</p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <a href={`${base}library/`} class="primary-cta rounded-full bg-sky-300 px-6 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-200">Explore the knowledge base <span aria-hidden="true">↗</span></a>
-          <a href={`${base}lab/`} class="rounded-full border border-slate-500/80 bg-slate-950/30 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-sky-300 hover:bg-sky-300/5">Enter interactive lab</a>
-        </div>
-        <div class="mt-12 flex flex-wrap gap-x-6 gap-y-3 font-mono text-[9px] uppercase tracking-[.18em] text-slate-500 sm:text-[10px]"><span><span class="text-sky-300">01</span> / Capture</span><span><span class="text-sky-300">02</span> / Connect</span><span><span class="text-sky-300">03</span> / Experiment</span><span><span class="text-sky-300">04</span> / Create</span></div>
-      </div>
-      <div class="absolute bottom-6 right-7 hidden font-mono text-[9px] tracking-[.18em] text-slate-500 lg:block">MCI // KNOWLEDGE SYSTEM 01.0</div>
-    </section>
-
-    <section class="shell py-20 md:py-24">
-      <div class="mb-9 flex flex-wrap items-end justify-between gap-4">
-        <div><div class="eyebrow mb-3">Workspace modules / 01—03</div><h2 class="text-3xl font-bold tracking-tight md:text-4xl">One space. Multiple ways to explore.</h2></div>
-        <p class="max-w-md text-sm leading-7 text-slate-400">Start with the essentials. Extend the workspace with richer tools, runtimes and visual experiences as your ideas evolve.</p>
-      </div>
-      <div class="section-rule mb-6"></div>
-      <div class="grid gap-4 md:grid-cols-3">
-        <FeatureCard number="01" tag="KNOWLEDGE" title="Knowledge library" description="Technical notes, deep dives, references, media and connected learning paths — organized as a growing knowledge base." href={`${base}library/`} />
-        <FeatureCard number="02" tag="EXPERIMENT" title="Interactive lab" description="Run code, explore diagrams, manipulate visualizations and turn abstract concepts into hands-on experiments." href={`${base}lab/`} />
-        <FeatureCard number="03" tag="FOUNDATION" title="Modular architecture" description="A flexible foundation designed to grow into new content types, tools, compute environments and intelligent workflows." href={`${base}about/`} />
-      </div>
-    </section>
-
-    <section class="shell pb-24">
-      <div class="panel relative overflow-hidden p-7 md:p-10">
-        <div class="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-sky-400/[.07] blur-3xl"></div>
-        <div class="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-          <div><div class="eyebrow mb-3">Designed to evolve</div><h2 class="text-2xl font-bold tracking-tight md:text-3xl">Your ideas deserve more than a folder.</h2><p class="mt-3 max-w-xl text-sm leading-7 text-slate-400">Add a note, embed an executable example, build a visualizer or create an entirely new module — without losing the structure around it.</p></div>
-          <a href={`${base}about/`} class="whitespace-nowrap rounded-full border border-slate-600 bg-slate-950/30 px-5 py-3 text-center text-sm font-semibold text-slate-100 transition hover:border-sky-300 hover:text-sky-100">Explore the architecture ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="shell border-t border-slate-800/80 py-7 text-[10px] font-mono tracking-[.14em] text-slate-500"><span>MY CONTEXT INTELLIGENCE</span><span class="float-right tracking-normal">A workspace built to keep growing.</span></footer>
+<BaseLayout title="My Context Intelligence — Interactive Learning Workspace" description="An immersive engineering workspace for technical notes, interactive experiments, coding and connected learning.">
+  <WorkspaceExperience client:only="react"><div slot="fallback" style="min-height:100vh;display:grid;place-items:center;color:#8da1b9;font:11px monospace">INITIALIZING MCI SPATIAL WORKSPACE…</div></WorkspaceExperience>
 </BaseLayout>

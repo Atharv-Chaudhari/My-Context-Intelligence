@@ -2,39 +2,31 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteNav from "../components/SiteNav.astro";
 ---
-<BaseLayout title="Architecture — My Context Intelligence">
+<BaseLayout title="MCI Architecture — My Context Intelligence" description="How the MCI knowledge and learning environment is structured.">
   <SiteNav />
-  <main class="shell max-w-4xl py-12">
-    <div class="eyebrow mb-3">Built for iteration</div>
-    <h1 class="text-4xl font-extrabold">An expandable foundation.</h1>
-    <p class="mt-5 leading-8 text-slate-400">Keep content, reusable UI and heavyweight interactive experiences separate. Most pages remain static and fast; React islands hydrate only when a feature needs client-side behavior.</p>
-    <div class="mt-10 space-y-4">
-      {[
-        ["Content","src/content/notes/ — MDX documents with validated frontmatter."],
-        ["Pages","src/pages/ — Astro routes and page composition."],
-        ["Components","src/components/ — small reusable React/Astro modules."],
-        ["3D & motion","RunnerScene.tsx is a lightweight React Three Fiber seed. GSAP is installed for future timeline/scroll choreography."],
-        ["Media","public/media/, public/models/, public/textures/ — keep assets organized by type."],
-        ["Experiments","src/pages/lab/ — a sandbox for demos before promoting them into learning notes."]
-      ].map(([title,desc]) => <div class="panel p-5"><h2 class="font-bold">{title}</h2><p class="mt-2 text-sm leading-7 text-slate-400">{desc}</p></div>)}
+  <main class="learning-page">
+    <div class="learning-heading"><div><div class="learning-kicker">03 / SYSTEM DESIGN</div><h1>Inside the <em style="color:var(--accent);font-style:normal">environment.</em></h1><p>MCI is structured as a modular learning system: content stays portable, interactive tools live as components, and each experience can evolve without turning the whole workspace into a monolith.</p></div><div class="learning-stat">FOUNDATION<strong>ASTRO + REACT</strong></div></div>
+    <div class="note-grid">
+      <article class="note-card"><div class="note-meta">01 / CONTENT</div><h2>MDX knowledge layer</h2><p>Technical notes live in <code>src/content/notes/</code>. Frontmatter describes the topic while MDX supports structured explanations, code blocks and reusable interactive components.</p></article>
+      <article class="note-card"><div class="note-meta">02 / INTERACTION</div><h2>React component layer</h2><p>Monaco, Pyodide, charts, diagrams and React Three Fiber scenes are isolated components. Hydrate only the features that need browser-side interaction.</p></article>
+      <article class="note-card"><div class="note-meta">03 / SPATIAL EXPERIENCE</div><h2>3D knowledge interface</h2><p>The workspace uses a navigable 3D graph to represent learning domains and relationships. Select nodes to inspect a topic and move into its notes or experiments.</p></article>
+      <article class="note-card"><div class="note-meta">04 / DEPLOYMENT</div><h2>Cloudflare application</h2><p>Astro generates the application into <code>dist/</code>. Cloudflare Workers Static Assets serves the built experience. GitHub Pages remains a separate entry page.</p></article>
     </div>
-    <h2 class="mt-12 text-2xl font-bold">Add a new note</h2>
-    <pre class="mt-4 overflow-auto rounded-xl border border-slate-700 bg-slate-950 p-5 text-xs leading-6 text-sky-200">---
-title: "My new topic"
-description: "What this note teaches."
+    <section class="lab-section"><div class="lab-section-head"><h2>Development workflow</h2><span>LOCAL → BUILD → DEPLOY</span></div><pre class="rounded-xl p-5 text-xs leading-7"><code>bun install
+bun run dev
+bun run check
+bun run build
+npx wrangler deploy</code></pre></section>
+    <section class="lab-section"><div class="lab-section-head"><h2>Add a new technical note</h2><span>CONTENT / MDX</span></div><pre class="rounded-xl p-5 text-xs leading-7"><code>---
+title: "A new technical concept"
+description: "What this note helps explain."
 category: "Machine Learning"
 level: "Intermediate"
-tags: ["ml", "experiments"]
+tags: ["ml", "systems", "experiments"]
 ---
 
-## Concept
+## The core idea
 
-Write your explanation here.</pre>
-    <h2 class="mt-12 text-2xl font-bold">Development commands</h2>
-    <pre class="mt-4 rounded-xl border border-slate-700 bg-slate-950 p-5 text-xs leading-6 text-emerald-200">npm install
-npm run dev
-npm run check
-npm run build
-npm run preview</pre>
+Explain the mechanism, add examples, and connect it to related topics.</code></pre></section>
   </main>
 </BaseLayout>

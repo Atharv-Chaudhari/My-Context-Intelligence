@@ -3,21 +3,28 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteNav from "../../components/SiteNav.astro";
 import { getCollection } from "astro:content";
 const notes = await getCollection("notes");
-const base = import.meta.env.BASE_URL;
 ---
-<BaseLayout title="Library — My Context Intelligence">
+<BaseLayout title="Knowledge Library — My Context Intelligence" description="Structured technical notes and connected learning material.">
   <SiteNav />
-  <main class="shell py-12">
-    <div class="eyebrow mb-3">Knowledge repository</div>
-    <h1 class="text-4xl font-extrabold">The Library</h1>
-    <p class="mt-4 max-w-2xl leading-8 text-slate-400">A structured home for technical notes, guides, learning paths and experiments. Add new MDX files under <code>src/content/notes/</code>.</p>
-    <div class="mt-10 grid gap-4 md:grid-cols-2">
-      {notes.map((note) => <a href={`${base}library/${note.id}/`} class="panel p-6 transition hover:border-sky-300/40">
-        <div class="eyebrow">{note.data.category} · {note.data.level}</div>
-        <h2 class="mt-3 text-xl font-bold">{note.data.title}</h2>
-        <p class="mt-2 text-sm leading-7 text-slate-400">{note.data.description}</p>
-        <div class="mt-5 text-xs text-sky-300">Read note ↗</div>
-      </a>)}
+  <main class="learning-page">
+    <div class="learning-heading"><div><div class="learning-kicker">01 / KNOWLEDGE REPOSITORY</div><h1>The Notes <em style="color:var(--accent);font-style:normal">Library.</em></h1><p>Technical thinking, captured with enough context to be useful later. Browse the collection, open a topic, then jump into the lab to test what you learn.</p></div><div class="learning-stat">COLLECTION SIZE<strong>{String(notes.length).padStart(2,"0")} NOTES</strong></div></div>
+    <div class="library-tools"><span>⌕</span><input id="noteSearch" type="search" placeholder="Search notes, categories or tags…" aria-label="Search notes"/><kbd id="noteCount">{notes.length} NOTES</kbd></div>
+    <div class="note-grid" id="noteGrid">
+      {notes.map((note) => <a class="note-card" data-search={`${note.data.title} ${note.data.description} ${note.data.category} ${(note.data.tags ?? []).join(" ")}`.toLowerCase()} href={`/library/${note.id}/`}><div class="note-meta">{note.data.category} · {note.data.level}</div><h2>{note.data.title}</h2><p>{note.data.description}</p><div class="note-foot"><span>{(note.data.tags ?? []).join(" / ")}</span><b>↗</b></div></a>)}
     </div>
+    <div id="noNotes" class="no-notes" hidden>No notes match that search. Try another topic or tag.</div>
+    <div class="lab-intro-grid"><div class="lab-feature"><div class="feature-icon">⌘</div><h3>Learn by doing</h3><p>Move from a note into a runnable experiment. Change parameters, inspect output and build intuition through interaction.</p><a href="/lab/" style="display:inline-block;margin-top:10px;color:var(--accent);font-size:10px">Enter the playground ↗</a></div><div class="lab-feature"><div class="feature-icon">✳</div><h3>Grow the library</h3><p>Add a new MDX file inside <code>src/content/notes/</code>. Use frontmatter for its title, category, level and tags.</p><a href="/about/" style="display:inline-block;margin-top:10px;color:var(--accent);font-size:10px">See the content structure ↗</a></div></div>
   </main>
+  <script>
+    const input = document.querySelector<HTMLInputElement>('#noteSearch');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#noteGrid .note-card'));
+    const count = document.querySelector<HTMLElement>('#noteCount');
+    const empty = document.querySelector<HTMLElement>('#noNotes');
+    input?.addEventListener('input', () => {
+      const term = input.value.trim().toLowerCase(); let visible = 0;
+      cards.forEach(card => { const match = (card.dataset.search ?? '').includes(term); card.hidden = !match; if (match) visible++; });
+      if (count) count.textContent = `${visible} / ${cards.length} NOTES`;
+      if (empty) empty.hidden = visible > 0;
+    });
+  </script>
 </BaseLayout>

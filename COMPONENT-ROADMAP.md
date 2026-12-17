@@ -1,20 +1,25 @@
-# Component roadmap
+# MCI Component Roadmap
 
-The baseline is a personal knowledge workspace. Add capabilities as independent components and embed them in MDX notes.
+The workspace is organized around reusable, progressively richer learning components.
 
-| Need | Suggested tool | Integration idea |
-|---|---|---|
-| Interactive charts | ECharts / Plotly | React component with data props |
-| Custom data graphics | D3 | React SVG/canvas component |
-| Python snippets | Pyodide | Browser Python runner |
-| Full notebook UI | JupyterLite | Deploy as a separate static app and embed |
-| 3D scenes | React Three Fiber + Drei | Lazy-loaded React island |
-| Animation timelines | GSAP | Component-scoped timeline |
-| Mathematical animation | Manim | Render MP4/WebM and embed |
-| Equations | KaTeX | MDX component |
-| Diagrams | Mermaid | MDX component |
-| Video | HTML video / trusted embeds | Reusable media component |
-| Audio | HTML audio / wavesurfer.js | Reusable media component |
+## Existing foundations
 
-## Content principle
-A note is the canvas. A note can combine prose, equations, images, video, diagrams, executable code and interactive visual components. Avoid turning this into course enrolment, quiz, grading or LMS workflows.
+- Spatial knowledge graph built with React Three Fiber and Drei.
+- MDX notes collection with validated metadata.
+- Monaco JavaScript workbench with browser Worker execution.
+- Pyodide Python playground.
+- Mermaid architecture diagrams.
+- KaTeX mathematical notation.
+- ECharts parameter-driven visualizations.
+- Shared theme system for dark and light appearances.
+
+## Next component families
+
+1. **3D explainers:** manipulable vector spaces, neural networks, attention, distributed systems and robotics scenes.
+2. **Notebook blocks:** editable code, expected output, reset state, step-by-step execution and saved experiments.
+3. **Concept simulators:** sliders and controls for probability, optimization, reinforcement learning, queueing and graph algorithms.
+4. **Media lessons:** synchronized video, transcript, diagrams and checkpoints.
+5. **Knowledge relations:** backlinks, prerequisites, topic graph filters and cross-note references.
+6. **Progressive learning paths:** prerequisites, milestones and practical challenges without turning the workspace into an LMS.
+
+Prefer small independent components and explicit data contracts. Keep the main workspace fast and load heavyweight experiences only when the user opens them.

@@ -1,26 +1,34 @@
-# My Context Intelligence — Base Version
+# My Context Intelligence — Workspace Edition
 
-This archive is a replacement-ready starter baseline for the repository. It contains the Astro + React + MDX application foundation, interactive lab components, sample notes and Cloudflare Workers static-asset deployment setup.
+This archive updates the MCI frontend into an interactive engineering learning environment:
+
+- 3D spatial knowledge map with selectable domains and orbit controls.
+- Shared, persistent light/dark appearance.
+- MDX technical notes library with search.
+- Monaco JavaScript workbench with browser Worker execution.
+- Pyodide Python playground, Mermaid diagrams, KaTeX and interactive ECharts.
+- Responsive layouts for desktop, tablet and mobile.
 
 ## Before replacing your repository
 
-1. Download or clone your current repository and keep a backup branch.
-2. Extract this archive into a clean working copy.
-3. Review the file list and merge any repository-specific files you want to preserve (license, existing notes, assets, README history, etc.).
-4. Commit the baseline to a new branch first; do not overwrite your only copy without a backup.
+1. Back up your current repository or create a branch.
+2. Extract the archive into the repository root (the ZIP contents are already at project root).
+3. Review any personal notes, media, models or custom files that were added after the source archive. Merge those into the updated project before pushing.
+4. Install dependencies and run the validation commands below.
 
 ## Commands
 
 ```bash
-npm install
-npm run dev
-npm run check
-npm run build
-npm run deploy
+bun install
+bun run dev
+bun run check
+bun run build
 ```
 
-See `README.md`, `docs/ARCHITECTURE.md`, `docs/DEPLOY-CLOUDFLARE.md` and `SECURITY.md`.
+Cloudflare Workers Builds should use `bun run build` as the Build command and `npx wrangler deploy` as the Deploy command. GitHub Pages remains a separate landing page; set its Cloudflare destination in `github-pages/app-config.js`.
 
-## Honest implementation status
+## Validation note
 
-The base includes working component implementations in source, but it has not been dependency-installed or build-tested in this generated archive. Treat the first local `npm install` + `npm run check` + `npm run build` as the validation gate before deployment. Authentication, private content, persistent cloud storage, remote execution, GPU jobs and AI provider integrations are extension points, not completed services.
+The TypeScript/TSX source syntax was checked while preparing this archive. A full Astro build could not be completed in this environment because dependency installation timed out. Run `bun install`, `bun run check` and `bun run build` locally or in CI before deploying.
+
+Authentication, private content, cloud note sync, remote execution, GPU jobs and AI provider integrations are not included as completed services.

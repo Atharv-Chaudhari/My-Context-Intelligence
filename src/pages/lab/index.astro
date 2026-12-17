@@ -13,35 +13,15 @@ const chart = `flowchart TD
   D -->|Improve| B
   D -->|Deploy| E[Model serving]`;
 ---
-<BaseLayout title="Interactive Lab — My Context Intelligence">
+<BaseLayout title="Interactive Playground — My Context Intelligence" description="A hands-on environment for coding, diagrams, mathematical exploration and visual experiments.">
   <SiteNav />
-  <main class="shell py-12">
-    <div class="eyebrow mb-3">Experimentation workspace</div>
-    <h1 class="text-4xl font-extrabold">Interactive Lab</h1>
-    <p class="mt-4 max-w-2xl leading-8 text-slate-400">A component gallery and safe starting point for code demos, diagrams, equations and future visualizers.</p>
-    <section class="mt-12">
-      <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">01 / Code playground</h2><span class="eyebrow">Monaco editor</span></div>
-      <CodePlayground client:only="react" />
-    </section>
-    <section class="mt-14">
-      <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">02 / System diagrams</h2><span class="eyebrow">Mermaid</span></div>
-      <MermaidDiagram client:only="react" chart={chart} />
-    </section>
-    <section class="mt-14">
-      <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">05 / Mathematical notation</h2><span class="eyebrow">KaTeX</span></div>
-      <div class="panel p-6"><MathBlock client:only="react" expression="\\nabla_\\theta J(\\theta)=\\mathbb{E}_{\\pi_\\theta}\\left[\\nabla_\\theta\\log\\pi_\\theta(a|s)\\,G_t\\right]" /></div>
-    </section>
-    <section class="mt-14">
-      <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">03 / Live visualizations</h2><span class="eyebrow">ECharts</span></div>
-      <LiveChart client:only="react" title="Explore a live sine wave" />
-    </section>
-    <section class="mt-14">
-      <div class="mb-4 flex items-center justify-between"><h2 class="text-xl font-bold">04 / Python playground</h2><span class="eyebrow">Pyodide + Monaco</span></div>
-      <PythonPlayground client:only="react" />
-    </section>
-    <section class="panel mt-14 p-6">
-      <h2 class="text-xl font-bold">06 / Future component slots</h2>
-      <p class="mt-3 text-sm leading-7 text-slate-400">Add React Three Fiber visualizers, Pyodide notebooks, timeline animations, chart components, audio/video players and interactive simulations as independent components under <code>src/components/</code>.</p>
-    </section>
+  <main class="learning-page">
+    <div class="learning-heading"><div><div class="learning-kicker">02 / INTERACTIVE ENVIRONMENT</div><h1>The <em style="color:var(--accent);font-style:normal">Playground.</em></h1><p>Don't just read about a system. Change it. Run code, inspect the output, explore a diagram and manipulate a live visualization. This is the experimental side of your notes.</p></div><div class="learning-stat">RUNTIME<strong>CLIENT SIDE</strong></div></div>
+    <div class="lab-intro-grid"><div class="lab-feature"><div class="feature-icon">⌘</div><h3>Code, execute, inspect</h3><p>Start with a working JavaScript example, edit it in Monaco and execute it in an isolated browser worker.</p></div><div class="lab-feature"><div class="feature-icon">⌁</div><h3>Visualize the mechanism</h3><p>Use diagrams, equations and parameterized charts to develop intuition beyond static explanations.</p></div></div>
+    <section class="lab-section"><div class="lab-section-head"><h2>01 / JavaScript workbench</h2><span>MONACO · LIVE CONSOLE</span></div><CodePlayground client:only="react" /></section>
+    <section class="lab-section"><div class="lab-section-head"><h2>02 / Python notebook</h2><span>PYODIDE · IN-BROWSER PYTHON</span></div><PythonPlayground client:only="react" /></section>
+    <section class="lab-section"><div class="lab-section-head"><h2>03 / System flow</h2><span>MERMAID · INTERACTIVE DIAGRAM</span></div><MermaidDiagram client:only="react" chart={chart} /></section>
+    <section class="lab-section"><div class="lab-section-head"><h2>04 / Mathematical view</h2><span>KATEX · SYMBOLIC NOTATION</span></div><div class="panel" style="padding:24px;overflow:auto"><MathBlock client:only="react" expression="\\nabla_\\theta J(\\theta)=\\mathbb{E}_{\\pi_\\theta}\\left[\\nabla_\\theta\\log\\pi_\\theta(a|s)\\,G_t\\right]" /></div></section>
+    <section class="lab-section"><div class="lab-section-head"><h2>05 / Parameter playground</h2><span>ECHARTS · LIVE VISUALIZATION</span></div><LiveChart client:only="react" title="Explore a live sine wave" /></section>
   </main>
 </BaseLayout>
