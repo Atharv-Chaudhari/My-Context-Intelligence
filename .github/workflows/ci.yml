@@ -10,21 +10,35 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
+    name: Astro type and production build checks
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - name: Checkout SHA-256 compatible source
+      - name: Checkout repository (SHA-256 Git object format)
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
-      - name: Setup Node.js
+          persist-credentials: false
+
+      - name: Report Git object format
+        run: git rev-parse --show-object-format=storage
+
+      - name: Set up Node.js 22
         uses: actions/setup-node@v5
         with:
           node-version: 22
+
       - name: Install dependencies
-        run: npm install
-      - name: Type and content checks
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check Astro and content
         run: npm run check
-      - name: Production build
+
+      - name: Build production site
         run: npm run build

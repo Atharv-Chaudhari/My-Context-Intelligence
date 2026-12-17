@@ -59,3 +59,13 @@ npx wrangler deploy
 - Never commit Cloudflare credentials. GitHub Actions secrets are injected only into the deploy step.
 - JavaScript and Python playgrounds execute client-side. They are educational runtimes, not hardened multi-tenant code sandboxes.
 - Static notes are public. This configuration does not add user authentication or private note storage.
+
+## Git repository object format (SHA-256)
+
+This repository uses Git's SHA-256 object format (sometimes mistakenly called "RSA-256"; RSA is a separate public-key cryptography algorithm). The GitHub Actions workflows use `actions/checkout@v7` with shallow checkout (`fetch-depth: 1`) and print `git rev-parse --show-object-format=storage` so the runner's actual checkout format is visible in the logs. Do not downgrade the checkout action or convert the repository format as a deployment workaround.
+
+## Automatic deployment trigger
+
+The `Deploy to Cloudflare Workers` workflow runs on every push to `main` and can also be started from Actions → Deploy to Cloudflare Workers → Run workflow. It installs dependencies, runs Astro checks, builds production assets, verifies `dist/index.html`, and deploys with Wrangler. The separate `Validate` workflow checks the same source but does not deploy.
+
+The Cloudflare credentials must exist as repository Actions secrets named exactly `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. `MCI_SITE_URL` is an optional repository variable used for canonical URLs/sitemap generation.

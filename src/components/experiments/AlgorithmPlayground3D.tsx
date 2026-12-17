@@ -53,7 +53,7 @@ function makeDijkstraSteps() {
 const dijkstra = makeDijkstraSteps();
 
 function Node3D({ node, color, sub }: { node: GraphNode; color: string; sub: string }) {
-  return <group position={node.position} onClick={onClick}>
+  return <group position={node.position}>
     <mesh><sphereGeometry args={[0.22, 28, 28]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.65} metalness={0.28} roughness={0.25} /></mesh>
     <mesh scale={1.38}><sphereGeometry args={[0.22, 24, 24]} /><meshBasicMaterial color={color} wireframe transparent opacity={0.23} /></mesh>
     <Html center distanceFactor={9} position={[0, -0.43, 0]}><div className="algo-node-label"><b>{node.label}</b><small>{sub}</small></div></Html>

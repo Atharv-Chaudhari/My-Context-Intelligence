@@ -16,7 +16,7 @@ MCI is a personal engineering learning environment: a spatial knowledge map, a t
 
 ## Automatic Cloudflare deployment
 
-GitHub Actions deploys the application to Cloudflare Workers on every push to `main`. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets. Follow `docs/DEPLOY-CLOUDFLARE.md`. The workflow runs `npm run check`, `npm run build`, verifies `dist/index.html`, and deploys with Wrangler. Do not run a second Cloudflare Git build trigger at the same time.
+GitHub Actions deploys the application to Cloudflare Workers on every push to `main`. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets. Follow `docs/DEPLOY-CLOUDFLARE.md`. The `Deploy to Cloudflare Workers` workflow reports the Git object format, installs dependencies, runs Astro checks, builds production assets, verifies `dist/index.html`, and deploys with Wrangler. The separate `Validate` workflow checks but does not deploy. Keep Cloudflare Dashboard Git builds disabled to avoid duplicate deployments.
 
 ## GitHub Pages
 
