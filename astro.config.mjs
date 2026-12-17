@@ -4,10 +4,12 @@ import mdx from "@astrojs/mdx";
 import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 
+const site = process.env.SITE_URL;
+
 export default defineConfig({
-  site: process.env.SITE_URL || "https://example.com",
+  ...(site ? { site } : {}),
   base: "/",
-  integrations: [react(), mdx(), tailwind(), sitemap()],
+  integrations: [react(), mdx(), tailwind(), ...(site ? [sitemap()] : [])],
   output: "static",
   markdown: { shikiConfig: { theme: "github-dark" } }
 });

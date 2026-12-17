@@ -16,7 +16,7 @@ const edges: [string, string][] = [['agents','ml'],['agents','data'],['agents','
 function Orb({ topic, active, onSelect }: { topic: Topic; active: boolean; onSelect: () => void }) {
   const mesh = useRef<THREE.Mesh>(null);
   const halo = useRef<THREE.Mesh>(null);
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (mesh.current) { mesh.current.rotation.x += delta * .12; mesh.current.rotation.y += delta * .18; }
     if (halo.current) halo.current.rotation.z += delta * .12;
   });
@@ -43,7 +43,7 @@ function KnowledgeGraph({ selected, onSelect, theme }: { selected: string; onSel
     <color attach="background" args={[theme === 'light' ? '#eaf1f7' : '#050b16']} />
     <fog attach="fog" args={[theme === 'light' ? '#eaf1f7' : '#050b16', 7, 15]} />
     <ambientLight intensity={.7} /><pointLight position={[0,3,4]} intensity={28} color="#8bdcff" /><pointLight position={[-4,-2,2]} intensity={14} color="#7766ff" />
-    <Stars radius={45} depth={35} count={theme === 'light' ? 320 : 850} factor={2.4} saturation={.3} fade speed={.3} color={theme === 'light' ? '#8aa4bc' : '#d5eaff'} />
+    <Stars radius={45} depth={35} count={theme === 'light' ? 320 : 850} factor={2.4} saturation={theme === 'light' ? .08 : .3} fade speed={.3} />
     {lines.map((line,i)=><Line key={i} points={line} color="#5b8eb8" transparent opacity={.34} lineWidth={1} dashed dashScale={2} dashSize={.12} gapSize={.09} />)}
     <mesh position={[0,0,0]}><sphereGeometry args={[.7,48,48]} /><meshPhysicalMaterial color="#102d48" roughness={.24} metalness={.5} transmission={.25} thickness={1.2} emissive="#0d4d68" emissiveIntensity={.55} /></mesh>
     <mesh position={[0,0,0]}><torusGeometry args={[.88,.009,8,120]} /><meshBasicMaterial color="#5ccde7" transparent opacity={.55} /></mesh>

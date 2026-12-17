@@ -11,11 +11,14 @@ The workspace is organized around reusable, progressively richer learning compon
 - Mermaid architecture diagrams.
 - KaTeX mathematical notation.
 - ECharts parameter-driven visualizations.
+- Dijkstra shortest-path simulator with step controls, visited state, tentative distances and final path highlighting.
+- Java inheritance scene showing a base class, subclasses, inherited members and method override concepts.
+- Activation function explorer with sigmoid, tanh, ReLU, Leaky ReLU and linear curves plus a live input/output marker.
 - Shared theme system for dark and light appearances.
 
 ## Next component families
 
-1. **3D explainers:** manipulable vector spaces, neural networks, attention, distributed systems and robotics scenes.
+1. **3D explainers:** attention heads, Q/K/V flow, transformer blocks, neural-network forward/backpropagation, distributed systems and robotics scenes.
 2. **Notebook blocks:** editable code, expected output, reset state, step-by-step execution and saved experiments.
 3. **Concept simulators:** sliders and controls for probability, optimization, reinforcement learning, queueing and graph algorithms.
 4. **Media lessons:** synchronized video, transcript, diagrams and checkpoints.

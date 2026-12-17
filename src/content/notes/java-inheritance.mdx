@@ -1,0 +1,60 @@
+---
+title: "Java inheritance: extending behaviour through class hierarchies"
+description: "Understand superclass and subclass relationships, inherited members, method overriding and runtime polymorphism through a selectable 3D class hierarchy."
+category: "Programming Languages"
+level: "Beginner"
+tags: ["java", "oop", "inheritance", "polymorphism", "design"]
+learningObjectives:
+  - Distinguish a superclass from a subclass.
+  - Identify inherited fields and methods versus members declared by a child class.
+  - Explain method overriding and how it enables runtime polymorphism.
+prerequisites: ["Java classes and objects", "Methods and access modifiers"]
+estimatedMinutes: 16
+related: ["first-principles"]
+experiment: "inheritance"
+draft: false
+---
+
+## 1. The relationship
+
+Inheritance models an *is-a* relationship. A `Car` is a `Vehicle`, so it can reuse accessible state and behaviour defined by `Vehicle`, then introduce car-specific members. An `ElectricCar` can extend `Car` and specialize it further.
+
+## 2. Class hierarchy
+
+The playground shows a base `Vehicle` class, two direct subclasses (`Car` and `Bike`), and a specialized `ElectricCar` that extends `Car`. Select each class in the 3D scene to inspect its declared members.
+
+## 3. A small Java example
+
+```java
+class Vehicle {
+    protected int speed;
+    void move() { System.out.println("Moving"); }
+}
+
+class Car extends Vehicle {
+    int doors;
+    void openTrunk() { /* car-specific behaviour */ }
+}
+
+class ElectricCar extends Car {
+    int battery;
+    @Override
+    void move() { System.out.println("Driving silently"); }
+}
+```
+
+`ElectricCar` inherits accessible members through `Car` and `Vehicle`. It also declares `battery` and overrides `move()` with specialized behaviour.
+
+## 4. Inheritance versus composition
+
+Inheritance is useful when the subtype genuinely satisfies the parent type's contract. It can become brittle when subclasses depend on implementation details or override behaviour in surprising ways. Composition — building an object from collaborating objects — is often more flexible when the relationship is *has-a* rather than *is-a*.
+
+## 5. Runtime polymorphism
+
+A superclass reference can refer to a subclass instance. When an overridable instance method is called, Java dispatches to the implementation belonging to the actual object at runtime. Fields are not dynamically dispatched in the same way, and `static`, `private` and `final` methods have different rules from ordinary overridable instance methods.
+
+## 6. Check your understanding
+
+- Which fields and methods are declared by `ElectricCar`, and which are inherited?
+- Why is `@Override` useful?
+- When would composition be a better design than extending a class?

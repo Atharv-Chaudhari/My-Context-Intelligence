@@ -1,49 +1,61 @@
-# Deploy My Context Intelligence to Cloudflare Workers
+# Automatic Cloudflare Workers deployment
 
-Cloudflare Workers Static Assets hosts the complete Astro application. Astro builds the workspace, notes and interactive labs into `dist/`; Wrangler publishes that directory as Worker assets.
+This repository deploys the Astro application to Cloudflare Workers Static Assets using **GitHub Actions + Wrangler**. Every push to `main` runs Astro diagnostics, creates `dist/`, then deploys the Worker.
 
-## Cloudflare Dashboard Git integration
+## 1. Create a Cloudflare API token
 
-The intended deployment path for this repository is Cloudflare Workers Builds connected to GitHub.
+In Cloudflare Dashboard → My Profile → API Tokens, create a custom token with the minimum permissions needed to deploy Workers:
 
-Set the following in **Cloudflare Dashboard → Workers & Pages → your Worker → Settings / Builds** (labels may vary slightly by dashboard version):
+- Account → Workers Scripts → Edit
+- Account → Account Settings → Read (if required by your account/token flow)
 
-- Root directory: `/`
-- Production branch: `main`
-- Build command: `bun run build`
-- Deploy command: `npx wrangler deploy`
+Restrict the token to the Cloudflare account that owns this Worker. Do not put the token in the repository, `.env` file, workflow YAML or source code.
 
-The build command runs `astro check && astro build` and creates `dist/`. `wrangler.jsonc` points to `./dist`. Do not change the assets directory to `src/` or omit the build command; Wrangler cannot deploy a directory that has not been generated.
+## 2. Add GitHub repository secrets
 
-## Local development
+Open GitHub repository → Settings → Secrets and variables → Actions → New repository secret. Add:
+
+| Secret name | Value |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | The API token created above |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID (Workers & Pages overview) |
+
+## 3. Confirm Wrangler configuration
+
+`wrangler.jsonc` is the deployment source of truth:
+
+- Worker name: `my-context-intelligence`
+- Static assets directory: `./dist`
+- Compatibility date: set in the config
+- Observability: enabled
+
+The workflow passes `MCI_SITE_URL` into Astro as `SITE_URL` (optional) and executes `npm run build` before `npx wrangler deploy`. The build script runs `astro check && astro build`; if `MCI_SITE_URL` is unset, the sitemap integration is skipped rather than publishing a placeholder domain. Never point `assets.directory` at `src/`; Wrangler must receive the generated `dist/` directory.
+
+## 4. Automatic deployment
+
+Push to `main` or manually run **Build and deploy MCI to Cloudflare Workers** from GitHub → Actions. The workflow uses `actions/checkout@v7`, retaining compatibility with this repository's SHA-256 Git object format.
+
+Check the GitHub Actions run for the build and deployment URL. The first deployment may create the Worker on `workers.dev`; add a custom domain later in Cloudflare Dashboard → Workers & Pages → your Worker → Settings → Domains & Routes.
+
+## 5. Avoid duplicate deployment pipelines
+
+This repository uses GitHub Actions + Wrangler as the single automatic deployment path. If Cloudflare Workers Builds Git integration is also configured to deploy on every push, disable its automatic production deployment (or disconnect that build trigger) to avoid two systems deploying the same Worker concurrently. Keep the Worker and its domain in Cloudflare.
+
+GitHub Pages is separate: it publishes only the static entry/landing page from `github-pages/` using its own workflow. It does not build or host the Astro application.
+
+## Local commands
 
 ```bash
-bun install
-bun run dev
-bun run check
-bun run build
-```
-
-## Optional manual deployment
-
-```bash
+npm install
+npm run dev
+npm run check
+npm run build
 npx wrangler login
-bun run build
 npx wrangler deploy
 ```
 
-The Worker is named `my-context-intelligence` in `wrangler.jsonc`. The first deployment provides a `workers.dev` URL, subject to account settings. Add a custom domain from Cloudflare Dashboard → Workers & Pages → your Worker → Settings → Domains & Routes.
+## Security and runtime notes
 
-## Deployment separation
-
-- Cloudflare hosts the complete MCI application.
-- GitHub Pages hosts only the separate introduction page in `github-pages/`.
-- `.github/workflows/deploy-cloudflare.yml` is manual-only, so it does not compete with Cloudflare's native Git integration.
-- `.github/workflows/ci.yml` validates the Astro project on GitHub Actions.
-
-## Current limitations
-
-- Browser Python uses Pyodide; packages and system-level capabilities differ from native Python.
-- JavaScript examples run in a dedicated browser Worker. This is a personal learning playground, not a hostile-code sandbox or server-side execution service.
-- Docker, unrestricted shell, GPU training and distributed workloads need a separate execution service.
-- Authentication, database-backed note sync and private-content authorization are not configured. Static files are public.
+- Never commit Cloudflare credentials. GitHub Actions secrets are injected only into the deploy step.
+- JavaScript and Python playgrounds execute client-side. They are educational runtimes, not hardened multi-tenant code sandboxes.
+- Static notes are public. This configuration does not add user authentication or private note storage.

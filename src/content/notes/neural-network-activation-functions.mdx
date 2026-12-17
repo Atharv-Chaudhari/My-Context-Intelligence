@@ -1,0 +1,64 @@
+---
+title: "Neural network activation functions: from weighted sum to signal"
+description: "Explore how sigmoid, tanh, ReLU and related functions transform a neuron's pre-activation value and introduce non-linearity."
+category: "Machine Learning & AI"
+level: "Intermediate"
+tags: ["neural-networks", "activation-functions", "deep-learning", "backpropagation"]
+learningObjectives:
+  - Distinguish a neuron's pre-activation value from its activated output.
+  - Compare sigmoid, tanh, ReLU and Leaky ReLU behaviour.
+  - Explain why nonlinear activations are necessary in deep networks.
+prerequisites: ["Vectors and matrices", "Weighted sums", "Basic derivatives"]
+estimatedMinutes: 20
+related: ["first-principles"]
+experiment: "activation"
+draft: false
+---
+
+import MathBlock from "../../components/MathBlock";
+
+## 1. A neuron computes two stages
+
+A neuron first combines its inputs using weights and a bias. It then passes the result through an activation function. The weighted sum is often called the *pre-activation* value `z`; the output is `a`.
+
+<MathBlock client:only="react" expression="z=\\mathbf{w}^{\\mathsf T}\\mathbf{x}+b,\\qquad a=f(z)" />
+
+The activation explorer lets you choose a function and move `z` through a range of values. Watch the point travel along the curve and compare the numerical output.
+
+## 2. Common activation functions
+
+### Sigmoid
+
+<MathBlock client:only="react" expression="\\sigma(z)=\\frac{1}{1+e^{-z}}" />
+
+Maps real values into `(0, 1)`. It is useful when an output is interpreted as a probability for a binary classification head, but gradients can become very small for strongly positive or negative inputs.
+
+### Hyperbolic tangent
+
+<MathBlock client:only="react" expression="\\tanh(z)=\\frac{e^z-e^{-z}}{e^z+e^{-z}}" />
+
+Maps values into `(-1, 1)` and is zero-centred. It can still saturate for large magnitudes.
+
+### ReLU and Leaky ReLU
+
+<MathBlock client:only="react" expression="\\operatorname{ReLU}(z)=\\max(0,z)" />
+
+ReLU is computationally simple and does not saturate on its positive side. However, units can become inactive for inputs that remain negative. Leaky ReLU keeps a small negative-side slope to reduce that risk.
+
+## 3. Why non-linearity matters
+
+A composition of linear transformations is still a linear transformation. Without nonlinear activations between layers, stacking more dense layers would not give the network the ability to represent richer nonlinear functions. Activations give depth expressive power.
+
+## 4. What to experiment with
+
+Open the activation experiment. Compare the same input across sigmoid, tanh, ReLU, Leaky ReLU and linear. Notice the output range, zero crossing, saturation and negative-side behaviour. The live point is a visual readout of `a = f(z)`.
+
+## 5. Practical choices
+
+ReLU-family activations are common in hidden layers. Sigmoid is common for a binary probability output; softmax is commonly used for mutually exclusive multi-class probabilities. The best choice depends on architecture, objective, initialization and optimization behaviour — there is no single activation that is best for every layer.
+
+## 6. Check your understanding
+
+- What happens to sigmoid's output as `z` becomes very large in magnitude?
+- Why does a stack of linear layers collapse into one linear map?
+- Why might Leaky ReLU help when a ReLU unit receives negative inputs?

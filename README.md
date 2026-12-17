@@ -6,7 +6,7 @@ MCI is a personal engineering learning environment: a spatial knowledge map, a t
 
 - **Workspace (`/`)** — an interactive React Three Fiber knowledge graph. Orbit the scene, select a domain, inspect its learning threads, search domains, and jump into notes or experiments. Light and dark themes are supported and remembered locally.
 - **Notes (`/library/`)** — MDX-based technical notes with category, level and tags. Each note links back into the playground.
-- **Playground (`/lab/`)** — Monaco JavaScript workbench with a dedicated browser Worker, Pyodide Python execution, Mermaid diagrams, KaTeX mathematics and parameter-driven ECharts visualizations.
+- **Playground (`/lab/`)** — 3D concept studio, step-through Dijkstra shortest-path execution, Java inheritance hierarchy, activation-function curves, Monaco JavaScript workbench, Pyodide Python execution, Mermaid diagrams, KaTeX mathematics and live charts.
 - **Architecture (`/about/`)** — content and component structure plus local development commands.
 
 ## Deployment roles
@@ -14,16 +14,9 @@ MCI is a personal engineering learning environment: a spatial knowledge map, a t
 - **Cloudflare Workers Static Assets:** hosts the complete Astro application and its interactive experiences.
 - **GitHub Pages:** hosts only the separate public introduction/entry page in `github-pages/`; it links to the Cloudflare application.
 
-## Cloudflare build configuration
+## Automatic Cloudflare deployment
 
-In Cloudflare Workers Builds, use:
-
-- Root directory: `/`
-- Build command: `bun run build`
-- Deploy command: `npx wrangler deploy`
-- Production branch: `main`
-
-The Astro build creates `dist/`, which is served by the `assets.directory` setting in `wrangler.jsonc`.
+GitHub Actions deploys the application to Cloudflare Workers on every push to `main`. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets. Follow `docs/DEPLOY-CLOUDFLARE.md`. The workflow runs `npm run check`, `npm run build`, verifies `dist/index.html`, and deploys with Wrangler. Do not run a second Cloudflare Git build trigger at the same time.
 
 ## GitHub Pages
 
@@ -42,7 +35,7 @@ bun run build
 
 ## Add a note
 
-Create an `.mdx` file in `src/content/notes/` with this frontmatter:
+Copy `NOTE-TEMPLATE.mdx` into `src/content/notes/` and adapt its sections and metadata. The template includes learning objectives, prerequisites, reading time, related-note slugs and a linked experiment. See `docs/CONTENT-AUTHORING.md` for the full content model. A minimal frontmatter example is:
 
 ```yaml
 ---

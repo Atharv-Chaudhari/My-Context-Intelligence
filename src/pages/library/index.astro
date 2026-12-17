@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteNav from "../../components/SiteNav.astro";
 import { getCollection } from "astro:content";
-const notes = await getCollection("notes");
+const notes = await getCollection("notes", ({ data }) => !data.draft);
 ---
 <BaseLayout title="Knowledge Library — My Context Intelligence" description="Structured technical notes and connected learning material.">
   <SiteNav />
@@ -10,7 +10,7 @@ const notes = await getCollection("notes");
     <div class="learning-heading"><div><div class="learning-kicker">01 / KNOWLEDGE REPOSITORY</div><h1>The Notes <em style="color:var(--accent);font-style:normal">Library.</em></h1><p>Technical thinking, captured with enough context to be useful later. Browse the collection, open a topic, then jump into the lab to test what you learn.</p></div><div class="learning-stat">COLLECTION SIZE<strong>{String(notes.length).padStart(2,"0")} NOTES</strong></div></div>
     <div class="library-tools"><span>⌕</span><input id="noteSearch" type="search" placeholder="Search notes, categories or tags…" aria-label="Search notes"/><kbd id="noteCount">{notes.length} NOTES</kbd></div>
     <div class="note-grid" id="noteGrid">
-      {notes.map((note) => <a class="note-card" data-search={`${note.data.title} ${note.data.description} ${note.data.category} ${(note.data.tags ?? []).join(" ")}`.toLowerCase()} href={`/library/${note.id}/`}><div class="note-meta">{note.data.category} · {note.data.level}</div><h2>{note.data.title}</h2><p>{note.data.description}</p><div class="note-foot"><span>{(note.data.tags ?? []).join(" / ")}</span><b>↗</b></div></a>)}
+      {notes.map((note) => <a class="note-card" data-search={`${note.data.title} ${note.data.description} ${note.data.category} ${(note.data.tags ?? []).join(" ")} ${(note.data.learningObjectives ?? []).join(" ")}`.toLowerCase()} href={`/library/${note.id}/`}><div class="note-meta">{note.data.category} · {note.data.level} · {note.data.estimatedMinutes} MIN</div><h2>{note.data.title}</h2><p>{note.data.description}</p><div class="note-foot"><span>{(note.data.tags ?? []).join(" / ")}{note.data.experiment !== "none" ? " · INTERACTIVE LAB" : ""}</span><b>↗</b></div></a>)}
     </div>
     <div id="noNotes" class="no-notes" hidden>No notes match that search. Try another topic or tag.</div>
     <div class="lab-intro-grid"><div class="lab-feature"><div class="feature-icon">⌘</div><h3>Learn by doing</h3><p>Move from a note into a runnable experiment. Change parameters, inspect output and build intuition through interaction.</p><a href="/lab/" style="display:inline-block;margin-top:10px;color:var(--accent);font-size:10px">Enter the playground ↗</a></div><div class="lab-feature"><div class="feature-icon">✳</div><h3>Grow the library</h3><p>Add a new MDX file inside <code>src/content/notes/</code>. Use frontmatter for its title, category, level and tags.</p><a href="/about/" style="display:inline-block;margin-top:10px;color:var(--accent);font-size:10px">See the content structure ↗</a></div></div>
