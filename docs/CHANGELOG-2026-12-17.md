@@ -53,3 +53,12 @@
 - Removed unused bindings in the concept constellation and the duplicate `quiz` schema enum value.
 - Added a draft project template so the `projects` content collection is present in Git checkouts.
 - Full `npm run build` remains unverified in this environment because npm dependency installation timed out and the offline cache does not contain the required Astro packages.
+
+## Build-log repair follow-up 2
+
+- Removed the duplicate `MissionChecklist` import from the simulation detail route.
+- Added the missing statement separator after reordering visible simulation cards in the simulation catalogue filter.
+- Removed the unused `i` callback parameter from the home-page category cards and the unused `topics` binding from the challenge catalogue.
+- Renamed the underscore-prefixed project template to `project-template.mdx`; Astro's content glob intentionally excludes underscore-prefixed files, so this creates a real (draft-only) collection entry and avoids the empty-directory warning.
+- Confirmed the duplicate import is gone, the missing separator is present, every route has valid frontmatter (except the intentionally markup-only `SiteNav.astro`), and exactly one Cloudflare workflow remains.
+- Full `npm run build` could not be executed here: `npm install --no-audit --no-fund` again exceeded the environment's 300-second limit. The changes above are source-level repairs, not a claim of a successful production build.

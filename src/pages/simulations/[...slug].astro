@@ -6,7 +6,6 @@ import SortingLab from "../../components/SortingLab";
 import DijkstraLab from "../../components/DijkstraLab";
 import MissionChecklist from "../../components/MissionChecklist";
 import SystemsMechanics3D from "../../components/experiments/SystemsMechanics3D";
-import MissionChecklist from "../../components/MissionChecklist";
 import {getCollection,render} from "astro:content";
 export async function getStaticPaths(){const sims=await getCollection('simulations',({data})=>!data.draft);return sims.map(sim=>({params:{slug:sim.id},props:{sim}}))}
 const {sim}=Astro.props;const {Content}=await render(sim);
