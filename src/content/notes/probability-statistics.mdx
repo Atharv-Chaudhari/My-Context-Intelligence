@@ -1,0 +1,58 @@
+---
+title: "Probability and Statistics for Engineers"
+description: "Random variables, distributions, expectation, Bayes, estimation and hypothesis testing."
+category: "Mathematics"
+level: "Intermediate"
+tags: ["probability", "bayes", "distributions", "statistics"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in probability and statistics for engineers."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 17
+related: ["discrete-mathematics", "machine-learning-fundamentals", "information-theory"]
+experiment: "none"
+draft: false
+---
+
+# Probability and Statistics for Engineers
+
+Random variables, distributions, expectation, Bayes, estimation and hypothesis testing. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Probability model
+
+A sample space Ω contains outcomes; events are subsets. Probability assigns values in [0,1], with P(Ω)=1 and additivity for disjoint events.
+
+## Conditional probability
+
+P(A|B)=P(A∩B)/P(B) when P(B)>0. Independence means P(A∩B)=P(A)P(B), equivalently conditioning on B does not change A’s probability.
+
+## Bayes theorem
+
+P(H|D)=P(D|H)P(H)/P(D). It updates prior belief using evidence and likelihood; base rates matter when evidence is rare.
+
+## Random variables
+
+A random variable maps outcomes to numbers. Discrete variables use probability mass functions; continuous variables use densities whose integrals give probabilities.
+
+## Expectation and variance
+
+E[X] is the long-run mean; Var(X)=E[(X−E[X])²] measures spread. Linearity of expectation holds even without independence.
+
+## Inference
+
+A sample estimates population properties. Confidence intervals quantify procedure-level coverage; p-values measure data extremeness under a null model, not the probability the null is true.
+
+## ML connection
+
+Likelihood underpins parameter fitting; cross-entropy is negative log-likelihood; train/test splits estimate generalization; calibration compares predicted probabilities with observed frequencies.
+
+## Check your understanding
+
+- [ ] Expectation and variance: explain the idea without looking at the note.
+- [ ] Inference: explain the idea without looking at the note.
+- [ ] ML connection: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

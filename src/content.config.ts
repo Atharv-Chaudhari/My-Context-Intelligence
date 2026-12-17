@@ -12,7 +12,7 @@ const notes = defineCollection({
     prerequisites: z.array(z.string()).default([]),
     estimatedMinutes: z.number().int().positive().default(10),
     related: z.array(z.string()).default([]),
-    experiment: z.enum(["none", "dijkstra", "inheritance", "activation", "neural-network", "vectors", "reinforcement-learning"]).default("none"),
+    experiment: z.enum(["none", "dijkstra", "inheritance", "activation", "neural-network", "vectors", "reinforcement-learning", "bfs", "sorting"]).default("none"),
     draft: z.boolean().default(false)
   })
 });

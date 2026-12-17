@@ -1,0 +1,58 @@
+---
+title: "Virtual Memory, Paging and Memory Management"
+description: "Explain address translation, page tables, TLBs, page faults and allocation."
+category: "Operating Systems"
+level: "Intermediate"
+tags: ["virtual-memory", "paging", "tlb", "page-faults"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in virtual memory, paging and memory management."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 17
+related: ["operating-systems", "computer-architecture", "operating-systems-virtualization"]
+experiment: "none"
+draft: false
+---
+
+# Virtual Memory, Paging and Memory Management
+
+Explain address translation, page tables, TLBs, page faults and allocation. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Virtual address spaces
+
+Each process sees a private virtual address space. Hardware and the OS translate virtual addresses to physical frames, providing isolation and flexible placement.
+
+## Paging
+
+Virtual memory is divided into pages; physical memory into frames. A page table maps virtual page numbers to frame numbers plus protection and status bits.
+
+## TLB
+
+The translation lookaside buffer caches recent translations. A TLB hit avoids a page-table walk; misses require hardware or software translation work.
+
+## Page faults
+
+A page fault occurs when a translation is absent or access violates permissions. A valid but nonresident page may be loaded from storage; invalid access may terminate the process.
+
+## Replacement
+
+LRU approximates recency; FIFO is simple but can show Belady’s anomaly; clock algorithms approximate LRU with reference bits. Working-set behaviour influences thrashing.
+
+## Allocation
+
+Stack and heap serve different lifetimes. Allocators manage free blocks and fragmentation; garbage collectors reclaim unreachable objects in managed runtimes.
+
+## Security
+
+ASLR randomizes locations; NX prevents execution from data pages; guard pages catch stack overflow; page permissions enforce read/write/execute boundaries.
+
+## Check your understanding
+
+- [ ] Replacement: explain the idea without looking at the note.
+- [ ] Allocation: explain the idea without looking at the note.
+- [ ] Security: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

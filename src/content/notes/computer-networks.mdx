@@ -1,0 +1,58 @@
+---
+title: "Computer Networks: Layers, TCP/IP and Routing"
+description: "Understand encapsulation, addressing, transport, routing and network performance."
+category: "Computer Networks"
+level: "Intermediate"
+tags: ["tcp-ip", "osi", "dns", "routing", "ethernet"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in computer networks: layers, tcp/ip and routing."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 18
+related: ["web-systems", "distributed-systems", "graph-algorithms"]
+experiment: "none"
+draft: false
+---
+
+# Computer Networks: Layers, TCP/IP and Routing
+
+Understand encapsulation, addressing, transport, routing and network performance. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Layering
+
+Layering separates concerns. Applications use transport services; transport uses network delivery; link and physical layers move frames and bits across a medium.
+
+## Encapsulation
+
+Each layer adds a header around payload. A TCP segment is carried in an IP packet, which is carried in a link-layer frame. Receivers decapsulate in reverse.
+
+## IP and routing
+
+IP addresses identify interfaces. Routers forward packets using prefix matching and routing tables. CIDR aggregates networks and reduces routing table size.
+
+## TCP
+
+TCP provides a reliable ordered byte stream using sequence numbers, acknowledgements, retransmission, flow control and congestion control. It does not preserve application message boundaries.
+
+## UDP
+
+UDP offers datagrams with minimal transport machinery. Applications choose it when low latency, multicast, or custom reliability is useful.
+
+## DNS and HTTP
+
+DNS resolves names through a hierarchy and caching. HTTP defines request/response semantics; TLS protects confidentiality and integrity; HTTP/3 uses QUIC over UDP.
+
+## Debugging
+
+Use ping for reachability clues, traceroute for path clues, dig for DNS, curl for HTTP and packet captures for protocol-level evidence. Each tool answers a different question.
+
+## Check your understanding
+
+- [ ] UDP: explain the idea without looking at the note.
+- [ ] DNS and HTTP: explain the idea without looking at the note.
+- [ ] Debugging: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

@@ -2,7 +2,7 @@ import { Canvas } from '@react-three/fiber';
 import { Html, Line, OrbitControls } from '@react-three/drei';
 import { useEffect, useMemo, useState } from 'react';
 
-type Mode = 'dijkstra' | 'inheritance' | 'activation';
+type Mode = 'dijkstra' | 'bfs' | 'sorting' | 'inheritance' | 'activation';
 type Point = [number, number, number];
 type GraphNode = { id: string; label: string; position: Point };
 type GraphEdge = { from: string; to: string; weight: number };
@@ -83,6 +83,50 @@ function DijkstraScene({ step }: { step: number }) {
   </group>;
 }
 
+
+function makeBfsSteps() {
+  const adjacency: Record<string, string[]> = Object.fromEntries(graphNodes.map(node => [node.id, []]));
+  graphEdges.forEach(edge => { adjacency[edge.from].push(edge.to); adjacency[edge.to].push(edge.from); });
+  const queue = ['A']; const seen = new Set(['A']); const order: string[] = [];
+  const snapshots: Array<{ current: string | null; queue: string[]; visited: string[] }> = [{ current: null, queue: [...queue], visited: [] }];
+  while (queue.length) {
+    const current = queue.shift()!; order.push(current);
+    for (const next of adjacency[current]) if (!seen.has(next)) { seen.add(next); queue.push(next); }
+    snapshots.push({ current, queue: [...queue], visited: [...order] });
+    if (current === 'G') break;
+  }
+  return { snapshots, order };
+}
+const bfs = makeBfsSteps();
+const sortSnapshots: number[][] = (() => {
+  const values = [8, 3, 6, 2, 9, 4, 1, 7]; const snapshots = [values.slice()];
+  for (let end = values.length - 1; end > 0; end--) {
+    for (let i = 0; i < end; i++) {
+      if (values[i] > values[i + 1]) { [values[i], values[i + 1]] = [values[i + 1], values[i]]; snapshots.push(values.slice()); }
+    }
+    snapshots.push(values.slice());
+  }
+  return snapshots;
+})();
+function BfsScene({ step }: { step: number }) {
+  const state = bfs.snapshots[step];
+  return <group>
+    {graphEdges.map((edge, i) => { const a = graphNodes.find(n => n.id === edge.from)!; const b = graphNodes.find(n => n.id === edge.to)!; return <Line key={i} points={[a.position,b.position]} color="#6885a8" lineWidth={1.2} transparent opacity={0.48}/>; })}
+    {graphNodes.map(node => { const visited = state.visited.includes(node.id); const current = state.current === node.id; return <Node3D key={node.id} node={node} color={current ? '#ffc66e' : visited ? '#43d7ac' : '#76a8ff'} sub={current ? 'current' : visited ? 'visited' : 'waiting'}/>; })}
+    <gridHelper args={[9,18,'#36516d','#1b3046']} position={[0,-1.95,0]}/>
+  </group>;
+}
+function SortingScene({ step }: { step: number }) {
+  const values = sortSnapshots[step];
+  return <group>
+    {values.map((value, index) => <group key={index} position={[(index - 3.5) * 0.78, value * 0.24 - 1.1, 0]}>
+      <mesh><boxGeometry args={[0.48, value * 0.48, 0.42]}/><meshStandardMaterial color={index > 0 && values[index - 1] > value ? '#ffc66e' : '#55d8b5'} emissive="#1d8b7a" emissiveIntensity={0.28}/></mesh>
+      <Html position={[0, value * 0.24 + 0.18, 0]} center distanceFactor={9}><span className="algo-edge-weight">{value}</span></Html>
+    </group>)}
+    <gridHelper args={[8,16,'#36516d','#1b3046']} position={[0,-1.55,0]}/>
+  </group>;
+}
+
 const classCards = [
   { id: 'Vehicle', title: 'Vehicle', meta: 'BASE CLASS', x: 0, y: 2.15, z: 0, fields: 'speed · brand', methods: 'move() · stop()' },
   { id: 'Car', title: 'Car extends Vehicle', meta: 'SUBCLASS', x: -2.05, y: 0.25, z: 0.3, fields: 'doors · fuelType', methods: 'openTrunk()' },
@@ -135,9 +179,10 @@ export default function AlgorithmPlayground3D() {
   const [mode, setMode] = useState<Mode>(() => {
     if (typeof window === 'undefined') return 'dijkstra';
     const requested = new URLSearchParams(window.location.search).get('experiment');
-    return requested === 'inheritance' || requested === 'activation' ? requested : 'dijkstra';
+    return requested === 'inheritance' || requested === 'activation' || requested === 'bfs' || requested === 'sorting' ? requested : 'dijkstra';
   });
   const [step, setStep] = useState(0);
+  const [sortingStep, setSortingStep] = useState(0);
   const [selectedClass, setSelectedClass] = useState('ElectricCar');
   const [activation, setActivation] = useState('sigmoid');
   const [input, setInput] = useState(1.2);
@@ -157,8 +202,10 @@ export default function AlgorithmPlayground3D() {
     <div className="algo-studio-head"><div><div className="concept-kicker">MCI · MECHANISM VISUALIZER</div><h2>See the algorithm <em>think.</em></h2><p>Step through execution, inspect state and manipulate the model in three dimensions.</p></div><span className="concept-live"><i/> INTERACTIVE</span></div>
     <div className="algo-tabs" role="tablist" aria-label="Algorithm visualizers">
       <button className={mode === 'dijkstra' ? 'selected' : ''} onClick={() => setMode('dijkstra')} role="tab" aria-selected={mode === 'dijkstra'}>01 · Dijkstra</button>
-      <button className={mode === 'inheritance' ? 'selected' : ''} onClick={() => setMode('inheritance')} role="tab" aria-selected={mode === 'inheritance'}>02 · Java inheritance</button>
-      <button className={mode === 'activation' ? 'selected' : ''} onClick={() => setMode('activation')} role="tab" aria-selected={mode === 'activation'}>03 · Activation functions</button>
+      <button className={mode === 'bfs' ? 'selected' : ''} onClick={() => { setMode('bfs'); setStep(0); }} role="tab" aria-selected={mode === 'bfs'}>02 · BFS traversal</button>
+      <button className={mode === 'sorting' ? 'selected' : ''} onClick={() => { setMode('sorting'); setSortingStep(0); }} role="tab" aria-selected={mode === 'sorting'}>03 · Bubble sort</button>
+      <button className={mode === 'inheritance' ? 'selected' : ''} onClick={() => setMode('inheritance')} role="tab" aria-selected={mode === 'inheritance'}>04 · Java inheritance</button>
+      <button className={mode === 'activation' ? 'selected' : ''} onClick={() => setMode('activation')} role="tab" aria-selected={mode === 'activation'}>05 · Activation functions</button>
     </div>
     <div className="algo-stage-grid">
       <div className="algo-canvas-wrap">
@@ -166,6 +213,8 @@ export default function AlgorithmPlayground3D() {
           <color attach="background" args={[theme === 'light' ? '#eaf1f7' : '#071321']} /><fog attach="fog" args={[theme === 'light' ? '#eaf1f7' : '#071321', 12, 22]} />
           <ambientLight intensity={0.9} /><pointLight position={[3, 5, 5]} intensity={theme === 'light' ? 18 : 24} color="#78d9ff" /><pointLight position={[-4, 1, -3]} intensity={14} color="#967aff" />
           {mode === 'dijkstra' && <DijkstraScene step={step} />}
+          {mode === 'bfs' && <BfsScene step={Math.min(step, bfs.snapshots.length - 1)} />}
+          {mode === 'sorting' && <SortingScene step={sortingStep} />}
           {mode === 'inheritance' && <InheritanceScene selected={selectedClass} setSelected={setSelectedClass} />}
           {mode === 'activation' && <ActivationScene kind={activation} input={input} />}
           <OrbitControls makeDefault enableDamping dampingFactor={0.08} minDistance={4} maxDistance={14} />
@@ -181,6 +230,22 @@ export default function AlgorithmPlayground3D() {
           <div className="algo-progress"><span style={{ width: `${(step / (dijkstra.steps.length - 1)) * 100}%` }} /></div>
           <div className="algo-code"><div className="algo-code-head">EXECUTION TRACE <span>STEP {step}/{dijkstra.steps.length - 1}</span></div><code>{state.current ? `visit(${state.current})\nrelax(neighbours(${state.current}))\nvisited = {` + state.visited.join(', ') + '}' : 'dist[A] = 0\nall other distances = ∞\nselect minimum tentative distance'}</code></div>
           <div className="concept-insight"><b>Shortest path</b><p>{step === dijkstra.steps.length - 1 ? `${dijkstra.path.join(' → ')} · total cost ${dijkstra.total}` : 'Advance until the goal is selected. Green nodes are finalized; amber marks the current node.'}</p></div>
+        </>}
+        {mode === 'bfs' && <>
+          <span className="control-tag">GRAPH TRAVERSAL · FIFO FRONTIER</span><h3>Breadth-first search</h3>
+          <p>BFS explores the graph in layers. A FIFO queue ensures that nodes are visited in nondecreasing number of edges from A.</p>
+          <div className="algo-state-row"><div><small>CURRENT</small><b>{bfs.snapshots[Math.min(step,bfs.snapshots.length-1)].current ?? '—'}</b></div><div><small>QUEUE</small><b>{bfs.snapshots[Math.min(step,bfs.snapshots.length-1)].queue.join(' ') || '∅'}</b></div><div><small>VISITED</small><b>{bfs.snapshots[Math.min(step,bfs.snapshots.length-1)].visited.length}/7</b></div></div>
+          <div className="algo-actions"><button onClick={()=>setStep(0)}>↺ Reset</button><button onClick={()=>setStep(s=>Math.max(0,s-1))} disabled={step===0}>← Back</button><button className="primary" onClick={()=>setStep(s=>Math.min(bfs.snapshots.length-1,s+1))} disabled={step===bfs.snapshots.length-1}>Next step →</button></div>
+          <div className="algo-code"><div className="algo-code-head">VISIT ORDER <span>STEP {step}/{bfs.snapshots.length-1}</span></div><code>{bfs.snapshots[Math.min(step,bfs.snapshots.length-1)].visited.join(' → ') || 'queue = [A]'}\nqueue = [{bfs.snapshots[Math.min(step,bfs.snapshots.length-1)].queue.join(', ')}]</code></div>
+          <div className="concept-insight"><b>Key property</b><p>In an unweighted graph, BFS finds a path with the fewest edges. Its time complexity with adjacency lists is O(V + E).</p></div>
+        </>}
+        {mode === 'sorting' && <>
+          <span className="control-tag">SORTING · ADJACENT EXCHANGE</span><h3>Bubble sort</h3>
+          <p>Compare adjacent values and swap an inverted pair. Large values drift toward the right after each complete pass.</p>
+          <div className="algo-state-row"><div><small>SNAPSHOT</small><b>{sortingStep}/{sortSnapshots.length-1}</b></div><div><small>ARRAY</small><b>{sortSnapshots[sortingStep].join(' ')}</b></div></div>
+          <div className="algo-actions"><button onClick={()=>setSortingStep(0)}>↺ Reset</button><button onClick={()=>setSortingStep(s=>Math.max(0,s-1))} disabled={sortingStep===0}>← Back</button><button className="primary" onClick={()=>setSortingStep(s=>Math.min(sortSnapshots.length-1,s+1))} disabled={sortingStep===sortSnapshots.length-1}>Next swap →</button></div>
+          <div className="algo-progress"><span style={{width:`${sortingStep/(sortSnapshots.length-1)*100}%`}}/></div>
+          <div className="concept-insight"><b>Complexity</b><p>Bubble sort is O(n²) average and worst case, O(1) auxiliary space, and stable when equal elements are not swapped. It is useful pedagogically, not for large datasets.</p></div>
         </>}
         {mode === 'inheritance' && <>
           <span className="control-tag">OBJECT-ORIENTED PROGRAMMING</span><h3>Java inheritance</h3>

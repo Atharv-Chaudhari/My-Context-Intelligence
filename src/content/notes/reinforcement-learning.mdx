@@ -1,0 +1,58 @@
+---
+title: "Reinforcement Learning: MDPs, Returns and Policy Learning"
+description: "Model sequential decisions with Markov decision processes, value functions and policies."
+category: "Machine Learning"
+level: "Advanced"
+tags: ["reinforcement-learning", "mdp", "q-learning", "policy-gradient"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in reinforcement learning: mdps, returns and policy learning."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 20
+related: ["probability-statistics", "artificial-intelligence", "robotics-autonomous-systems"]
+experiment: "reinforcement-learning"
+draft: false
+---
+
+# Reinforcement Learning: MDPs, Returns and Policy Learning
+
+Model sequential decisions with Markov decision processes, value functions and policies. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## MDP
+
+An MDP is (S,A,P,R,γ): states, actions, transition probabilities, rewards and discount factor. The Markov property says the current state summarizes relevant history.
+
+## Return
+
+Gₜ=Σₖ₌₀∞γᵏRₜ₊ₖ₊₁ discounts future rewards. γ near 0 emphasizes immediate reward; γ near 1 values longer-term consequences.
+
+## Value functions
+
+Vπ(s) is expected return from state s under policy π. Qπ(s,a) is expected return after taking action a then following π.
+
+## Bellman equations
+
+Value functions satisfy recursive relationships between immediate reward and discounted next-state value. Dynamic programming exploits these relationships when the model is known.
+
+## Q-learning
+
+Q(s,a)←Q(s,a)+α[r+γ maxₐ′Q(s′,a′)−Q(s,a)]. It is off-policy and learns a greedy target while behaviour may explore.
+
+## Policy gradients
+
+Directly optimize a parameterized policy using gradient estimates of expected return. Actor-critic methods combine policy learning with a value baseline.
+
+## Practical issues
+
+Exploration, reward design, sample efficiency, partial observability, safety constraints and distribution shift make real-world RL challenging.
+
+## Check your understanding
+
+- [ ] Q-learning: explain the idea without looking at the note.
+- [ ] Policy gradients: explain the idea without looking at the note.
+- [ ] Practical issues: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

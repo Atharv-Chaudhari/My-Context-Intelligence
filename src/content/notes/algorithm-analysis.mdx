@@ -1,0 +1,58 @@
+---
+title: "Algorithm Analysis and Asymptotic Complexity"
+description: "Reason about runtime, memory, asymptotic growth, recurrences and trade-offs."
+category: "Algorithms"
+level: "Beginner"
+tags: ["big-o", "complexity", "recurrence", "amortized-analysis"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in algorithm analysis and asymptotic complexity."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 14
+related: ["sorting-searching", "graph-algorithms", "discrete-mathematics"]
+experiment: "none"
+draft: false
+---
+
+# Algorithm Analysis and Asymptotic Complexity
+
+Reason about runtime, memory, asymptotic growth, recurrences and trade-offs. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Why analysis matters
+
+Input size n is a variable describing problem scale. Analysis estimates how resource use grows as n increases, independent of a particular CPU or language.
+
+## Big O, Omega and Theta
+
+O(g(n)) is an asymptotic upper bound, Ω(g(n)) a lower bound, and Θ(g(n)) a tight bound. Drop constant factors and lower-order terms only when describing asymptotic growth.
+
+## Common growth rates
+
+Constant O(1), logarithmic O(log n), linear O(n), linearithmic O(n log n), quadratic O(n²), exponential O(2ⁿ). For sufficiently large n, growth rate dominates machine-level constants.
+
+## Loop reasoning
+
+A single loop over n items is O(n). Nested independent loops are often O(n²). Repeatedly halving n gives O(log n). Sequential blocks add; nested blocks multiply.
+
+## Recurrences
+
+Divide-and-conquer algorithms can be described by T(n)=aT(n/b)+f(n). The Master theorem compares f(n) with n^(log_b a), subject to its regularity conditions.
+
+## Amortized analysis
+
+Amortized cost averages a sequence of operations over the worst-case sequence, not over a probability distribution. Dynamic-array append is amortized O(1) despite occasional O(n) resize.
+
+## Practice
+
+Compare n log n and n² at n=10⁶. Explain why an O(n²) solution may still win for tiny inputs, and why asymptotic analysis does not replace profiling.
+
+## Check your understanding
+
+- [ ] Recurrences: explain the idea without looking at the note.
+- [ ] Amortized analysis: explain the idea without looking at the note.
+- [ ] Practice: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

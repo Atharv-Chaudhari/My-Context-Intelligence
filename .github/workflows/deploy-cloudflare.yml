@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Workers
+name: Build and deploy MCI to Cloudflare Workers
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Validate, build and deploy MCI
+    name: Build and deploy MCI
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -44,10 +44,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Type-check Astro and content
-        run: npm run check
-
-      - name: Build production site
+      - name: Build production site (Astro type-check included)
         run: npm run build
 
       - name: Verify static assets
@@ -57,5 +54,5 @@ jobs:
           test -d dist
           echo "Production output verified: $(du -sh dist | cut -f1)"
 
-      - name: Deploy to Cloudflare Workers
+      - name: Build and deploy MCI to Cloudflare Workers
         run: npx wrangler deploy --config wrangler.jsonc

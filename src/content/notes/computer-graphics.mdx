@@ -1,0 +1,58 @@
+---
+title: "Computer Graphics: Rendering, Geometry and Shaders"
+description: "Understand transforms, cameras, rasterization, shading and GPU pipelines."
+category: "Computer Science"
+level: "Intermediate"
+tags: ["graphics", "rendering", "geometry", "shaders", "threejs"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in computer graphics: rendering, geometry and shaders."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 17
+related: ["linear-algebra", "computer-architecture", "human-computer-interaction"]
+experiment: "vectors"
+draft: false
+---
+
+# Computer Graphics: Rendering, Geometry and Shaders
+
+Understand transforms, cameras, rasterization, shading and GPU pipelines. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Coordinate transforms
+
+Model, view and projection matrices transform vertices from object coordinates into clip space. Homogeneous coordinates allow translation and perspective projection through matrix multiplication.
+
+## Rasterization
+
+Triangles are transformed, clipped and mapped to pixels. Rasterization determines which fragments are covered; depth testing resolves visibility.
+
+## Shading
+
+Vertex and fragment shaders compute per-vertex and per-pixel properties. Lighting models approximate interactions among material, geometry and light.
+
+## Textures
+
+Texture coordinates map image data onto surfaces. Filtering and mipmaps reduce aliasing; normal maps encode surface orientation detail without extra geometry.
+
+## Camera
+
+A perspective camera maps distant objects to smaller projected sizes. Field of view, aspect ratio and near/far planes affect framing and depth precision.
+
+## Performance
+
+Draw calls, geometry count, shader complexity, overdraw and texture bandwidth affect frame time. Instancing and level of detail reduce repeated work.
+
+## Interactive graphics
+
+A render loop updates scene state; event handling maps user input into camera or object changes. Keep simulation state and visual representation separate.
+
+## Check your understanding
+
+- [ ] Camera: explain the idea without looking at the note.
+- [ ] Performance: explain the idea without looking at the note.
+- [ ] Interactive graphics: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

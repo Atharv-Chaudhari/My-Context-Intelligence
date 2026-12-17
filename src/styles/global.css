@@ -71,3 +71,13 @@
 .note-learning-meta a{color:var(--accent);text-decoration:none}.note-outline{margin:22px 0;padding:17px 19px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}.note-outline h2{font:600 15px 'Space Grotesk',sans-serif;margin:0 0 10px}.note-outline ul{margin:0;padding-left:19px;color:var(--muted);font-size:12px;line-height:1.8}.related-note-links{display:flex;flex-wrap:wrap;gap:8px}.related-note-links a{padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:10px;text-decoration:none}
 
 .algorithm-studio[data-theme="light"] .algo-node-label{color:#15283d;text-shadow:0 1px 4px #ffffffcc}.algorithm-studio[data-theme="light"] .algo-node-label small{color:#425a73}.algorithm-studio[data-theme="light"] .algo-edge-weight{background:#ffffffed;color:#18324a;border-color:#9eb4c8}
+
+/* MCI systems lab — layered instrument-panel treatment */
+.systems-lab{position:relative;isolation:isolate;background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 92%,#12384a),var(--surface) 55%,color-mix(in srgb,var(--surface) 92%,#35265b));box-shadow:0 22px 70px rgba(0,0,0,.12)}
+.systems-lab:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(125,170,200,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(125,170,200,.09) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(110deg,#000,transparent 72%)}
+.systems-tabs button{transition:transform .18s,border-color .18s,background .18s}.systems-tabs button:hover,.systems-actions button:hover{transform:translateY(-1px);border-color:var(--accent)}
+.systems-scene{background:radial-gradient(ellipse at 48% 44%,rgba(42,126,150,.22),transparent 58%),linear-gradient(135deg,#071321,#0c1c2c 62%,#10162a)}
+.systems-inspector{background:linear-gradient(155deg,color-mix(in srgb,var(--surface-2) 94%,var(--accent)),var(--surface-2) 45%)}
+.systems-metric{box-shadow:inset 0 1px rgba(255,255,255,.035),0 8px 24px rgba(0,0,0,.06)}
+.systems-gantt div{min-width:18px;transition:width .25s}
+@media(prefers-reduced-motion:no-preference){.systems-lab{animation:systems-enter .55s ease both}@keyframes systems-enter{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}

@@ -1,0 +1,58 @@
+---
+title: "File Systems and Storage Internals"
+description: "Explore files, directories, metadata, journaling, write ordering and durability."
+category: "Operating Systems"
+level: "Advanced"
+tags: ["filesystem", "inodes", "journaling", "storage"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in file systems and storage internals."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 16
+related: ["operating-systems", "memory-management", "operating-systems-virtualization"]
+experiment: "none"
+draft: false
+---
+
+# File Systems and Storage Internals
+
+Explore files, directories, metadata, journaling, write ordering and durability. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## File abstraction
+
+A file system maps names and offsets to persistent data and metadata. Directories map names to file identifiers; permissions govern access.
+
+## Inodes and extents
+
+Unix-like file systems commonly separate inode metadata from directory entries. Extents describe contiguous block ranges and reduce metadata overhead for large files.
+
+## Caching
+
+Page cache buffers file data in memory. Reads may be served from cache; writes may be delayed, so application success does not always mean durable media persistence.
+
+## Journaling
+
+A journal records intended metadata or data updates to recover consistent state after crashes. Ordering and commit records determine what can be replayed.
+
+## Durability
+
+fsync-like operations request persistence guarantees, but semantics depend on filesystem, device cache and hardware. Atomic rename can support safe file replacement patterns.
+
+## Object storage contrast
+
+Object stores expose key-addressed objects and APIs rather than POSIX directory semantics. Consistency and atomicity guarantees differ by provider.
+
+## Practice
+
+Explain why writing a temporary file, syncing it, then atomically renaming can be safer than overwriting a critical configuration in place.
+
+## Check your understanding
+
+- [ ] Durability: explain the idea without looking at the note.
+- [ ] Object storage contrast: explain the idea without looking at the note.
+- [ ] Practice: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

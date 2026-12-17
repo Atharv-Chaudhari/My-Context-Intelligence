@@ -1,0 +1,58 @@
+---
+title: "Distributed Systems: Time, Consensus and Fault Tolerance"
+description: "Reason about partial failure, replication, consistency, consensus and coordination."
+category: "Distributed Systems"
+level: "Advanced"
+tags: ["replication", "consensus", "consistency", "distributed-systems"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in distributed systems: time, consensus and fault tolerance."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 20
+related: ["computer-networks", "database-systems", "cloud-computing"]
+experiment: "none"
+draft: false
+---
+
+# Distributed Systems: Time, Consensus and Fault Tolerance
+
+Reason about partial failure, replication, consistency, consensus and coordination. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Partial failure
+
+A distributed component can be slow, unreachable or crashed while others continue. A timeout indicates suspicion, not proof of failure.
+
+## Time and ordering
+
+Physical clocks drift. Lamport clocks capture causal ordering; vector clocks can represent concurrency. Wall-clock timestamps alone do not establish causality.
+
+## Replication
+
+Replicas improve availability and read throughput but introduce consistency and coordination challenges. Synchronous replication trades latency for stronger commit guarantees.
+
+## Consistency models
+
+Linearizability respects real-time ordering; sequential consistency preserves a global order consistent with each process; eventual consistency promises convergence under quiescence.
+
+## Consensus
+
+Consensus lets nodes agree despite failures under stated assumptions. Raft uses leader election, replicated logs and majority quorums; safety and liveness are distinct properties.
+
+## CAP nuance
+
+During a network partition, a system cannot guarantee both linearizable consistency and availability for every request. CAP is about partition-time trade-offs, not a simplistic permanent choice.
+
+## Engineering patterns
+
+Idempotency keys, retries with backoff, circuit breakers, bulkheads, outboxes and sagas address common failure modes—but each requires explicit semantics.
+
+## Check your understanding
+
+- [ ] Consensus: explain the idea without looking at the note.
+- [ ] CAP nuance: explain the idea without looking at the note.
+- [ ] Engineering patterns: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

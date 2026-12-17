@@ -6,7 +6,7 @@ MCI is a personal engineering learning environment: a spatial knowledge map, a t
 
 - **Workspace (`/`)** — an interactive React Three Fiber knowledge graph. Orbit the scene, select a domain, inspect its learning threads, search domains, and jump into notes or experiments. Light and dark themes are supported and remembered locally.
 - **Notes (`/library/`)** — MDX-based technical notes with category, level and tags. Each note links back into the playground.
-- **Playground (`/lab/`)** — 3D concept studio, step-through Dijkstra shortest-path execution, Java inheritance hierarchy, activation-function curves, Monaco JavaScript workbench, Pyodide Python execution, Mermaid diagrams, KaTeX mathematics and live charts.
+- **Playground (`/lab/`)** — 3D concept studio, algorithm visualizers, CPU pipeline, virtual-memory paging, CPU scheduling, TCP handshake, Monaco multi-language workbench, worker-backed Pyodide Python execution, Mermaid diagrams, KaTeX mathematics and live charts.
 - **Architecture (`/about/`)** — content and component structure plus local development commands.
 
 ## Deployment roles
@@ -16,7 +16,7 @@ MCI is a personal engineering learning environment: a spatial knowledge map, a t
 
 ## Automatic Cloudflare deployment
 
-GitHub Actions deploys the application to Cloudflare Workers on every push to `main`. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets. Follow `docs/DEPLOY-CLOUDFLARE.md`. The `Deploy to Cloudflare Workers` workflow reports the Git object format, installs dependencies, runs Astro checks, builds production assets, verifies `dist/index.html`, and deploys with Wrangler. The separate `Validate` workflow checks but does not deploy. Keep Cloudflare Dashboard Git builds disabled to avoid duplicate deployments.
+GitHub Actions deploys the application to Cloudflare Workers on every push to `main`. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets. Follow `docs/DEPLOY-CLOUDFLARE.md`. The `Build and deploy MCI to Cloudflare Workers` workflow reports the Git object format, installs dependencies, runs `npm run build` (which includes Astro type-checking), verifies `dist/index.html`, and deploys with Wrangler. There is no separate Validate/CI workflow. Keep Cloudflare Dashboard Git builds disabled to avoid duplicate deployments.
 
 ## GitHub Pages
 
@@ -32,6 +32,10 @@ bun run dev
 bun run check
 bun run build
 ```
+
+## Computer-science curriculum
+
+The library includes 49 MDX notes across algorithms, mathematics, operating systems, architecture, networks, databases, distributed systems, compilers, security, AI/ML, robotics, graphics, quantum computing and more. The lab adds manipulable systems models rather than treating diagrams as substitutes for execution. See `docs/COMPUTER-SCIENCE-CURRICULUM.md` for coverage and authoring standards.
 
 ## Add a note
 
@@ -53,6 +57,6 @@ Explain the mechanism, add examples, and connect it to related topics.
 
 ## Important runtime notes
 
-- JavaScript examples execute inside a dedicated browser Worker, separate from the page's main UI thread. This is a learning playground, not a server-side execution service.
-- Python uses Pyodide in the browser; the initial runtime load may take a moment.
+- JavaScript and TypeScript examples execute inside a dedicated browser Worker with a short time limit; a Worker protects UI responsiveness, not against malicious code or network access. HTML/CSS use a sandboxed preview. This is a learning playground, not a server-side execution service.
+- Python runs in a dedicated Web Worker using Pyodide WebAssembly. The worker is served from public/workers/ and loads the pinned runtime from jsDelivr on first use. It captures stdout/stderr, exposes runtime status, and has a 20-second watchdog. The first load requires internet access.
 - Keep large 3D models and media under `public/models/`, `public/textures/` and `public/media/` and load them only in the components that need them.

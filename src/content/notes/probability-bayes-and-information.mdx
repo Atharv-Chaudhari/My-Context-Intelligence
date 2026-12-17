@@ -1,0 +1,26 @@
+---
+title: "Bayesian Reasoning and Information Measures"
+description: "A mechanism-first guide with technical explanations, trade-offs and worked reasoning."
+category: "Mathematics"
+level: "Intermediate"
+tags: ['Probability', 'Bayes', 'Entropy']
+learningObjectives:
+  - "Use conditional probability, Bayes theorem and entropy in reasoning."
+  - "Derive key behavior from first principles and evaluate design trade-offs."
+prerequisites: []
+estimatedMinutes: 18
+related: []
+experiment: "none"
+draft: false
+---
+
+Conditional probability is P(A|B)=P(A∩B)/P(B), when P(B)>0. Bayes theorem reverses conditioning: P(A|B)=P(B|A)P(A)/P(B). The prior captures belief before evidence; the likelihood describes evidence under a hypothesis; the posterior updates belief after evidence.
+
+## Base-rate effects
+A test with high sensitivity can still have a modest positive predictive value when the condition is rare. Include prevalence and false-positive rate rather than interpreting sensitivity as the probability that a positive result is correct.
+
+## Entropy
+Shannon entropy H(X)=−Σ p(x) log₂ p(x) measures uncertainty in bits. A fair coin has one bit of entropy; a deterministic variable has zero. Conditional entropy measures remaining uncertainty after observing another variable. Mutual information measures reduction in uncertainty.
+
+## Practice
+A condition has 1% prevalence, a test has 99% sensitivity and 95% specificity. Compute P(condition | positive) using Bayes theorem and explain why it is not 99%.

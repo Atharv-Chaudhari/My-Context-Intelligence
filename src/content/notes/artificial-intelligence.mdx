@@ -1,0 +1,58 @@
+---
+title: "Artificial Intelligence: Search, Planning and Representation"
+description: "Survey classical AI: state spaces, heuristic search, constraint solving and planning."
+category: "Artificial Intelligence"
+level: "Intermediate"
+tags: ["ai", "search", "a-star", "planning", "constraints"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in artificial intelligence: search, planning and representation."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 16
+related: ["graph-algorithms", "machine-learning-fundamentals", "robotics-autonomous-systems"]
+experiment: "none"
+draft: false
+---
+
+# Artificial Intelligence: Search, Planning and Representation
+
+Survey classical AI: state spaces, heuristic search, constraint solving and planning. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Problem formulation
+
+An AI search problem defines states, actions, transition model, initial state, goal test and path cost. Good representations make legal actions and goal conditions explicit.
+
+## Uninformed search
+
+BFS is complete for finite branching and finds shallowest solutions with equal step costs. DFS uses less memory but may get trapped in deep paths. Uniform-cost search expands lowest path cost.
+
+## Heuristics
+
+A heuristic h(n) estimates remaining cost. Admissible heuristics never overestimate optimal remaining cost; consistency obeys h(n)≤c(n,n′)+h(n′).
+
+## A*
+
+A* expands the node minimizing f(n)=g(n)+h(n). With suitable assumptions it finds optimal paths; memory use can be substantial.
+
+## Constraint satisfaction
+
+A CSP has variables, domains and constraints. Backtracking search can use minimum-remaining-values, degree heuristics and constraint propagation.
+
+## Planning
+
+Classical planning represents actions with preconditions and effects. A plan is a sequence of actions that transforms the initial state into a goal state.
+
+## Modern AI relation
+
+Search and planning ideas remain relevant to robotics, game agents, scheduling, theorem proving and tool-using agents.
+
+## Check your understanding
+
+- [ ] Constraint satisfaction: explain the idea without looking at the note.
+- [ ] Planning: explain the idea without looking at the note.
+- [ ] Modern AI relation: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

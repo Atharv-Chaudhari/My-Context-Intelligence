@@ -1,0 +1,58 @@
+---
+title: "Data Structures"
+description: "Core structures: arrays, linked lists, stacks, queues, hash tables, trees and graphs."
+category: "Computer Science"
+level: "Beginner"
+tags: ["arrays", "linked-lists", "hash-tables", "trees", "graphs"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in data structures."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 12
+related: ["algorithm-analysis", "sorting-searching", "graph-algorithms"]
+experiment: "none"
+draft: false
+---
+
+# Data Structures
+
+Core structures: arrays, linked lists, stacks, queues, hash tables, trees and graphs. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## The organizing idea
+
+A data structure is a representation that makes particular operations efficient. The same information can be stored in different shapes, trading lookup, insertion, deletion, ordering and memory overhead.
+
+## Array
+
+An array stores elements in contiguous indexed positions. Random access is O(1); inserting near the front is O(n) because later elements shift. Dynamic arrays grow geometrically so append is amortized O(1).
+
+## Linked structures
+
+A linked list stores nodes connected by references. Insertion after a known node is O(1), but finding the position is O(n). Pointer chasing has poor cache locality compared with arrays.
+
+## Stacks and queues
+
+A stack is LIFO and supports push/pop; a queue is FIFO and supports enqueue/dequeue. They model call frames, parsing, breadth-first search and event processing.
+
+## Hash tables
+
+A hash function maps keys to buckets. Expected lookup is O(1) under a good distribution and controlled load factor; collisions are handled with chaining or open addressing. Worst case can be O(n).
+
+## Trees and graphs
+
+Trees encode hierarchy and support ordered search when balanced. Graphs encode arbitrary relationships using adjacency lists or matrices. Choose adjacency lists for sparse graphs and matrices when dense edge lookup dominates.
+
+## Design exercise
+
+For a browser back button, choose a stack. For printer jobs, choose a queue. For fast key-to-record lookup, choose a hash map. Explain the operation each choice optimizes.
+
+## Check your understanding
+
+- [ ] Hash tables: explain the idea without looking at the note.
+- [ ] Trees and graphs: explain the idea without looking at the note.
+- [ ] Design exercise: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

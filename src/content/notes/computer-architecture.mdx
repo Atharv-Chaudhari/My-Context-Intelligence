@@ -1,0 +1,58 @@
+---
+title: "Computer Architecture: CPU, Pipelines and Caches"
+description: "Connect instruction execution, pipelines, cache hierarchy, branch prediction and parallelism."
+category: "Computer Architecture"
+level: "Intermediate"
+tags: ["cpu", "pipeline", "cache", "isa", "parallelism"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in computer architecture: cpu, pipelines and caches."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 18
+related: ["operating-systems", "parallel-computing", "computer-graphics"]
+experiment: "none"
+draft: false
+---
+
+# Computer Architecture: CPU, Pipelines and Caches
+
+Connect instruction execution, pipelines, cache hierarchy, branch prediction and parallelism. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Instruction set architecture
+
+The ISA defines instructions, registers, memory model and observable machine behaviour. Microarchitecture is the implementation that executes that contract.
+
+## CPU datapath
+
+A simplified processor fetches, decodes, executes, accesses memory and writes back results. Control logic selects datapath operations and sequencing.
+
+## Pipelining
+
+Pipelines overlap instruction stages. Hazards are structural, data and control. Forwarding, stalls and branch prediction reduce lost cycles but add complexity.
+
+## Caches
+
+Caches exploit temporal and spatial locality. A hit is served near the CPU; a miss fetches a cache line from a lower level. Associativity, line size and replacement affect miss rate.
+
+## Performance
+
+CPU time = instruction count × CPI × cycle time. Optimizing one factor may worsen another. Amdahl’s law limits speedup when part of a workload remains serial.
+
+## Parallelism
+
+SIMD applies one instruction across data lanes; multicore runs threads concurrently; GPUs expose massive throughput for regular parallel workloads.
+
+## Practice
+
+Estimate speedup if 70% of a program is accelerated by 5×. Use Amdahl’s law and explain the serial bottleneck.
+
+## Check your understanding
+
+- [ ] Performance: explain the idea without looking at the note.
+- [ ] Parallelism: explain the idea without looking at the note.
+- [ ] Practice: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

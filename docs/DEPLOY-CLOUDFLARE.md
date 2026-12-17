@@ -66,6 +66,6 @@ This repository uses Git's SHA-256 object format (sometimes mistakenly called "R
 
 ## Automatic deployment trigger
 
-The `Deploy to Cloudflare Workers` workflow runs on every push to `main` and can also be started from Actions → Deploy to Cloudflare Workers → Run workflow. It installs dependencies, runs Astro checks, builds production assets, verifies `dist/index.html`, and deploys with Wrangler. The separate `Validate` workflow checks the same source but does not deploy.
+The `Build and deploy MCI to Cloudflare Workers` workflow runs on every push to `main` and can also be started from Actions → Build and deploy MCI to Cloudflare Workers → Run workflow. It installs dependencies, runs `npm run build` (which includes Astro checks), verifies `dist/index.html`, and deploys with Wrangler. There is no separate Validate/CI workflow.
 
 The Cloudflare credentials must exist as repository Actions secrets named exactly `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. `MCI_SITE_URL` is an optional repository variable used for canonical URLs/sitemap generation.

@@ -1,0 +1,58 @@
+---
+title: "Machine Learning: Generalization, Loss and Optimization"
+description: "Understand supervised learning, objective functions, regularization and evaluation."
+category: "Machine Learning"
+level: "Intermediate"
+tags: ["machine-learning", "loss", "optimization", "generalization"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in machine learning: generalization, loss and optimization."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 18
+related: ["linear-algebra", "probability-statistics", "deep-learning-neural-networks"]
+experiment: "neural-network"
+draft: false
+---
+
+# Machine Learning: Generalization, Loss and Optimization
+
+Understand supervised learning, objective functions, regularization and evaluation. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Learning setup
+
+A model maps inputs x to predictions ŷ using parameters θ. Training chooses θ from data to minimize an objective; deployment applies the learned mapping to new inputs.
+
+## Supervised learning
+
+Regression predicts continuous values; classification predicts categories or class probabilities. Labels define the target signal.
+
+## Loss functions
+
+Mean squared error penalizes squared residuals. Cross-entropy measures mismatch between predicted and target distributions. Loss choice encodes assumptions and desired behaviour.
+
+## Generalization
+
+Training error measures fit to seen examples; validation estimates model selection performance; test data should remain untouched until final evaluation.
+
+## Bias and variance
+
+Underfitting has high bias; overfitting has high variance. More data, regularization, simpler models and better validation can improve generalization.
+
+## Optimization
+
+Gradient descent updates θ←θ−η∇L(θ). Learning rate, batch size, initialization and conditioning influence convergence.
+
+## Evaluation
+
+Use metrics aligned with costs: precision/recall for imbalanced classification, calibration for probabilities, MAE/RMSE for regression, and subgroup analysis for failure discovery.
+
+## Check your understanding
+
+- [ ] Bias and variance: explain the idea without looking at the note.
+- [ ] Optimization: explain the idea without looking at the note.
+- [ ] Evaluation: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

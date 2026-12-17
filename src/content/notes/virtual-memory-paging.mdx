@@ -1,0 +1,29 @@
+---
+title: "Virtual Memory, Paging and TLBs"
+description: "A mechanism-first guide with technical explanations, trade-offs and worked reasoning."
+category: "Operating Systems"
+level: "Intermediate"
+tags: ['Virtual Memory', 'Paging', 'Memory']
+learningObjectives:
+  - "Trace address translation and explain page faults and TLB behavior."
+  - "Derive key behavior from first principles and evaluate design trade-offs."
+prerequisites: []
+estimatedMinutes: 18
+related: []
+experiment: "none"
+draft: false
+---
+
+A virtual address is divided into a virtual page number and page offset. The page table maps a virtual page to a physical frame plus protection and status bits. The offset is preserved during translation.
+
+## Translation Lookaside Buffer
+A TLB caches recent translations. On a hit, translation avoids a page-table walk. On a miss, hardware or software walks the page tables, depending on architecture. A TLB miss is not the same as a page fault: the mapping may exist but simply not be cached.
+
+## Page faults
+A page fault occurs when an access cannot be completed using the current mapping or permissions. A valid but nonresident page may be loaded from backing storage; an invalid access may be rejected. The OS validates the access, obtains a frame, reads data if necessary, updates page tables and resumes the faulting instruction.
+
+## Locality and replacement
+Temporal locality means recently used data may be reused; spatial locality means nearby addresses may be accessed. Working sets that exceed available frames can cause thrashing. FIFO, LRU approximations and clock algorithms illustrate replacement trade-offs.
+
+## Calculation
+For a 32-bit virtual address and 4 KiB pages, the offset occupies 12 bits and the remaining 20 bits identify the virtual page.

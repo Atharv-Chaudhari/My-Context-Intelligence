@@ -1,0 +1,29 @@
+---
+title: "Database Indexes, B-Trees and Query Plans"
+description: "A mechanism-first guide with technical explanations, trade-offs and worked reasoning."
+category: "Database Systems"
+level: "Intermediate"
+tags: ['Indexes', 'B-Trees', 'Query Optimization']
+learningObjectives:
+  - "Explain how indexes accelerate reads and add write costs."
+  - "Derive key behavior from first principles and evaluate design trade-offs."
+prerequisites: []
+estimatedMinutes: 18
+related: []
+experiment: "none"
+draft: false
+---
+
+An index is an auxiliary data structure that maps search keys to row locations or primary-key values. It reduces the amount of data a query must inspect, at the cost of storage and maintenance during inserts, updates and deletes.
+
+## B-tree family
+B-trees keep keys ordered and maintain balanced height. High fan-out reduces tree depth, which matters when pages are read from storage. A range query can seek to its first key and scan adjacent leaf entries. Exact implementation details vary by database engine.
+
+## Composite indexes
+An index on (last_name, first_name) naturally supports predicates beginning with last_name. It may not efficiently support a predicate only on first_name. Column order should reflect selectivity, query patterns, sorting and range conditions—not a universal rule that the most selective column always comes first.
+
+## Query plans
+A query optimizer estimates cardinalities and costs, then chooses scans, joins, sorts and access paths. Estimates can be wrong when statistics are stale or data is skewed. EXPLAIN reveals the selected plan; EXPLAIN ANALYZE, where available, runs the query and reports observed behavior.
+
+## Trade-off exercise
+For a table receiving frequent writes and occasional reports, compare a full table scan with a multi-column index. Include index size, write amplification and cache residency.

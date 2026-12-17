@@ -1,0 +1,58 @@
+---
+title: "Discrete Mathematics for Computing"
+description: "Logic, sets, relations, functions, proofs, combinatorics and recurrence foundations."
+category: "Mathematics"
+level: "Beginner"
+tags: ["logic", "sets", "proofs", "combinatorics", "relations"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in discrete mathematics for computing."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 16
+related: ["probability-statistics", "linear-algebra", "formal-methods"]
+experiment: "none"
+draft: false
+---
+
+# Discrete Mathematics for Computing
+
+Logic, sets, relations, functions, proofs, combinatorics and recurrence foundations. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Propositional logic
+
+Statements have truth values. AND, OR, NOT and implication compose propositions. p→q is false only when p is true and q is false; it is equivalent to ¬p∨q.
+
+## Predicates and quantifiers
+
+Predicates become propositions when variables are quantified. ∀ means every element; ∃ means at least one. Negating ∀x P(x) yields ∃x ¬P(x).
+
+## Sets and relations
+
+Sets model collections; Cartesian products model pairs. A relation may be reflexive, symmetric, antisymmetric or transitive. Equivalence relations partition a set into equivalence classes.
+
+## Functions
+
+A function maps each input to exactly one output. Injective means no two inputs share an output; surjective means every codomain element is reached; bijective means both.
+
+## Proof techniques
+
+Direct proof follows definitions. Contradiction assumes the negation. Contrapositive proves ¬q→¬p. Induction establishes a base case and an inductive step.
+
+## Counting
+
+The product rule counts sequential choices; permutations count ordered arrangements; combinations count unordered selections. Inclusion-exclusion corrects overlap when counting unions.
+
+## Why CS needs it
+
+Logic underpins circuits and verification; relations underpin databases; induction proves recursive algorithms; combinatorics estimates search spaces and probabilistic algorithms.
+
+## Check your understanding
+
+- [ ] Proof techniques: explain the idea without looking at the note.
+- [ ] Counting: explain the idea without looking at the note.
+- [ ] Why CS needs it: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

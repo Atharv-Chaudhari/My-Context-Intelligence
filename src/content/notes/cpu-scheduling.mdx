@@ -1,0 +1,29 @@
+---
+title: "CPU Scheduling and Process States"
+description: "A mechanism-first guide with technical explanations, trade-offs and worked reasoning."
+category: "Operating Systems"
+level: "Intermediate"
+tags: ['Scheduling', 'Processes', 'Operating Systems']
+learningObjectives:
+  - "Compare scheduling objectives and calculate waiting and turnaround time."
+  - "Derive key behavior from first principles and evaluate design trade-offs."
+prerequisites: []
+estimatedMinutes: 18
+related: []
+experiment: "none"
+draft: false
+---
+
+A process moves among ready, running and blocked states. The scheduler chooses a ready task; the dispatcher performs the context switch. Scheduling policy is distinct from dispatch latency.
+
+## Metrics
+For arrival A, first start S, completion C and CPU burst B: response time = S − A; turnaround time = C − A; waiting time = turnaround − CPU burst in a single-burst model. Optimize the metric that matches the workload rather than assuming one policy is universally best.
+
+## Policies
+FCFS is simple but can suffer convoy effects. Shortest-job-first minimizes average waiting time when burst lengths are known, but long jobs can starve. Round-robin gives each runnable process a time quantum; too-small quanta increase switching overhead, while too-large quanta approach FCFS. Priority scheduling needs aging or another fairness mechanism.
+
+## Modern systems
+Real schedulers account for interactive latency, throughput, fairness, affinity, heterogeneous cores and power. Textbook policies are conceptual models, not complete descriptions of production kernels.
+
+## Practice
+Given A=(arrival 0, burst 7), B=(2,4), C=(3,1), compute Gantt charts, response, waiting and turnaround times for FCFS and non-preemptive SJF.

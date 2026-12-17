@@ -1,0 +1,29 @@
+---
+title: "Compiler Pipeline, Intermediate Representation and Optimization"
+description: "A mechanism-first guide with technical explanations, trade-offs and worked reasoning."
+category: "Compiler Design"
+level: "Advanced"
+tags: ['Compiler', 'IR', 'Optimization']
+learningObjectives:
+  - "Trace source code through parsing, semantic analysis, IR and machine code."
+  - "Derive key behavior from first principles and evaluate design trade-offs."
+prerequisites: []
+estimatedMinutes: 18
+related: []
+experiment: "none"
+draft: false
+---
+
+A compiler commonly performs lexical analysis, parsing, semantic analysis, intermediate representation construction, optimization and code generation. Toolchains may add preprocessing, linking, profile-guided optimization and runtime support.
+
+## Front end
+Lexers group characters into tokens. Parsers construct syntax trees according to a grammar. Semantic analysis resolves names, types, scopes and language rules that syntax alone cannot validate.
+
+## Intermediate representation
+An IR provides a representation suited to analysis and transformation. Control-flow graphs model basic blocks and branches. Static single assignment form gives each value one definition and uses phi functions to merge values across control-flow paths.
+
+## Optimization
+Constant folding evaluates constant expressions at compile time. Dead-code elimination removes computations whose results cannot affect observable behavior. Common-subexpression elimination reuses equivalent computations when doing so preserves semantics. Optimizations must respect aliasing, exceptions, memory ordering and language rules.
+
+## Practice
+Convert a small loop into basic blocks, identify definitions and uses, then explain which transformations are legal.

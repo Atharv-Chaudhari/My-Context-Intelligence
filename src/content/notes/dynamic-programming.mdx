@@ -1,0 +1,29 @@
+---
+title: "Dynamic Programming and State Design"
+description: "A mechanism-first guide with technical explanations, trade-offs and worked reasoning."
+category: "Algorithms"
+level: "Intermediate"
+tags: ['Dynamic Programming', 'Optimization']
+learningObjectives:
+  - "Derive a DP from subproblems, recurrence, base cases and evaluation order."
+  - "Derive key behavior from first principles and evaluate design trade-offs."
+prerequisites: []
+estimatedMinutes: 18
+related: []
+experiment: "none"
+draft: false
+---
+
+Dynamic programming applies when a problem has overlapping subproblems and optimal substructure. The central design task is choosing a state that captures exactly the information needed to make future decisions.
+
+## Four-part derivation
+1. Define the state in plain language. 2. Write the recurrence by considering the final decision. 3. Set base cases. 4. Choose memoization or a bottom-up order that guarantees dependencies are available.
+
+## Example: climbing stairs
+Let dp[i] be the number of ways to reach step i when each move advances one or two steps. Then dp[i] = dp[i−1] + dp[i−2], with dp[0]=1 and dp[1]=1. Time is O(n); storing only the previous two values reduces auxiliary space to O(1).
+
+## Common failure modes
+A state that omits relevant history produces an invalid recurrence. A recurrence with no progress can recurse forever. Incorrect base cases shift every result. A bottom-up loop in the wrong direction can reuse an item when the problem forbids it.
+
+## Practice
+Derive 0/1 knapsack and unbounded knapsack states. Explain why their loop directions differ.

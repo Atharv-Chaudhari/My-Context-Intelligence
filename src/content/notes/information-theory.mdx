@@ -1,0 +1,58 @@
+---
+title: "Information Theory and Data Compression"
+description: "Understand entropy, information, coding, compression and channel capacity."
+category: "Computer Science"
+level: "Advanced"
+tags: ["information-theory", "entropy", "compression", "coding"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in information theory and data compression."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 16
+related: ["probability-statistics", "cryptography", "quantum-computing"]
+experiment: "none"
+draft: false
+---
+
+# Information Theory and Data Compression
+
+Understand entropy, information, coding, compression and channel capacity. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Entropy
+
+For discrete X, H(X)=−Σp(x)log₂p(x) measures average uncertainty in bits. A fair coin has one bit of entropy; a biased coin has less.
+
+## Conditional entropy
+
+H(X|Y) measures remaining uncertainty about X after observing Y. Mutual information I(X;Y)=H(X)−H(X|Y) quantifies shared information.
+
+## Source coding
+
+Lossless compression exploits statistical redundancy. Huffman coding assigns shorter codewords to frequent symbols and produces a prefix code.
+
+## Lossy compression
+
+Lossy codecs trade fidelity for size by discarding information less perceptually important under a distortion measure.
+
+## Channel capacity
+
+Shannon capacity describes the maximum reliable communication rate under a channel model and noise assumptions. It is a theoretical bound, not a protocol throughput promise.
+
+## Applications
+
+Entropy informs compression, cryptanalysis and feature selection. Mutual information can measure dependence; coding theory enables reliable storage and transmission.
+
+## Exercise
+
+Compute entropy for a binary source with P(1)=0.5 and P(1)=0.9; explain why the second source is more predictable.
+
+## Check your understanding
+
+- [ ] Channel capacity: explain the idea without looking at the note.
+- [ ] Applications: explain the idea without looking at the note.
+- [ ] Exercise: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

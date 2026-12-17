@@ -1,0 +1,58 @@
+---
+title: "Sorting and Searching"
+description: "Compare sorting strategies, stability, partitioning and search invariants."
+category: "Algorithms"
+level: "Beginner"
+tags: ["sorting", "binary-search", "merge-sort", "quicksort"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in sorting and searching."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 15
+related: ["data-structures", "algorithm-analysis", "graph-algorithms"]
+experiment: "sorting"
+draft: false
+---
+
+# Sorting and Searching
+
+Compare sorting strategies, stability, partitioning and search invariants. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Sorting contract
+
+Sorting permutes records into an order defined by a comparator. Stability preserves original relative order among equal keys; this matters for multi-key sorting.
+
+## Insertion sort
+
+Build a sorted prefix by inserting each next element. O(n²) worst case, O(n) best case on nearly sorted data, in-place and stable.
+
+## Merge sort
+
+Split, sort recursively and merge. O(n log n) time in all cases, typically O(n) auxiliary memory for arrays; stable and predictable.
+
+## Quicksort
+
+Partition around a pivot and recurse. Expected O(n log n), worst O(n²) with poor pivots; practical implementations use randomized or introspective strategies.
+
+## Binary search
+
+On a sorted range, maintain an invariant that the target—if present—lies inside [lo, hi). Each iteration halves the range, giving O(log n). Boundary correctness matters more than syntax.
+
+## Choosing a method
+
+Use built-in sort unless there is a reason not to. Consider stability, memory, data size, nearly sorted input, streaming constraints and comparator cost.
+
+## Lab
+
+Trace binary search on [2, 5, 8, 12, 16, 23, 38] for target 16. Record lo, hi and mid after every iteration.
+
+## Check your understanding
+
+- [ ] Binary search: explain the idea without looking at the note.
+- [ ] Choosing a method: explain the idea without looking at the note.
+- [ ] Lab: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

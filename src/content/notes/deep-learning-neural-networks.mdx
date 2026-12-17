@@ -1,0 +1,58 @@
+---
+title: "Deep Learning and Neural Network Mechanics"
+description: "Derive forward propagation, backpropagation, optimizers and regularization."
+category: "Machine Learning"
+level: "Advanced"
+tags: ["deep-learning", "backpropagation", "optimizers", "neural-networks"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in deep learning and neural network mechanics."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 20
+related: ["machine-learning-fundamentals", "linear-algebra", "reinforcement-learning"]
+experiment: "activation"
+draft: false
+---
+
+# Deep Learning and Neural Network Mechanics
+
+Derive forward propagation, backpropagation, optimizers and regularization. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## Neuron computation
+
+A neuron computes z=wᵀx+b then a=φ(z). Layers compose affine maps and nonlinear activations to represent complex functions.
+
+## Forward pass
+
+Inputs flow through layers to produce predictions. Intermediate activations are retained or recomputed because gradients depend on them.
+
+## Backpropagation
+
+The chain rule propagates derivatives backward through the computation graph. For each parameter, accumulate the derivative of loss with respect to that parameter.
+
+## Activations
+
+ReLU is cheap but can produce inactive units; sigmoid saturates and is common for probabilities; tanh is zero-centred but can saturate; GELU and SiLU are smooth alternatives.
+
+## Optimizers
+
+SGD uses minibatch gradients; momentum smooths updates; Adam tracks first and second moments. Adaptive methods are not universally superior and still need tuning.
+
+## Regularization
+
+Weight decay, dropout, data augmentation, early stopping and normalization can improve optimization or generalization depending on architecture and task.
+
+## Diagnostics
+
+Track train/validation curves, gradient norms, activation distributions and per-class metrics. A falling training loss alone does not prove useful learning.
+
+## Check your understanding
+
+- [ ] Optimizers: explain the idea without looking at the note.
+- [ ] Regularization: explain the idea without looking at the note.
+- [ ] Diagnostics: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.

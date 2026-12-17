@@ -1,0 +1,58 @@
+---
+title: "Operating Systems: Processes, Threads and Scheduling"
+description: "Understand process isolation, scheduling, context switches, synchronization and deadlocks."
+category: "Operating Systems"
+level: "Intermediate"
+tags: ["processes", "threads", "scheduling", "concurrency"]
+learningObjectives:
+  - "Explain the central abstractions and mechanisms in operating systems: processes, threads and scheduling."
+  - "Compare common approaches and identify their trade-offs."
+  - "Apply the concepts to a small worked problem or system design."
+prerequisites: ["Programming fundamentals", "Basic mathematical reasoning"]
+estimatedMinutes: 18
+related: ["memory-management", "operating-systems-filesystems", "operating-systems-virtualization"]
+experiment: "none"
+draft: false
+---
+
+# Operating Systems: Processes, Threads and Scheduling
+
+Understand process isolation, scheduling, context switches, synchronization and deadlocks. This note is part of the MCI computer-science curriculum. It focuses on mechanisms, assumptions and engineering trade-offs rather than memorized definitions.
+
+## OS role
+
+An operating system virtualizes hardware and manages CPU time, memory, storage, devices and protection. System calls form the controlled interface between applications and kernel services.
+
+## Process vs thread
+
+A process owns an address space and resources. Threads within a process share memory but have independent stacks and execution state. Isolation is stronger across processes.
+
+## Context switch
+
+The kernel saves one execution context and restores another. Switching enables concurrency but incurs scheduling and cache/TLB costs.
+
+## Scheduling
+
+FCFS is simple but can cause convoy effects. Round-robin gives time slices. Priority scheduling may starve low-priority work; aging can mitigate starvation.
+
+## Synchronization
+
+A race occurs when correctness depends on timing. Mutexes protect critical sections; semaphores coordinate permits/events; condition variables wait for predicates while releasing a lock.
+
+## Deadlock
+
+The four Coffman conditions are mutual exclusion, hold-and-wait, no preemption and circular wait. Prevention breaks at least one; avoidance reasons about safe states; detection finds cycles.
+
+## Practice
+
+Draw a timeline for three CPU-bound processes under round-robin with quantum 4. Compute waiting and turnaround times.
+
+## Check your understanding
+
+- [ ] Synchronization: explain the idea without looking at the note.
+- [ ] Deadlock: explain the idea without looking at the note.
+- [ ] Practice: explain the idea without looking at the note.
+
+## Further study
+
+Extend this note with a small implementation, a measured experiment and a diagram of the relevant state transitions. Record assumptions and edge cases alongside results.
