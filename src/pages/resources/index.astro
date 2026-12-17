@@ -1,3 +1,4 @@
+---
 import BaseLayout from "../../layouts/BaseLayout.astro";import SiteNav from "../../components/SiteNav.astro";import {getCollection} from "astro:content";
 const resources=await getCollection('resources',({data})=>!data.draft);const kinds=[...new Set(resources.map(x=>x.data.type))].sort();
 ---

@@ -1,3 +1,4 @@
+---
 import BaseLayout from "../../layouts/BaseLayout.astro";import SiteNav from "../../components/SiteNav.astro";import CodePlayground from "../../components/CodePlayground";import {getCollection,render} from "astro:content";
 export async function getStaticPaths(){const items=await getCollection('challenges',({data})=>!data.draft);return items.map(item=>({params:{slug:item.id},props:{item}}))}
 const {item}=Astro.props;const {Content}=await render(item);

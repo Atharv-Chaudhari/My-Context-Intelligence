@@ -54,7 +54,7 @@ const challenges = defineCollection({
 const resources = defineCollection({
   type: "content",
   schema: z.object({
-    title: z.string(), description: z.string(), type: z.enum(["reference","lesson","course","cheatsheet","video","dataset","diagram","flashcards","snippet","article","worksheet","quiz","quiz"]).default("reference"),
+    title: z.string(), description: z.string(), type: z.enum(["reference","lesson","course","cheatsheet","video","dataset","diagram","flashcards","snippet","article","worksheet","quiz"]).default("reference"),
     category: z.string().default("General"), level: z.enum(["Beginner","Intermediate","Advanced"]).default("Intermediate"), tags: z.array(z.string()).default([]),
     url: z.string().default(""), author: z.string().default(""), questions: z.array(z.object({ q: z.string(), options: z.array(z.string()).length(4), answer: z.number().int().min(0).max(3), why: z.string() })).default([]), learningObjectives: z.array(z.string()).default([]), prerequisites: z.array(z.string()).default([]), estimatedMinutes: z.number().int().positive().default(10), related: z.array(z.string()).default([]), draft: z.boolean().default(false)
   })

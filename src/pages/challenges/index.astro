@@ -1,3 +1,4 @@
+---
 import BaseLayout from "../../layouts/BaseLayout.astro";import SiteNav from "../../components/SiteNav.astro";import {getCollection} from "astro:content";
 const challenges=await getCollection('challenges',({data})=>!data.draft);const topics=[...new Set(challenges.map(x=>x.data.topic))].sort();
 ---

@@ -44,3 +44,12 @@
 - Package JSON and deployment workflow YAML parsed successfully.
 - Exactly one GitHub Actions workflow remains.
 - A full `astro check` and production build were not run: dependency installation timed out in the build environment. Do not treat syntax/frontmatter validation as a substitute for the full Astro type-check and build.
+
+## Build-log repair follow-up
+
+- Restored the opening Astro frontmatter delimiter in all affected route files; the missing delimiter caused Astro to parse imports, collection queries and TypeScript frontmatter as template markup, producing a large cascade of misleading diagnostics.
+- Kept `SiteNav.astro` as a markup-only component (no frontmatter block).
+- Removed the impossible `phase === 'leader'` comparison from the Raft vote button's disabled expression.
+- Removed unused bindings in the concept constellation and the duplicate `quiz` schema enum value.
+- Added a draft project template so the `projects` content collection is present in Git checkouts.
+- Full `npm run build` remains unverified in this environment because npm dependency installation timed out and the offline cache does not contain the required Astro packages.
