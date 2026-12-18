@@ -72,7 +72,7 @@ export default {
     let items=m.items.filter(x=>x.id!==id);
     if(request.method==="PUT"){if(!body.item||body.item.id!==id)return json({error:"Invalid item payload"},400);items.push(body.item)}
     else if(request.method!=="DELETE")return json({error:"Method not allowed"},405);
-    const revision=await writeFiles(env,{[MANIFEST]:JSON.stringify({version:1,updatedAt:new Date().toISOString(),items},null,2)},ref.object.sha);
+    let blobPath=null;const changes={};if(body.fileData){const match=String(body.fileData).match(/^data:([^;,]+)?;base64,(.*)$/s);if(!match)return json({error:'Invalid file data'},400);blobPath=ROOT+'/files/'+encodeURIComponent(id)+'/'+String(body.item.name||'upload').replace(/[^a-zA-Z0-9._-]/g,'_');const bytes=Uint8Array.from(atob(match[2]),c=>c.charCodeAt(0));changes[blobPath]=bytes;body.item.blobPath=blobPath;body.item.mime=match[1]||body.item.mime||'application/octet-stream'}else if(body.item.kind==='file'){const oldItem=m.items.find(x=>x.id===id);if(oldItem&&oldItem.blobPath)body.item.blobPath=oldItem.blobPath}const revision=await writeFiles(env,{...changes,[MANIFEST]:JSON.stringify({version:1,updatedAt:new Date().toISOString(),items},null,2)},ref.object.sha);
     return json({revision});
    }
    const fileMatch=url.pathname.match(/^\/api\/files\/([^/]+)$/);
