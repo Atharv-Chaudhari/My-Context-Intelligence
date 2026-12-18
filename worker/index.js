@@ -11,7 +11,7 @@ async function gh(env,path,options={}) {
 }
 const repo=env=>"/repos/"+env.GITHUB_OWNER+"/"+env.GITHUB_REPO;
 async function readFile(env,path) {
-  try { const file=await gh(env,repo(env)+"/contents/"+path+"?ref="+encodeURIComponent(env.GITHUB_BRANCH||"main")); return {sha:file.sha,content:atob(file.content.replace(/\n/g,""))}; }
+  try { const file=await gh(env,repo(env)+"/contents/"+path+"?ref="+encodeURIComponent(env.GITHUB_BRANCH||"main")); return {sha:file.sha,content:new TextDecoder().decode(Uint8Array.from(atob(file.content.replace(/\n/g,"")),c=>c.charCodeAt(0)))}; }
   catch(e){ if(String(e).includes("404")) return null; throw e; }
 }
 async function readManifest(env) {
@@ -82,19 +82,6 @@ export default {
     else if(request.method!=="DELETE")return json({error:"Method not allowed"},405);
     let blobPath=null;const changes={};if(body.fileData){const match=String(body.fileData).match(/^data:([^;,]+)?;base64,(.*)$/s);if(!match)return json({error:'Invalid file data'},400);blobPath=ROOT+'/files/'+encodeURIComponent(id)+'/'+String(body.item.name||'upload').replace(/[^a-zA-Z0-9._-]/g,'_');const bytes=Uint8Array.from(atob(match[2]),c=>c.charCodeAt(0));changes[blobPath]=bytes;body.item.blobPath=blobPath;body.item.mime=match[1]||body.item.mime||'application/octet-stream'}else if(body.item.kind==='file'){const oldItem=m.items.find(x=>x.id===id);if(oldItem&&oldItem.blobPath)body.item.blobPath=oldItem.blobPath}const revision=await writeFiles(env,{...changes,[MANIFEST]:JSON.stringify({version:1,updatedAt:new Date().toISOString(),items},null,2)},ref.object.sha);
     return json({revision});
-   }
-   const fileMatch=url.pathname.match(/^\/api\/files\/([^/]+)$/);
-   if(fileMatch){
-    const id=decodeURIComponent(fileMatch[1]);
-    if(request.method==="GET"){const response=await loadBlob(env,id);return response||json({error:"File not found"},404)}
-    if(request.method==="PUT"){
-      const body=await request.json();if(typeof body.data!=="string"||!body.data.startsWith("data:"))return json({error:"File data must be a data URL"},400);
-      const match=body.data.match(/^data:([^;,]+)?;base64,(.*)$/s);if(!match)return json({error:"Unsupported file encoding"},400);
-      const bytes=Uint8Array.from(atob(match[2]),c=>c.charCodeAt(0));const path=ROOT+"/files/"+id+"/"+String(body.name||"upload").replace(/[^a-zA-Z0-9._-]/g,"_");
-      const m=await readManifest(env);const ref=await gh(env,repo(env)+"/git/ref/heads/"+(env.GITHUB_BRANCH||"main"));
-      const revision=await writeFiles(env,{[path]:bytes},ref.object.sha);
-      return json({path,revision});
-    }
    }
    return json({error:"Unknown API route"},404);
   }catch(e){return json({error:e.message||"Storage error"},e.status||500)}
