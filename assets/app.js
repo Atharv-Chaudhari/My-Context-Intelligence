@@ -15,11 +15,98 @@ function typeName(x){if(x.kind==='folder')return 'Folder';if(x.kind==='note')ret
 function icon(x){if(x.kind==='folder')return '📁';if(x.kind==='note')return '▤';const t=typeName(x);return ({PDF:'▣',Document:'▤',Excel:'▦',Presentation:'▧',Archive:'▣',Image:'▧',Video:'▶',Text:'▤',Markdown:'▤',CSV:'▦'})[t]||'▧'}
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function api(path,options={}){const res=await fetch(API_BASE+path,{...options,headers:{...(options.body?{'content-type':'application/json'}:{}),...(options.headers||{})}});if(!res.ok){let message='Storage request failed ('+res.status+')';try{const data=await res.json();message=data.error||message}catch{}throw Error(message)}return res.status===204?null:res.json()}
-async function remoteLoad(){const data=await api('/workspace');if(!Array.isArray(data.items))throw Error('Workspace manifest is invalid');remoteRevision=data.revision||null;for(const raw of data.items){const x={...raw};if(x.blobPath){try{const r=await fetch(API_BASE+'/files/'+encodeURIComponent(x.id));if(r.ok)x.blob=await r.blob()}catch(e){console.warn('Could not load file',x.name,e)}}await tx('readwrite',s=>s.put(x))}items=await getAll();remoteReady=true}
-async function remoteSave(x){if(!remoteReady||remoteSyncing)return;remoteSyncing=true;try{let fileData=null;if(x.kind==='file'&&x.blob)fileData=await blobToData(x.blob);const record={...x,blob:undefined};const saved=await api('/workspace/items/'+encodeURIComponent(x.id),{method:'PUT',body:JSON.stringify({item:record,fileData,revision:remoteRevision})});remoteRevision=saved.revision||remoteRevision}catch(e){remoteReady=false;toast('GitHub sync paused: '+e.message)}finally{remoteSyncing=false}}
-async function remoteDelete(id){if(!remoteReady)return;try{const saved=await api('/workspace/items/'+encodeURIComponent(id),{method:'DELETE',body:JSON.stringify({revision:remoteRevision})});remoteRevision=saved.revision||remoteRevision}}
+let syncQueue = Promise.resolve();
+async function remoteLoad() {
+  const data = await api('/workspace');
+  if (!Array.isArray(data.items)) throw Error('Workspace manifest is invalid');
+  remoteRevision = data.revision || null;
+  const remote = [];
+  for (const raw of data.items) {
+    const item = { ...raw };
+    delete item.blob;
+    if (item.kind === 'file' && item.blobSha) {
+      const response = await fetch(API_BASE + '/files/' + encodeURIComponent(item.id));
+      if (!response.ok) throw Error('Could not download ' + item.name + ' (' + response.status + ')');
+      item.blob = await response.blob();
+    }
+    remote.push(item);
+  }
+  await tx('readwrite', store => store.clear());
+  for (const item of remote) await tx('readwrite', store => store.put(item));
+  items = await getAll();
+  remoteReady = true;
+}
+function enqueueSync(task) {
+  const next = syncQueue.then(task, task);
+  syncQueue = next.catch(() => {});
+  return next;
+}
+async function refreshRemoteAfterConflict() {
+  const data = await api('/workspace');
+  if (!Array.isArray(data.items)) throw Error('Workspace manifest is invalid');
+  remoteRevision = data.revision || null;
+  const remote = [];
+  for (const raw of data.items) {
+    const item = { ...raw };
+    if (item.kind === 'file' && item.blobSha) {
+      const response = await fetch(API_BASE + '/files/' + encodeURIComponent(item.id));
+      if (!response.ok) throw Error('Could not refresh ' + item.name);
+      item.blob = await response.blob();
+    }
+    remote.push(item);
+  }
+  await tx('readwrite', store => store.clear());
+  for (const item of remote) await tx('readwrite', store => store.put(item));
+  items = await getAll();
+}
+async function remoteSave(item) {
+  if (!remoteReady) return;
+  return enqueueSync(async () => {
+    const record = { ...item };
+    let fileData = null;
+    if (record.kind === 'file' && record.blob) fileData = await blobToData(record.blob);
+    delete record.blob;
+    const send = () => api('/workspace/items/' + encodeURIComponent(item.id), {
+      method: 'PUT',
+      body: JSON.stringify({ item: record, fileData, revision: remoteRevision })
+    });
+    try {
+      const saved = await send();
+      remoteRevision = saved.revision || remoteRevision;
+    } catch (error) {
+      if (!/409|another device|changed on another device/i.test(error.message)) throw error;
+      await refreshRemoteAfterConflict();
+      const saved = await send();
+      remoteRevision = saved.revision || remoteRevision;
+    }
+  }).catch(error => {
+    toast('Cloud sync failed: ' + error.message + '. Your local copy is still on this device.');
+    throw error;
+  });
+}
+async function remoteDelete(id) {
+  if (!remoteReady) return;
+  return enqueueSync(async () => {
+    const send = () => api('/workspace/items/' + encodeURIComponent(id), {
+      method: 'DELETE',
+      body: JSON.stringify({ revision: remoteRevision })
+    });
+    try {
+      const saved = await send();
+      remoteRevision = saved.revision || remoteRevision;
+    } catch (error) {
+      if (!/409|another device|changed on another device/i.test(error.message)) throw error;
+      await refreshRemoteAfterConflict();
+      const saved = await send();
+      remoteRevision = saved.revision || remoteRevision;
+    }
+  }).catch(error => {
+    toast('Cloud delete failed: ' + error.message + '. Refresh and retry.');
+    throw error;
+  });
+}
 function tx(mode,fn){return new Promise((res,rej)=>{const t=db.transaction(STORE,mode),s=t.objectStore(STORE);let req;try{req=fn(s)}catch(e){rej(e);return}t.oncomplete=()=>res(req?.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||Error('Database transaction aborted'))})}
-const put=async x=>{await tx('readwrite',s=>s.put(x));if(remoteReady)await remoteSave(x)},del=async id=>{await tx('readwrite',s=>s.delete(id));if(remoteReady)await remoteDelete(id)},getAll=()=>tx('readonly',s=>s.getAll());
+const put=async x=>{await tx('readwrite',s=>s.put(x));if(remoteReady)await remoteSave(x)},del=async id=>{if(remoteReady)await remoteDelete(id);await tx('readwrite',s=>s.delete(id))},getAll=()=>tx('readonly',s=>s.getAll());
 async function migrateLegacy(){if(items.length)return;try{const old=await new Promise((res,rej)=>{const r=indexedDB.open('mci-workspace-v1');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onupgradeneeded=()=>{r.transaction.abort();rej(Error('No legacy workspace'))}});if(!old.objectStoreNames.contains('items')){old.close();return}const legacy=await new Promise((res,rej)=>{const t=old.transaction('items','readonly'),q=t.objectStore('items').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)});old.close();for(const item of legacy)await put(item);items=await getAll();if(items.length)toast('Previous browser workspace restored')}catch(e){/* no previous workspace exists */}}
 async function seed(){if(items.length)return;const mk=(name,kind,parentId=null,extra={})=>({id:uid(),name,kind,parentId,created:now(),modified:now(),starred:false,trashed:false,...extra});const kb=mk('Knowledge Base','folder'),ai=mk('AI & Machine Learning','folder',kb.id),de=mk('Data Engineering','folder',kb.id),qc=mk('Quantum Computing','folder',kb.id),cv=mk('Computer Vision','folder',kb.id),docs=mk('Documents','folder'),media=mk('Media & Assets','folder'),projects=mk('Projects','folder'),personal=mk('Personal Notes','folder');const nn=mk('Neural Networks Notes.md','note',ai.id,{content:'# Neural Networks\\n\\nNeural networks are computational models inspired by biological neural systems.\\n\\n## Key Concepts\\n- Artificial neurons and layers\\n- Activation functions\\n- Backpropagation\\n- Gradient descent\\n\\n## Popular Architectures\\n\\n\`\`\`python\\nmodel = Sequential([\\n  Dense(128, activation=\"relu\"),\\n  Dense(64, activation=\"relu\"),\\n  Dense(10, activation=\"softmax\")\\n])\\n\`\`\`',size:320});for(const x of [kb,ai,de,qc,cv,docs,media,projects,personal,nn])await put(x);expanded.add(kb.id);expanded.add(ai.id);currentFolder=ai.id;items=await getAll()}
 function pathOf(id){const a=[];while(id){const x=byId(id);if(!x)break;a.unshift(x.name);id=x.parentId}return a.length?' / '+a.join(' / '):'Workspace'}
