@@ -42,7 +42,12 @@ function decodeBase64(value) {
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
-function bytesToBase64(bytes) {\n  let binary = "";\n  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));\n  return btoa(binary);\n}\nfunction dataUrlBytes(value) {
+function bytesToBase64(bytes) {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+}
+function dataUrlBytes(value) {
   const match = /^data:([^;,]+)?;base64,([\\s\\S]*)$/.exec(value || "");
   if (!match) throw Object.assign(new Error("Invalid file data URL"), { status: 400 });
   const binary = atob(match[2]);
