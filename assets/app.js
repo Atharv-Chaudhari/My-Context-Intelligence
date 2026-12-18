@@ -81,6 +81,10 @@ function init(){
  const sidebarToggle=addToggle('sidebarToggle','Hide navigation sidebar','☰',topActions);
  const folderToggle=addToggle('folderToggle','Hide folder tree','▤',$('.folder-panel-head'));
  const previewToggle=addToggle('previewToggle','Hide preview panel','◧',$('.inspector-top'));
+ const folderBarToggle=addToggle('folderBarToggle','Hide folder tree','▤',$('.workspace-actions'));
+ const previewBarToggle=addToggle('previewBarToggle','Hide preview panel','◧',$('.workspace-actions'));
+ folderBarToggle.onclick=()=>setPanel('tree',!app.classList.contains('tree-hidden'));
+ previewBarToggle.onclick=()=>setPanel('preview',!app.classList.contains('preview-hidden'));
  const setPanel=(key,hidden)=>{app.classList.toggle(key+'-hidden',hidden);localStorage.setItem('mci-'+key+'-hidden',String(hidden))};
  sidebarToggle.onclick=()=>setPanel('sidebar',!app.classList.contains('sidebar-hidden'));
  folderToggle.onclick=()=>setPanel('tree',!app.classList.contains('tree-hidden'));
