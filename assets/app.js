@@ -128,21 +128,6 @@ function init(){
  grid.append(folderPanel,s1,browserPanel,s2,inspectorPanel);
  applyPanels();
 
- const addToggle=(id,label,glyph,parent)=>{const b=$safe('button','panel-toggle',glyph);b.type='button';b.id=id;b.title=label;b.setAttribute('aria-label',label);parent.prepend(b);return b};
- const sidebarToggle=addToggle('sidebarToggle','Hide navigation sidebar','☰',topActions);
- const folderToggle=addToggle('folderToggle','Hide folder tree','▤',$('.folder-panel-head'));
- const previewToggle=addToggle('previewToggle','Hide preview panel','◧',$('.inspector-top'));
- const folderBarToggle=addToggle('folderBarToggle','Hide folder tree','▤',$('.workspace-actions'));
- const previewBarToggle=addToggle('previewBarToggle','Hide preview panel','◧',$('.workspace-actions'));
- folderBarToggle.onclick=()=>setPanel('tree',!app.classList.contains('tree-hidden'));
- previewBarToggle.onclick=()=>setPanel('preview',!app.classList.contains('preview-hidden'));
- const setPanel=(key,hidden)=>{app.classList.toggle(key+'-hidden',hidden);localStorage.setItem('mci-'+key+'-hidden',String(hidden))};
- sidebarToggle.onclick=()=>setPanel('sidebar',!app.classList.contains('sidebar-hidden'));
- folderToggle.onclick=()=>setPanel('tree',!app.classList.contains('tree-hidden'));
- previewToggle.onclick=()=>setPanel('preview',!app.classList.contains('preview-hidden'));
- setPanel('sidebar',localStorage.getItem('mci-sidebar-hidden')==='true');
- setPanel('tree',localStorage.getItem('mci-tree-hidden')==='true');
- setPanel('preview',localStorage.getItem('mci-preview-hidden')==='true');
  const profileMenu=$safe('div','profile-menu');profileMenu.hidden=true;
  [['Profile','View your workspace profile'],['Settings','Workspace preferences'],['Export backup','Download all workspace data']].forEach(([label,desc])=>{const b=$safe('button','profile-option');b.append($safe('strong','',label),$safe('small','',desc));b.onclick=()=>{profileMenu.hidden=true;if(label==='Export backup')exportBackup();else if(label==='Settings')setModule('settings');else toast('Local workspace profile · Account sign-in is not configured yet')};profileMenu.append(b)});
  document.body.append(profileMenu);
