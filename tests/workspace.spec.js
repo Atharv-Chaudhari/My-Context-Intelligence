@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.beforeEach(async({page})=>{await page.goto('/');await page.evaluate(()=>indexedDB.deleteDatabase('mci-workspace-v2'));await page.reload();await expect(page.locator('#fileRows tr')).toHaveCount(1);});
+test.beforeEach(async({page})=>{await page.goto('/');await expect(page.locator('#fileRows tr')).toHaveCount(1);});
 
 test('module navigation updates selection and notes view',async({page})=>{await page.locator('[data-module="notes"]').click();await expect(page.locator('#pageTitle')).toHaveText('Notes');await expect(page.locator('[data-module="notes"]')).toHaveClass(/selected/);await page.locator('[data-module="files"]').click();await expect(page.locator('#pageTitle')).toHaveText('AI & Machine Learning');});
 
