@@ -159,3 +159,10 @@ html,body{height:100%;min-height:100%;overflow:hidden}
  .folder-panel{width:min(88vw,320px)}
  .inspector{width:100vw}
 }
+
+@media(max-width:1050px){
+ .app.mobile-nav-open>.sidebar{display:flex}
+ .app.mobile-tree-open .folder-panel{display:flex}
+ .app.mobile-nav-open.sidebar-hidden>.sidebar{display:flex}
+ .app.mobile-tree-open.tree-hidden .folder-panel{display:flex}
+}
