@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "static/css/welcome.css"
       - ".github/workflows/pages-redirect.yml"
   workflow_dispatch:
 
@@ -46,6 +47,18 @@ jobs:
             const html = Buffer.from(response.data.content, 'base64').toString('utf8');
             fs.mkdirSync('_site', { recursive: true });
             fs.writeFileSync('_site/index.html', html);
+            const cssResponse = await github.rest.repos.getContent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path: 'static/css/welcome.css',
+              ref: context.ref
+            });
+            if (Array.isArray(cssResponse.data) || !cssResponse.data.content) {
+              throw new Error('static/css/welcome.css was not found or is not a regular file');
+            }
+            const css = Buffer.from(cssResponse.data.content, 'base64').toString('utf8');
+            fs.mkdirSync('_site/static/css', { recursive: true });
+            fs.writeFileSync('_site/static/css/welcome.css', css);
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
