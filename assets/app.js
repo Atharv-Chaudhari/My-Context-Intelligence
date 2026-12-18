@@ -17,9 +17,29 @@ function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.
 async function api(path,options={}){const res=await fetch(API_BASE+path,{...options,headers:{...(options.body?{'content-type':'application/json'}:{}),...(options.headers||{})}});if(!res.ok){let message='Storage request failed ('+res.status+')';try{const data=await res.json();message=data.error||message}catch{}throw Error(message)}return res.status===204?null:res.json()}
 let syncQueue = Promise.resolve();
 async function remoteLoad() {
+  const localBeforeSync = await getAll();
   const data = await api('/workspace');
   if (!Array.isArray(data.items)) throw Error('Workspace manifest is invalid');
   remoteRevision = data.revision || null;
+  if (data.items.length === 0 && localBeforeSync.length > 0) {
+    remoteReady = true;
+    await enqueueSync(async () => {
+      const outgoing = [];
+      for (const local of localBeforeSync) {
+        const item = { ...local };
+        if (item.kind === 'file' && item.blob) item.fileData = await blobToData(item.blob);
+        delete item.blob;
+        outgoing.push(item);
+      }
+      const saved = await api('/workspace', {
+        method: 'PUT',
+        body: JSON.stringify({ items: outgoing, revision: remoteRevision })
+      });
+      remoteRevision = saved.revision || remoteRevision;
+    });
+    items = await getAll();
+    return;
+  }
   const remote = [];
   for (const raw of data.items) {
     const item = { ...raw };
