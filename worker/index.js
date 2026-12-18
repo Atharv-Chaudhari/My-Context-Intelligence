@@ -1,89 +1,223 @@
 const API = "https://api.github.com";
 const ROOT = "workspace";
 const MANIFEST = ROOT + "/manifest.json";
-const json = (data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","access-control-allow-origin":"*","access-control-allow-methods":"GET,PUT,DELETE,OPTIONS","access-control-allow-headers":"content-type"}});
+const MAX_FILE_BYTES = 8 * 1024 * 1024;
 
-async function gh(env,path,options={}) {
-  const response=await fetch(API+path,{...options,headers:{"accept":"application/vnd.github+json","authorization":"Bearer "+env.GITHUB_TOKEN,"x-github-api-version":"2022-11-28","content-type":"application/json",...(options.headers||{})}});
-  const body=await response.text();
-  if(!response.ok) throw new Error("GitHub API "+response.status+": "+body.slice(0,400));
-  return body?JSON.parse(body):null;
+const json = (data, status = 200) => new Response(JSON.stringify(data), {
+  status,
+  headers: {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "access-control-allow-origin": "*",
+    "access-control-allow-methods": "GET,PUT,DELETE,OPTIONS",
+    "access-control-allow-headers": "content-type"
+  }
+});
+const fail = (message, status = 500) => json({ error: message }, status);
+const repoPath = env => "/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO;
+const branch = env => env.GITHUB_BRANCH || "main";
+
+async function gh(env, path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
+    headers: {
+      accept: "application/vnd.github+json",
+      authorization: "Bearer " + env.GITHUB_TOKEN,
+      "x-github-api-version": "2022-11-28",
+      "content-type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+  const body = await response.text();
+  if (!response.ok) {
+    const error = new Error("GitHub API " + response.status + ": " + body.slice(0, 350));
+    error.status = response.status;
+    throw error;
+  }
+  return body ? JSON.parse(body) : null;
 }
-const repo=env=>"/repos/"+env.GITHUB_OWNER+"/"+env.GITHUB_REPO;
-async function readFile(env,path) {
-  try { const file=await gh(env,repo(env)+"/contents/"+path+"?ref="+encodeURIComponent(env.GITHUB_BRANCH||"main")); return {sha:file.sha,content:new TextDecoder().decode(Uint8Array.from(atob(file.content.replace(/\n/g,"")),c=>c.charCodeAt(0)))}; }
-  catch(e){ if(String(e).includes("404")) return null; throw e; }
+function decodeBase64(value) {
+  const binary = atob(value.replace(/\\s/g, ""));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function dataUrlBytes(value) {
+  const match = /^data:([^;,]+)?;base64,([\\s\\S]*)$/.exec(value || "");
+  if (!match) throw Object.assign(new Error("Invalid file data URL"), { status: 400 });
+  const binary = atob(match[2]);
+  if (binary.length > MAX_FILE_BYTES) throw Object.assign(new Error("Files are limited to 8 MB each in this GitHub-backed workspace."), { status: 413 });
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return { bytes, mime: match[1] || "application/octet-stream" };
+}
+async function getHead(env) {
+  const ref = await gh(env, repoPath(env) + "/git/ref/heads/" + encodeURIComponent(branch(env)));
+  return ref.object.sha;
 }
 async function readManifest(env) {
-  const file=await readFile(env,MANIFEST);
-  if(!file)return {sha:null,items:[],revision:null};
-  const manifest=JSON.parse(file.content);
-  return {sha:file.sha,items:Array.isArray(manifest.items)?manifest.items:[],revision:manifest.revision||null};
-}
-function bytesToB64(bytes){let out="";for(let i=0;i<bytes.length;i+=0x8000)out+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(out)}
-async function readBlob(env,path){const file=await readFile(env,path);if(!file)return null;return Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))}
-async function writeFiles(env,changes,expectedRevision) {
-  const branch=env.GITHUB_BRANCH||"main";
-  const ref=await gh(env,repo(env)+"/git/ref/heads/"+branch);
-  const parent=ref.object.sha;
-  if(expectedRevision && expectedRevision!==parent) throw Object.assign(new Error("Workspace changed on another device. Refresh and retry."),{status:409});
-  const base=await gh(env,repo(env)+"/git/commits/"+parent);
-  const tree=[];
-  for(const [path,value] of Object.entries(changes)){
-    if(value===null){tree.push({path,mode:"100644",type:"blob",sha:null});continue}
-    const blob=await gh(env,repo(env)+"/git/blobs",{method:"POST",body:JSON.stringify({content:typeof value==="string"?value:bytesToB64(value),encoding:typeof value==="string"?"utf-8":"base64"})});
-    tree.push({path,mode:"100644",type:"blob",sha:blob.sha});
+  try {
+    const file = await gh(env, repoPath(env) + "/contents/" + MANIFEST + "?ref=" + encodeURIComponent(branch(env)));
+    const text = file.encoding === "base64" ? decodeBase64(file.content) : file.content;
+    const manifest = JSON.parse(text || "{}");
+    return { items: Array.isArray(manifest.items) ? manifest.items : [] };
+  } catch (error) {
+    if (error.status === 404) return { items: [] };
+    throw error;
   }
-  const newTree=await gh(env,repo(env)+"/git/trees",{method:"POST",body:JSON.stringify({base_tree:base.tree.sha,tree})});
-  const commit=await gh(env,repo(env)+"/git/commits",{method:"POST",body:JSON.stringify({message:"MCI workspace sync",tree:newTree.sha,parents:[parent]})});
-  await gh(env,repo(env)+"/git/refs/heads/"+branch,{method:"PATCH",body:JSON.stringify({sha:commit.sha,force:false})});
+}
+async function createBlob(env, content, encoding) {
+  const result = await gh(env, repoPath(env) + "/git/blobs", {
+    method: "POST",
+    body: JSON.stringify({ content, encoding })
+  });
+  return result.sha;
+}
+async function commitChanges(env, changes, expectedRevision) {
+  const parent = await getHead(env);
+  if (expectedRevision && expectedRevision !== parent) {
+    throw Object.assign(new Error("Workspace changed on another device. Refresh before saving again."), { status: 409 });
+  }
+  const parentCommit = await gh(env, repoPath(env) + "/git/commits/" + parent);
+  const tree = [];
+  for (const change of changes) {
+    tree.push({
+      path: change.path,
+      mode: "100644",
+      type: "blob",
+      sha: change.delete ? null : await createBlob(env, change.content, change.encoding || "utf-8")
+    });
+  }
+  const nextTree = await gh(env, repoPath(env) + "/git/trees", {
+    method: "POST",
+    body: JSON.stringify({ base_tree: parentCommit.tree.sha, tree })
+  });
+  const commit = await gh(env, repoPath(env) + "/git/commits", {
+    method: "POST",
+    body: JSON.stringify({ message: "MCI workspace sync", tree: nextTree.sha, parents: [parent] })
+  });
+  try {
+    await gh(env, repoPath(env) + "/git/refs/heads/" + encodeURIComponent(branch(env)), {
+      method: "PATCH",
+      body: JSON.stringify({ sha: commit.sha, force: false })
+    });
+  } catch (error) {
+    if (error.status === 422) throw Object.assign(new Error("Another device saved first. Refresh the workspace and retry; no remote data was overwritten."), { status: 409 });
+    throw error;
+  }
   return commit.sha;
 }
-async function loadBlob(env,id){
-  const m=await readManifest(env);const item=m.items.find(x=>x.id===id);
-  if(!item||!item.blobPath)return null;
-  const file=await readFile(env,item.blobPath);
-  if(!file)return null;
-  const raw=Uint8Array.from(atob(file.content),c=>c.charCodeAt(0));
-  return new Response(raw,{headers:{"content-type":item.mime||"application/octet-stream","cache-control":"no-store","access-control-allow-origin":"*"}});
+async function loadFile(env, item) {
+  if (!item || !item.blobSha) return fail("File content not found", 404);
+  const blob = await gh(env, repoPath(env) + "/git/blobs/" + item.blobSha);
+  if (blob.encoding !== "base64") return fail("Unsupported Git blob encoding", 415);
+  const binary = atob(blob.content.replace(/\\s/g, ""));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new Response(bytes, {
+    headers: {
+      "content-type": item.mime || "application/octet-stream",
+      "content-length": String(bytes.byteLength),
+      "cache-control": "no-store"
+    }
+  });
 }
+
 export default {
- async fetch(request,env){
-  const url=new URL(request.url);
-  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,PUT,DELETE,OPTIONS","access-control-allow-headers":"content-type"}});
-  if(!url.pathname.startsWith("/api/"))return env.ASSETS.fetch(request);
-  if(!env.GITHUB_TOKEN||!env.GITHUB_OWNER||!env.GITHUB_REPO)return json({error:"GitHub storage is not configured. Set GITHUB_TOKEN, GITHUB_OWNER and GITHUB_REPO Worker secrets."},503);
-  try {
-   if(url.pathname==="/api/workspace"&&request.method==="GET"){
-    const m=await readManifest(env);const ref=await gh(env,repo(env)+"/git/ref/heads/"+(env.GITHUB_BRANCH||"main"));
-    return json({items:m.items,revision:ref.object.sha});
-   }
-   if(url.pathname==="/api/workspace/items"&&request.method==="PUT"){
-    const body=await request.json();const m=await readManifest(env);const ref=await gh(env,repo(env)+"/git/ref/heads/"+(env.GITHUB_BRANCH||"main"));
-    if(body.revision&&body.revision!==ref.object.sha)return json({error:"Workspace changed on another device. Refresh and retry."},409);
-    const incoming=Array.isArray(body.items)?body.items:[];const map=new Map(m.items.map(x=>[x.id,x]));for(const x of incoming)map.set(x.id,x);
-    const revision=await writeFiles(env,{[MANIFEST]:JSON.stringify({version:1,updatedAt:new Date().toISOString(),items:[...map.values()]},null,2)},ref.object.sha);
-    return json({revision});
-   }
-   const fileMatch=url.pathname.match(/^\\/api\\/files\\/([^/]+)$/);
-   if(fileMatch&&request.method==="GET"){
-    const m=await readManifest(env);const item=m.items.find(x=>x.id===decodeURIComponent(fileMatch[1]));
-    if(!item||!item.blobPath)return json({error:"File not found"},404);
-    const bytes=await readBlob(env,item.blobPath);if(!bytes)return json({error:"File content missing"},404);
-    return new Response(bytes,{headers:{"content-type":item.mime||"application/octet-stream","cache-control":"no-store","access-control-allow-origin":"*"}});
-   }
-   const itemMatch=url.pathname.match(/^\/api\/workspace\/items\/([^/]+)$/);
-   if(itemMatch){
-    const id=decodeURIComponent(itemMatch[1]),body=request.method==="PUT"?await request.json():{};
-    const m=await readManifest(env);const ref=await gh(env,repo(env)+"/git/ref/heads/"+(env.GITHUB_BRANCH||"main"));
-    if(body.revision&&body.revision!==ref.object.sha)return json({error:"Workspace changed on another device. Refresh and retry."},409);
-    let items=m.items.filter(x=>x.id!==id);
-    if(request.method==="PUT"){if(!body.item||body.item.id!==id)return json({error:"Invalid item payload"},400);items.push(body.item)}
-    else if(request.method!=="DELETE")return json({error:"Method not allowed"},405);
-    let blobPath=null;const changes={};if(body.fileData){const match=String(body.fileData).match(/^data:([^;,]+)?;base64,(.*)$/s);if(!match)return json({error:'Invalid file data'},400);blobPath=ROOT+'/files/'+encodeURIComponent(id)+'/'+String(body.item.name||'upload').replace(/[^a-zA-Z0-9._-]/g,'_');const bytes=Uint8Array.from(atob(match[2]),c=>c.charCodeAt(0));changes[blobPath]=bytes;body.item.blobPath=blobPath;body.item.mime=match[1]||body.item.mime||'application/octet-stream'}else if(body.item.kind==='file'){const oldItem=m.items.find(x=>x.id===id);if(oldItem&&oldItem.blobPath)body.item.blobPath=oldItem.blobPath}const revision=await writeFiles(env,{...changes,[MANIFEST]:JSON.stringify({version:1,updatedAt:new Date().toISOString(),items},null,2)},ref.object.sha);
-    return json({revision});
-   }
-   return json({error:"Unknown API route"},404);
-  }catch(e){return json({error:e.message||"Storage error"},e.status||500)}
- }
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "OPTIONS") return new Response(null, {
+      status: 204,
+      headers: {
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "GET,PUT,DELETE,OPTIONS",
+        "access-control-allow-headers": "content-type"
+      }
+    });
+    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (!env.GITHUB_TOKEN || !env.GITHUB_OWNER || !env.GITHUB_REPO) {
+      return fail("GitHub storage is not configured. Add GITHUB_TOKEN as a Worker secret and set GITHUB_OWNER, GITHUB_REPO and GITHUB_BRANCH.", 503);
+    }
+    try {
+      if (url.pathname === "/api/health" && request.method === "GET") {
+        const revision = await getHead(env);
+        return json({ ok: true, storage: "github", revision, branch: branch(env) });
+      }
+      if (url.pathname === "/api/workspace" && request.method === "GET") {
+        const [manifest, revision] = await Promise.all([readManifest(env), getHead(env)]);
+        return json({ items: manifest.items, revision });
+      }
+      if (url.pathname === "/api/workspace" && request.method === "PUT") {
+        const body = await request.json();
+        if (!Array.isArray(body.items)) return fail("Expected an items array", 400);
+        const old = await readManifest(env);
+        const oldById = new Map(old.items.map(item => [item.id, item]));
+        const items = [];
+        const changes = [];
+        for (const input of body.items) {
+          if (!input || typeof input.id !== "string" || !input.name || !["folder", "note", "file"].includes(input.kind)) return fail("Invalid workspace item", 400);
+          const item = { ...input };
+          delete item.blob;
+          if (item.kind === "file" && input.fileData) {
+            const file = dataUrlBytes(input.fileData);
+            const blobSha = await createBlob(env, btoa(String.fromCharCode(...file.bytes)), "base64");
+            item.blobSha = blobSha;
+            item.mime = file.mime;
+          } else if (item.kind === "file" && oldById.has(item.id)) {
+            item.blobSha = oldById.get(item.id).blobSha;
+          }
+          delete item.fileData;
+          items.push(item);
+        }
+        const revision = await commitChanges(env, [{
+          path: MANIFEST,
+          content: JSON.stringify({ version: 2, updatedAt: new Date().toISOString(), items }),
+          encoding: "utf-8"
+        }], body.revision);
+        return json({ revision, count: items.length });
+      }
+      if (url.pathname === "/api/files/" && request.method === "GET") return fail("File id is required", 400);
+      const fileMatch = /^\\/api\\/files\\/([^/]+)$/.exec(url.pathname);
+      if (fileMatch && request.method === "GET") {
+        const manifest = await readManifest(env);
+        const item = manifest.items.find(entry => entry.id === decodeURIComponent(fileMatch[1]));
+        return loadFile(env, item);
+      }
+      const itemMatch = /^\\/api\\/workspace\\/items\\/([^/]+)$/.exec(url.pathname);
+      if (itemMatch) {
+        const id = decodeURIComponent(itemMatch[1]);
+        const body = request.method === "PUT" ? await request.json() : {};
+        const manifest = await readManifest(env);
+        const current = manifest.items.find(item => item.id === id);
+        if (request.method !== "PUT" && request.method !== "DELETE") return fail("Method not allowed", 405);
+        let nextItems = manifest.items.filter(item => item.id !== id);
+        const changes = [];
+        if (request.method === "PUT") {
+          if (!body.item || body.item.id !== id || !["folder", "note", "file"].includes(body.item.kind)) return fail("Invalid item payload", 400);
+          const item = { ...body.item };
+          delete item.blob;
+          if (body.fileData) {
+            const file = dataUrlBytes(body.fileData);
+            item.blobSha = await createBlob(env, btoa(String.fromCharCode(...file.bytes)), "base64");
+            item.mime = file.mime;
+          } else if (item.kind === "file" && current && current.blobSha) {
+            item.blobSha = current.blobSha;
+          }
+          nextItems.push(item);
+        } else if (current && current.blobSha) {
+          changes.push({ path: ROOT + "/files/" + id + ".bin", delete: true });
+        }
+        changes.push({
+          path: MANIFEST,
+          content: JSON.stringify({ version: 2, updatedAt: new Date().toISOString(), items: nextItems }),
+          encoding: "utf-8"
+        });
+        const revision = await commitChanges(env, changes, body.revision);
+        return json({ revision });
+      }
+      return fail("Unknown API route", 404);
+    } catch (error) {
+      return fail(error.message || "Storage error", error.status || 500);
+    }
+  }
 };
