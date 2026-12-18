@@ -17,6 +17,36 @@ const fail = (message, status = 500) => json({ error: message }, status);
 const repoPath = env => "/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO;
 const branch = env => env.GITHUB_BRANCH || "main";
 
+function decodeJwtPart(value) {
+  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+  return JSON.parse(atob(padded));
+}
+async function verifyAccess(request, env) {
+  const audience = env.CF_ACCESS_AUD;
+  const team = env.CF_ACCESS_TEAM_DOMAIN;
+  const token = request.headers.get("cf-access-jwt-assertion");
+  if (!audience || !team) throw Object.assign(new Error("Cloudflare Access is not configured. Protect this Worker with a Cloudflare Access application and set CF_ACCESS_AUD and CF_ACCESS_TEAM_DOMAIN."), { status: 503 });
+  if (!token) throw Object.assign(new Error("Sign in through the workspace access page to use cloud storage."), { status: 401 });
+  const parts = token.split(".");
+  if (parts.length !== 3) throw Object.assign(new Error("Invalid access token"), { status: 401 });
+  const header = decodeJwtPart(parts[0]);
+  const claims = decodeJwtPart(parts[1]);
+  const issuer = "https://" + team.replace(/^https?:\\/\\//, "").replace(/\\/$/, "");
+  const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+  if (claims.iss !== issuer || !aud.includes(audience) || (claims.exp && claims.exp <= Date.now() / 1000) || (claims.nbf && claims.nbf > Date.now() / 1000)) {
+    throw Object.assign(new Error("Workspace access token is expired or not valid for this application."), { status: 401 });
+  }
+  const certResponse = await fetch(issuer + "/cdn-cgi/access/certs");
+  if (!certResponse.ok) throw Object.assign(new Error("Could not verify Cloudflare Access identity."), { status: 503 });
+  const certs = await certResponse.json();
+  const jwk = (certs.keys || []).find(key => key.kid === header.kid && key.kty === "RSA");
+  if (!jwk) throw Object.assign(new Error("Unknown Cloudflare Access signing key."), { status: 401 });
+  const publicKey = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const signature = Uint8Array.from(atob(parts[2].replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - parts[2].length % 4) % 4)), c => c.charCodeAt(0));
+  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, signature, new TextEncoder().encode(parts[0] + "." + parts[1]));
+  if (!valid) throw Object.assign(new Error("Workspace access token signature is invalid."), { status: 401 });
+}
 async function gh(env, path, options = {}) {
   const response = await fetch(API + path, {
     ...options,
@@ -139,7 +169,7 @@ export default {
         "access-control-allow-headers": "content-type"
       }
     });
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);\n    try { await verifyAccess(request, env); } catch (error) { return fail(error.message, error.status || 401); }
     if (!env.GITHUB_TOKEN || !env.GITHUB_OWNER || !env.GITHUB_REPO) {
       return fail("GitHub storage is not configured. Add GITHUB_TOKEN as a Worker secret and set GITHUB_OWNER, GITHUB_REPO and GITHUB_BRANCH.", 503);
     }
