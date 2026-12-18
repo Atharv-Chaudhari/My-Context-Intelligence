@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
 
 test.beforeEach(async({page})=>{await page.goto('/');await expect(page.locator('#fileRows tr')).toHaveCount(1);});
+test.afterEach(async({page},testInfo)=>{mkdirSync('artifacts',{recursive:true});await page.screenshot({path:'artifacts/'+testInfo.title.replace(/[^a-z0-9]+/gi,'-')+'.png',fullPage:true}).catch(()=>{});});
 
 test('module navigation updates selection and notes view',async({page})=>{await page.locator('[data-module="notes"]').click();await expect(page.locator('#pageTitle')).toHaveText('Notes');await expect(page.locator('[data-module="notes"]')).toHaveClass(/selected/);await page.locator('[data-module="files"]').click();await expect(page.locator('#pageTitle')).toHaveText('AI & Machine Learning');});
 
@@ -13,3 +15,5 @@ test('theme, list-grid toggle and independent panels',async({page})=>{await page
 test('file upload, preview and backup export',async({page})=>{await page.locator('#upload').setInputFiles({name:'sample.txt',mimeType:'text/plain',buffer:Buffer.from('MCI upload test')});await expect(page.locator('#fileRows')).toContainText('sample.txt');await page.locator('#fileRows').getByText('sample.txt').click();await expect(page.locator('#inspectorBody')).toContainText('MCI upload test');const download=page.waitForEvent('download');await page.locator('#backupBtn').click();expect((await download).suggestedFilename()).toBe('mci-workspace-backup.json');});
 
 test('mobile navigation and folder drawers can reopen',async({page})=>{await page.setViewportSize({width:390,height:844});await page.locator('#sidebarToggle').click();await expect(page.locator('.app')).toHaveClass(/mobile-nav-open/);await page.keyboard.press('Escape');await expect(page.locator('.app')).not.toHaveClass(/mobile-nav-open/);await page.locator('#treeNavigator').click();await expect(page.locator('.app')).toHaveClass(/mobile-tree-open/);await page.keyboard.press('Escape');await expect(page.locator('.app')).not.toHaveClass(/mobile-tree-open/);});
+
+test('desktop and mobile workspace screenshots',async({page})=>{mkdirSync('artifacts',{recursive:true});await page.screenshot({path:'artifacts/workspace-desktop.png',fullPage:true});await page.setViewportSize({width:390,height:844});await page.screenshot({path:'artifacts/workspace-mobile.png',fullPage:true});});
