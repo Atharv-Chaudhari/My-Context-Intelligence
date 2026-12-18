@@ -1,0 +1,1 @@
+{"name":"my-context-intelligence","private":true,"version":"1.0.0","type":"module","scripts":{"build":"node scripts/build.mjs","dev":"npx http-server . -p 4321"},"devDependencies":{"wrangler":"^4.68.0"}}
