@@ -21,7 +21,26 @@ function pathOf(id){const a=[];while(id){const x=byId(id);if(!x)break;a.unshift(
 function isDescendant(target,id){let x=byId(target);while(x){if(x.id===id)return true;x=byId(x.parentId)}return false}
 function visibleItems(){let arr;if(view==='trash')arr=items.filter(x=>x.trashed);else if(view==='starred')arr=items.filter(x=>x.starred&&!x.trashed);else if(view==='recent')arr=items.filter(x=>!x.trashed).sort((a,b)=>(b.opened||b.modified).localeCompare(a.opened||a.modified)).slice(0,50);else if(view==='notes')arr=items.filter(x=>x.kind==='note'&&!x.trashed);else arr=children(currentFolder);const q=$('#search').value.trim().toLowerCase();if(q)arr=items.filter(x=>!x.trashed&&(x.name.toLowerCase().includes(q)||(x.kind==='note'&&(x.content||'').toLowerCase().includes(q))));const sort=$('#sort').value;return [...arr].sort((a,b)=>{if(a.kind!==b.kind)return a.kind==='folder'?-1:1;if(sort==='modified')return b.modified.localeCompare(a.modified);if(sort==='created')return b.created.localeCompare(a.created);if(sort==='size')return (b.size||0)-(a.size||0);if(sort==='type')return typeName(a).localeCompare(typeName(b));return a.name.localeCompare(b.name)})}
 function render(){renderTree();renderFiles();renderCrumbs();renderStorage();const title=view==='all'?(currentFolder?byId(currentFolder)?.name||'Workspace':'Workspace'):view[0].toUpperCase()+view.slice(1);$('#pageTitle').textContent=title;$('#itemCount').textContent=visibleItems().length+' items';if(selected&&!byId(selected))selected=null;if(selected)renderInspector(byId(selected));else clearInspector()}
-function renderTree(){const root=$('#tree');root.replaceChildren();function branch(parent,depth){for(const x of children(parent).filter(i=>i.kind==='folder')){const row=$safe('div','tree-row '+(currentFolder===x.id?'selected':''));row.style.paddingLeft=(7+depth*12)+'px';const has=children(x.id).some(y=>y.kind==='folder');const caret=$safe('button','tree-caret',has?(expanded.has(x.id)?'▾':'▸'):'');caret.type='button';caret.disabled=!has;caret.setAttribute('aria-label',expanded.has(x.id)?'Collapse folder':'Expand folder');caret.onclick=e=>{e.stopPropagation();if(expanded.has(x.id))expanded.delete(x.id);else expanded.add(x.id);renderTree()};const ico=$safe('span','tree-icon','📁');const label=$safe('span','tree-label',x.name);row.append(caret,ico,label);row.onclick=()=>{currentFolder=x.id;view='all';selected=null;render()};root.append(row);if(expanded.has(x.id))branch(x.id,depth+1)}}branch(null,0)}
+function renderTree(){
+ const root=$('#tree');root.replaceChildren();
+ function branch(parent,depth){
+  for(const x of children(parent).filter(i=>!i.trashed).sort((a,b)=>(a.kind==='folder'?0:1)-(b.kind==='folder'?0:1)||a.name.localeCompare(b.name))){
+   const isFolder=x.kind==='folder',has=isFolder&&children(x.id).some(y=>!y.trashed);
+   const row=$safe('div','tree-row '+(currentFolder===x.id?'selected':'')+(isFolder?' tree-folder':' tree-leaf'));
+   row.style.paddingLeft=(7+depth*15)+'px';
+   const caret=$safe('button','tree-caret',isFolder?(has?(expanded.has(x.id)?'▾':'▸'):'·'):'');
+   caret.type='button';caret.disabled=!isFolder||!has;caret.setAttribute('aria-label',expanded.has(x.id)?'Collapse '+x.name:'Expand '+x.name);
+   caret.onclick=e=>{e.stopPropagation();if(expanded.has(x.id))expanded.delete(x.id);else expanded.add(x.id);renderTree()};
+   const ico=$safe('span','tree-icon',isFolder?'📁':x.kind==='note'?'▤':icon(x));
+   const label=$safe('span','tree-label',x.name);
+   row.append(caret,ico,label);
+   row.onclick=()=>{if(isFolder){currentFolder=x.id;view='all';selected=null;render()}else{selectItem(x)}};
+   root.append(row);
+   if(isFolder&&expanded.has(x.id))branch(x.id,depth+1);
+  }
+ }
+ branch(null,0);
+}
 function renderFiles(){const arr=visibleItems(),tbody=$('#fileRows'),grid=$('#gridItems');tbody.replaceChildren();grid.replaceChildren();$('#fileTable').hidden=mode!=='list';grid.hidden=mode!=='grid';$('#empty').hidden=arr.length!==0;for(const x of arr){const tr=$safe('tr',selected===x.id?'selected':'');const tdName=$safe('td'),wrap=$safe('div','file-name'),glyph=$safe('span','file-glyph '+x.kind,icon(x)),name=$safe('span','',x.name);wrap.append(glyph,name);tdName.append(wrap);const tdType=$safe('td','',typeName(x)),tdMod=$safe('td','',fmtDate(x.modified)),tdSize=$safe('td','',x.kind==='folder'?'—':fmtSize(x.size||0)),tdMore=$safe('td');const more=$safe('button','row-menu','•••');more.type='button';more.setAttribute('aria-label','Item actions');more.onclick=e=>{e.stopPropagation();showMenu(x,e)};tdMore.append(more);tr.append(tdName,tdType,tdMod,tdSize,tdMore);tr.onclick=()=>selectItem(x);tr.ondblclick=()=>openItem(x);tbody.append(tr);
 const card=$safe('button','grid-card');card.type='button';card.append($safe('span','file-glyph '+x.kind,icon(x)),$safe('strong','',x.name),$safe('small','',typeName(x)+' · '+fmtDate(x.modified)));card.onclick=()=>selectItem(x);card.ondblclick=()=>openItem(x);grid.append(card)}}
 function renderCrumbs(){const el=$('#breadcrumbs');el.replaceChildren();const home=$safe('span','home-crumb','⌂');home.title='Workspace root';home.onclick=()=>{currentFolder=null;view='all';selected=null;render()};el.append(home);if(view!=='all'){el.append($safe('span','crumb-arrow','›'),$safe('b','',view[0].toUpperCase()+view.slice(1)));return}const chain=[];let x=byId(currentFolder);while(x){chain.unshift(x);x=byId(x.parentId)}for(const f of chain){const b=$safe('b','',f.name);b.onclick=()=>{currentFolder=f.id;selected=null;render()};el.append($safe('span','crumb-arrow','›'),b)}}
@@ -77,6 +96,38 @@ function init(){
  const applyTheme=dark=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('mci-theme',dark?'dark':'light');$('#themeBtn').setAttribute('aria-pressed',String(dark));$('#themeBtn').innerHTML=(dark?'☾':'☀')+' <span class="toggle"></span>'};$('#themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme!=='dark'));
 
  const app=$('.app'),topActions=$('.top-actions');
+ // Rebuild the workspace controls as independent panel controls and draggable splitters.
+ const grid=$('.workspace-grid');
+ const oldPanelButtons=['sidebarToggle','folderToggle','previewToggle','folderBarToggle','previewBarToggle'];
+ oldPanelButtons.forEach(id=>document.getElementById(id)?.remove());
+ const panelState={sidebar:false,tree:false,preview:false};
+ const addPanelButton=(id,label,glyph,parent,key)=>{const b=$safe('button','panel-toggle',glyph);b.type='button';b.id=id;b.title=label;b.setAttribute('aria-label',label);parent.append(b);b.onclick=()=>{panelState[key]=!panelState[key];applyPanels()};return b};
+ const navBtn=addPanelButton('sidebarToggle','Hide or show navigation','☰',topActions,'sidebar');
+ const treeBtn=addPanelButton('folderToggle','Hide or show folder hierarchy','▤',$('.folder-panel-head'),'tree');
+ const previewBtn=addPanelButton('previewToggle','Hide or show preview','◧',$('.inspector-top'),'preview');
+ const treeQuick=addPanelButton('treeNavigator','Show or hide folder hierarchy','▤',$('.workspace-actions'),'tree');
+ const previewQuick=addPanelButton('previewNavigator','Show or hide preview','◧',$('.workspace-actions'),'preview');
+ function applyPanels(){
+  app.classList.toggle('sidebar-hidden',panelState.sidebar);
+  app.classList.toggle('tree-hidden',panelState.tree);
+  app.classList.toggle('preview-hidden',panelState.preview);
+  navBtn.textContent=panelState.sidebar?'☷':'☰';navBtn.title=panelState.sidebar?'Show navigation':'Hide navigation';
+  treeBtn.textContent=panelState.tree?'▤':'▥';treeQuick.textContent=panelState.tree?'▤':'▥';treeBtn.title=treeQuick.title=panelState.tree?'Show folder hierarchy':'Hide folder hierarchy';
+  previewBtn.textContent=panelState.preview?'◧':'◩';previewQuick.textContent=panelState.preview?'◧':'◩';previewBtn.title=previewQuick.title=panelState.preview?'Show preview':'Hide preview';
+  Object.entries(panelState).forEach(([k,v])=>localStorage.setItem('mci-'+k+'-hidden',String(v)));
+ }
+ panelState.sidebar=localStorage.getItem('mci-sidebar-hidden')==='true';
+ panelState.tree=localStorage.getItem('mci-tree-hidden')==='true';
+ panelState.preview=localStorage.getItem('mci-preview-hidden')==='true';
+ // Splitters are placed between the three work areas and support pointer dragging.
+ const splitters=[];
+ const makeSplitter=(name,after)=>{const h=$safe('div','workspace-splitter '+name);h.setAttribute('role','separator');h.setAttribute('aria-orientation','vertical');h.tabIndex=0;grid.insertBefore(h,after);splitters.push(h);let startX=0,start=0;const key=name==='splitter-tree'?'--tree-width':name==='splitter-preview'?'--preview-width':'--sidebar-width';const read=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(key))||0;h.addEventListener('pointerdown',e=>{startX=e.clientX;start=read();h.setPointerCapture(e.pointerId);document.body.classList.add('resizing-panels')});h.addEventListener('pointermove',e=>{if(!h.hasPointerCapture(e.pointerId))return;const dx=e.clientX-startX;let value=name==='splitter-preview'?start-dx:start+dx;value=Math.max(name==='splitter-preview'?260:180,Math.min(name==='splitter-preview'?520:420,value));document.documentElement.style.setProperty(key,value+'px')});const stop=()=>document.body.classList.remove('resizing-panels');h.addEventListener('pointerup',stop);h.addEventListener('pointercancel',stop);h.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const delta=e.key==='ArrowRight'?12:-12;let v=read()+(name==='splitter-preview'?-delta:delta);document.documentElement.style.setProperty(key,Math.max(180,Math.min(520,v))+'px')}});return h};
+ // Reorder grid children: folder, splitter, browser, splitter, inspector.
+ const folderPanel=$('.folder-panel'),browserPanel=$('.browser-panel'),inspectorPanel=$('.inspector');
+ const s1=makeSplitter('splitter-tree',browserPanel),s2=makeSplitter('splitter-preview',inspectorPanel);
+ grid.append(folderPanel,s1,browserPanel,s2,inspectorPanel);
+ applyPanels();
+
  const addToggle=(id,label,glyph,parent)=>{const b=$safe('button','panel-toggle',glyph);b.type='button';b.id=id;b.title=label;b.setAttribute('aria-label',label);parent.prepend(b);return b};
  const sidebarToggle=addToggle('sidebarToggle','Hide navigation sidebar','☰',topActions);
  const folderToggle=addToggle('folderToggle','Hide folder tree','▤',$('.folder-panel-head'));
