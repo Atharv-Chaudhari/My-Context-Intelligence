@@ -24,21 +24,33 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          # Fetch the branch ref instead of github.sha. This avoids SHA-256
-          # object-ID fetch issues in checkout's default ref resolution.
-          ref: refs/heads/main
-          fetch-depth: 1
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Prepare redirect site
         run: |
           mkdir -p _site
-          cp index.html _site/index.html
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <meta name="robots" content="noindex">
+            <meta http-equiv="refresh" content="0;url=https://my-context-intelligence.envisio.workers.dev/">
+            <title>My Context Intelligence</title>
+            <link rel="canonical" href="https://my-context-intelligence.envisio.workers.dev/">
+            <script>location.replace("https://my-context-intelligence.envisio.workers.dev/" + location.search + location.hash);</script>
+          </head>
+          <body>
+            <main>
+              <h1>My Context Intelligence</h1>
+              <p>Opening your workspace…</p>
+              <p><a href="https://my-context-intelligence.envisio.workers.dev/">Continue to My Context Intelligence</a></p>
+            </main>
+          </body>
+          </html>
+          HTML
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
