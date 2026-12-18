@@ -69,6 +69,21 @@ h1 .gradient{display:block;background:linear-gradient(100deg,#7968e8 4%,#a47ee8 
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:0;padding:25px 0 35px;text-align:center}.visual{grid-row:1;min-height:400px}.copy{grid-row:2}.intro{margin-inline:auto}.actions{justify-content:center}.redirect{justify-content:center}.progress{margin-inline:auto}.visual-glow{width:390px}.ring{width:330px}.card-note{left:8%}.card-graph{right:8%}.card-memory{left:8%}.card-spark{right:8%}}
 @media(max-width:560px){.welcome{padding:17px 19px 20px}.brand{font-size:12px}.brand-icon{width:37px;height:37px;border-radius:13px}.top-pill{font-size:8px;padding:8px 10px}.hero{padding:14px 0 25px}.visual{min-height:310px}.visual-glow{width:290px}.ring{width:260px}.core{width:165px}.core-word{font-size:49px}.float-card{padding:10px 11px;border-radius:13px}.float-card small{font-size:7px}.float-card strong{font-size:10px}.card-note{top:12%;left:0}.card-graph{right:0;top:20%}.card-memory{bottom:10%;left:0}.card-spark{bottom:12%;right:0}h1{font-size:clamp(47px,13vw,67px);margin-top:22px}.intro{font-size:14px;line-height:1.75;margin-top:18px}.actions{gap:8px;margin-top:26px}.enter{padding:14px 16px;font-size:12px}.secondary{font-size:11px}.footer{justify-content:center;font-size:8px}.foot-right{display:none!important}}
 @media(prefers-reduced-motion:reduce){.welcome *{animation:none!important;transition:none!important}.progress i{width:100%}}
+
+/* Real-time WebGL scene — the canvas is rendered with Three.js, not a CSS mockup. */
+.visual{position:relative;min-height:620px;overflow:visible;isolation:isolate;perspective:1200px}
+#mci-scene{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;z-index:1}
+.scene-wash{position:absolute;inset:7%;z-index:0;border-radius:50%;background:radial-gradient(ellipse at 50% 48%,#e9e2ff 0%,#f7eafa 34%,#f4f5ff 55%,transparent 72%);filter:blur(22px);animation:scene-breathe 8s ease-in-out infinite}
+.scene-label{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid #ffffffd9;border-radius:999px;background:#ffffffbd;box-shadow:0 12px 35px #7566a51b;backdrop-filter:blur(18px);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:#77718f;pointer-events:none}
+.label-top{top:8%;left:8%}.label-bottom{bottom:8%;right:7%}
+.label-pulse{width:7px;height:7px;border-radius:50%;background:#8dc9a6;box-shadow:0 0 0 5px #8dc9a622}
+.label-mark{font-size:15px;color:#9a83e8}
+.scene-hint{position:absolute;z-index:3;bottom:1%;left:50%;transform:translateX(-50%);font-size:10px;color:#aaa4bb;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
+@keyframes scene-breathe{50%{transform:scale(1.12);opacity:.72}}
+@media(max-width:900px){.visual{grid-row:1;min-height:470px}.label-top{left:7%;top:5%}.label-bottom{right:7%;bottom:5%}}
+@media(max-width:560px){.visual{min-height:340px;margin:0 -8px}.scene-label{font-size:8px;padding:8px 10px}.scene-hint{font-size:8px;bottom:0}.label-top{top:4%;left:3%}.label-bottom{bottom:4%;right:3%}}
+@media(prefers-reduced-motion:reduce){.scene-wash{animation:none}}
+
 </style></head><body>
 <div id="mci-intro" aria-hidden="true"><div class="background background0"></div><div class="background background1"></div><div class="background background2"></div><div class="background background3"></div><div class="background background4"></div><div class="background background5"></div><div class="background background6"></div><div class="background background7"></div><div class="criterion"><div class="text text0">W</div><div class="text text1">e</div><div class="text text2">l</div><div class="text text3">c</div><div class="text text4">o</div><div class="text text5">m</div><div class="text text6">e</div><div class="text text7">: )</div><div class="frame frame0"></div><div class="frame frame1"></div><div class="frame frame2"></div><div class="frame frame3"></div><div class="frame frame4"></div><div class="frame frame5"></div><div class="frame frame6"></div><div class="frame frame7"></div><div class="particle particle00"></div><div class="particle particle01"></div><div class="particle particle02"></div><div class="particle particle03"></div><div class="particle particle04"></div><div class="particle particle05"></div><div class="particle particle06"></div><div class="particle particle07"></div><div class="particle particle08"></div><div class="particle particle09"></div><div class="particle particle010"></div><div class="particle particle011"></div><div class="particle particle10"></div><div class="particle particle11"></div><div class="particle particle12"></div><div class="particle particle13"></div><div class="particle particle14"></div><div class="particle particle15"></div><div class="particle particle16"></div><div class="particle particle17"></div><div class="particle particle18"></div><div class="particle particle19"></div><div class="particle particle110"></div><div class="particle particle111"></div><div class="particle particle20"></div><div class="particle particle21"></div><div class="particle particle22"></div><div class="particle particle23"></div><div class="particle particle24"></div><div class="particle particle25"></div><div class="particle particle26"></div><div class="particle particle27"></div><div class="particle particle28"></div><div class="particle particle29"></div><div class="particle particle210"></div><div class="particle particle211"></div><div class="particle particle30"></div><div class="particle particle31"></div><div class="particle particle32"></div><div class="particle particle33"></div><div class="particle particle34"></div><div class="particle particle35"></div><div class="particle particle36"></div><div class="particle particle37"></div><div class="particle particle38"></div><div class="particle particle39"></div><div class="particle particle310"></div><div class="particle particle311"></div><div class="particle particle40"></div><div class="particle particle41"></div><div class="particle particle42"></div><div class="particle particle43"></div><div class="particle particle44"></div><div class="particle particle45"></div><div class="particle particle46"></div><div class="particle particle47"></div><div class="particle particle48"></div><div class="particle particle49"></div><div class="particle particle410"></div><div class="particle particle411"></div><div class="particle particle50"></div><div class="particle particle51"></div><div class="particle particle52"></div><div class="particle particle53"></div><div class="particle particle54"></div><div class="particle particle55"></div><div class="particle particle56"></div><div class="particle particle57"></div><div class="particle particle58"></div><div class="particle particle59"></div><div class="particle particle510"></div><div class="particle particle511"></div><div class="particle particle60"></div><div class="particle particle61"></div><div class="particle particle62"></div><div class="particle particle63"></div><div class="particle particle64"></div><div class="particle particle65"></div><div class="particle particle66"></div><div class="particle particle67"></div><div class="particle particle68"></div><div class="particle particle69"></div><div class="particle particle610"></div><div class="particle particle611"></div><div class="particle particle70"></div><div class="particle particle71"></div><div class="particle particle72"></div><div class="particle particle73"></div><div class="particle particle74"></div><div class="particle particle75"></div><div class="particle particle76"></div><div class="particle particle77"></div><div class="particle particle78"></div><div class="particle particle79"></div><div class="particle particle710"></div><div class="particle particle711"></div></div></div>
 <main class="welcome">
@@ -80,16 +95,90 @@ h1 .gradient{display:block;background:linear-gradient(100deg,#7968e8 4%,#a47ee8 
 <div class="actions"><a class="enter" id="enter" href="https://my-context-intelligence.envisio.workers.dev/">Explore your workspace <span class="arrow">↗</span></a><a class="secondary" href="https://my-context-intelligence.envisio.workers.dev/">I’m ready to explore</a></div>
 <div class="redirect">Taking you to your workspace in <b id="seconds">30</b> seconds</div><div class="progress"><i></i></div>
 </div>
-<div class="visual" aria-hidden="true"><div class="visual-glow"></div><div class="ring"></div><div class="core"><span class="core-word">MCI</span></div>
-<div class="float-card card-note"><small>Captured thought</small><strong>Ideas become connections.</strong></div>
-<div class="float-card card-graph"><small>Knowledge graph</small><strong>Growing every day</strong><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="float-card card-memory"><small>Connected memory</small><strong>Everything has a place</strong><div class="memory-dots"><i></i><i></i><i></i><i></i></div></div>
-<div class="float-card card-spark"><small>Discover</small><strong><span class="spark-icon">✳</span> Explore something new</strong></div>
-<i class="node n1"></i><i class="node n2"></i><i class="node n3"></i>
+<div class="visual" id="mci-visual" aria-label="Interactive three-dimensional knowledge constellation">
+  <div class="scene-wash"></div>
+  <canvas id="mci-scene"></canvas>
+  <div class="scene-label label-top"><span class="label-pulse"></span> A universe of connected ideas</div>
+  <div class="scene-label label-bottom"><span class="label-mark">✦</span> Explore · Connect · Create</div>
+  <div class="scene-hint">Move your cursor to explore</div>
 </div>
 </section>
 <footer class="footer"><span>A universe of ideas, in one place.</span><span class="foot-right">NOTES <i class="footer-dot"></i> KNOWLEDGE <i class="footer-dot"></i> DISCOVERY</span></footer>
 </main>
 <script>
 (()=>{const target=new URL("https://my-context-intelligence.envisio.workers.dev/");target.search=location.search;target.hash=location.hash;const link=document.getElementById("enter"),seconds=document.getElementById("seconds");link.href=target.href;let left=30;const timer=setInterval(()=>{left--;seconds.textContent=String(left);if(left<=0){clearInterval(timer);location.replace(target.href)}},1000);link.addEventListener("click",()=>clearInterval(timer));})();
-</script></body></html>
+</script>
+<script type="module">
+(async()=>{
+ const canvas=document.getElementById('mci-scene');
+ const host=document.getElementById('mci-visual');
+ if(!canvas||!host)return;
+ try{
+  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(34,1,.1,100);
+  camera.position.set(0,0,12);
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.25;
+  scene.add(new THREE.HemisphereLight(0xffffff,0xd8c8f4,2.1));
+  const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(5,7,8);scene.add(key);
+  const rim=new THREE.PointLight(0xa78bfa,65,24);rim.position.set(-5,2,3);scene.add(rim);
+  const pink=new THREE.PointLight(0xffb5d1,42,20);pink.position.set(4,-3,2);scene.add(pink);
+  const world=new THREE.Group();scene.add(world);
+  const core=new THREE.Group();world.add(core);
+  const crystalGeo=new THREE.IcosahedronGeometry(1.65,2);
+  const crystalMat=new THREE.MeshPhysicalMaterial({color:0xc8b8ff,metalness:.32,roughness:.16,transmission:.26,thickness:1.4,ior:1.35,clearcoat:1,clearcoatRoughness:.08,flatShading:false});
+  const crystal=new THREE.Mesh(crystalGeo,crystalMat);core.add(crystal);
+  const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(.94,1),new THREE.MeshPhysicalMaterial({color:0xffd9e8,metalness:.22,roughness:.12,emissive:0x7c59d8,emissiveIntensity:.24,transparent:true,opacity:.82,wireframe:true}));
+  core.add(inner);
+  const coreWire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.05,1),new THREE.MeshBasicMaterial({color:0xa18be9,wireframe:true,transparent:true,opacity:.22}));
+  core.add(coreWire);
+  const orbitMat1=new THREE.MeshStandardMaterial({color:0xb9a4f4,metalness:.55,roughness:.24,transparent:true,opacity:.82});
+  const orbit1=new THREE.Mesh(new THREE.TorusGeometry(2.55,.018,12,180),orbitMat1);orbit1.rotation.set(.95,.25,.2);core.add(orbit1);
+  const orbit2=new THREE.Mesh(new THREE.TorusGeometry(3.05,.012,10,180),new THREE.MeshStandardMaterial({color:0xf0a9c4,metalness:.5,roughness:.25,transparent:true,opacity:.7}));orbit2.rotation.set(1.18,-.62,.7);core.add(orbit2);
+  const orbit3=new THREE.Mesh(new THREE.TorusGeometry(2.25,.009,8,160),new THREE.MeshStandardMaterial({color:0x9fc7f2,metalness:.35,roughness:.3,transparent:true,opacity:.75}));orbit3.rotation.set(.35,1.05,-.5);core.add(orbit3);
+  const nodeGroup=new THREE.Group();core.add(nodeGroup);
+  const nodeColors=[0xa58be9,0xf1a5c1,0x8dbce9,0xa4d7c2,0xf2c68f,0xc5a8f2];
+  const nodes=[];
+  for(let i=0;i<18;i++){
+   const phi=Math.acos(2*(i+.5)/18-1),theta=Math.PI*(1+Math.sqrt(5))*i;
+   const p=new THREE.Vector3(3.35*Math.cos(theta)*Math.sin(phi),3.35*Math.sin(theta)*Math.sin(phi),3.35*Math.cos(phi));
+   const size=i%4===0?.105:.065;
+   const mesh=new THREE.Mesh(new THREE.SphereGeometry(size,20,20),new THREE.MeshPhysicalMaterial({color:nodeColors[i%nodeColors.length],metalness:.22,roughness:.2,emissive:nodeColors[i%nodeColors.length],emissiveIntensity:.16,clearcoat:1}));
+   mesh.position.copy(p);nodeGroup.add(mesh);nodes.push(mesh);
+  }
+  const linePositions=[];
+  for(let i=0;i<nodes.length;i++){for(let j=i+1;j<nodes.length;j++){if(nodes[i].position.distanceTo(nodes[j].position)<2.25){linePositions.push(...nodes[i].position.toArray(),...nodes[j].position.toArray());}}}
+  const lineGeo=new THREE.BufferGeometry();lineGeo.setAttribute('position',new THREE.Float32BufferAttribute(linePositions,3));
+  const lines=new THREE.LineSegments(lineGeo,new THREE.LineBasicMaterial({color:0xa996e8,transparent:true,opacity:.2}));nodeGroup.add(lines);
+  const satellites=new THREE.Group();world.add(satellites);
+  const satelliteGeo=new THREE.DodecahedronGeometry(.22,1);
+  for(let i=0;i<7;i++){
+   const mat=new THREE.MeshPhysicalMaterial({color:nodeColors[i%nodeColors.length],metalness:.35,roughness:.16,clearcoat:1,emissive:nodeColors[i%nodeColors.length],emissiveIntensity:.08});
+   const s=new THREE.Mesh(satelliteGeo,mat);
+   const a=i/7*Math.PI*2;s.position.set(Math.cos(a)*4.5,Math.sin(a*1.7)*2.6,Math.sin(a)*2.1);
+   s.scale.setScalar(i%3===0?1.1:.72);satellites.add(s);
+  }
+  const starCount=950,starPositions=new Float32Array(starCount*3),starColors=new Float32Array(starCount*3);
+  const c1=new THREE.Color(0xb6a5ed),c2=new THREE.Color(0xf1b5ca);
+  for(let i=0;i<starCount;i++){const r=5+Math.random()*12,a=Math.random()*Math.PI*2,z=(Math.random()-.5)*12;starPositions[i*3]=Math.cos(a)*r;starPositions[i*3+1]=Math.sin(a)*r;starPositions[i*3+2]=z;const c=c1.clone().lerp(c2,Math.random());starColors.set([c.r,c.g,c.b],i*3);}
+  const starsGeo=new THREE.BufferGeometry();starsGeo.setAttribute('position',new THREE.BufferAttribute(starPositions,3));starsGeo.setAttribute('color',new THREE.BufferAttribute(starColors,3));
+  const stars=new THREE.Points(starsGeo,new THREE.PointsMaterial({size:.035,vertexColors:true,transparent:true,opacity:.72,sizeAttenuation:true}));scene.add(stars);
+  const pointer={x:0,y:0,tx:0,ty:0};
+  host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();pointer.tx=((e.clientX-r.left)/r.width-.5)*.7;pointer.ty=((e.clientY-r.top)/r.height-.5)*.45;},{passive:true});
+  host.addEventListener('pointerleave',()=>{pointer.tx=0;pointer.ty=0;},{passive:true});
+  let width=1,height=1;
+  const resize=()=>{const r=host.getBoundingClientRect();width=Math.max(1,r.width);height=Math.max(1,r.height);renderer.setSize(width,height,false);camera.aspect=width/height;camera.position.z=width<560?14.2:12;camera.updateProjectionMatrix();};
+  const ro=new ResizeObserver(resize);ro.observe(host);resize();
+  const clock=new THREE.Clock();
+  let raf=0;
+  const render=()=>{raf=requestAnimationFrame(render);const t=clock.getElapsedTime();pointer.x+=(pointer.tx-pointer.x)*.035;pointer.y+=(pointer.ty-pointer.y)*.035;core.rotation.y=t*.105+pointer.x;core.rotation.x=Math.sin(t*.22)*.12+pointer.y;satellites.rotation.y=-t*.075;satellites.rotation.x=Math.sin(t*.16)*.08;stars.rotation.z=t*.003;orbit1.rotation.z+=.0009;orbit2.rotation.y+=.00065;inner.rotation.y=-t*.18;crystal.rotation.y=t*.045;renderer.render(scene,camera);};
+  render();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);}else render();});
+ }catch(error){console.error('MCI 3D scene failed to load:',error);host.classList.add('scene-fallback');}
+})();
+</script>
+</body></html>
