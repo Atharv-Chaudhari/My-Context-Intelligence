@@ -17,3 +17,44 @@
 .tree-row{user-select:none}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #8064f4;outline-offset:2px}
 @media(max-width:1050px){.inspector{display:flex;position:fixed;z-index:25;right:0;top:0;bottom:0;width:min(420px,92vw);box-shadow:-12px 0 35px #121a3026;transform:translateX(105%);transition:transform .2s}.inspector.open{transform:translateX(0)}}
+
+/* MCI workspace: balanced resizable panels and persistent collapse controls */
+.panel-toggle{display:inline-grid;place-items:center;flex:none;width:31px;height:31px;border:1px solid #dfe2ef;border-radius:7px;background:#fff;color:#34405c;font-size:17px;line-height:1}
+.panel-toggle:hover{background:#efedff;color:#4b2bd4}
+.top-actions .panel-toggle{margin-right:4px}
+.folder-panel-head .panel-toggle,.inspector-top .panel-toggle{margin-left:auto}
+.workspace-grid{grid-template-columns:clamp(205px,19vw,270px) minmax(0,1fr) clamp(280px,27vw,370px)}
+.app.sidebar-hidden{grid-template-columns:0 minmax(0,1fr)}
+.app.sidebar-hidden>.sidebar{display:none}
+.app.tree-hidden .workspace-grid{grid-template-columns:0 minmax(0,1fr) clamp(280px,27vw,370px)}
+.app.tree-hidden .folder-panel{display:none}
+.app.preview-hidden .workspace-grid{grid-template-columns:clamp(205px,19vw,270px) minmax(0,1fr) 0}
+.app.preview-hidden .inspector{display:none}
+.app.tree-hidden.preview-hidden .workspace-grid,.app.sidebar-hidden.preview-hidden .workspace-grid,.app.sidebar-hidden.tree-hidden.preview-hidden .workspace-grid{grid-template-columns:minmax(0,1fr)}
+.app.sidebar-hidden.tree-hidden .workspace-grid{grid-template-columns:minmax(0,1fr) clamp(280px,27vw,370px)}
+.tree-caret{border:0;background:transparent;color:#47536e;width:14px;height:26px;padding:0;cursor:pointer}
+.tree-caret:disabled{cursor:default}
+[data-theme=dark] .panel-toggle{background:#2a3047;color:#e7eaff;border-color:#434c68}
+[data-theme=dark] .tree-caret{color:#d4d9ee}
+[data-theme=dark] .tree-row .tree-label{color:#e5e8f3}
+[data-theme=dark] .browser-heading,[data-theme=dark] .file-table th,[data-theme=dark] .file-table td{background:#1d2232;color:#e8eaf5}
+[data-theme=dark] .file-table tbody tr:hover{background:#2c314a}
+[data-theme=dark] .file-table tbody tr.selected{background:#353052}
+[data-theme=dark] .inspector-body{background:#1d2232;color:#e8eaf5}
+[data-theme=dark] .inspector-actions button{background:#292f45;color:#e7eaff;border-color:#424a65}
+[data-theme=dark] .theme .toggle{background:#6b5bba}
+[data-theme=dark] .theme .toggle:after{left:18px}
+@media(max-width:1050px){
+ .workspace-grid,.app.tree-hidden .workspace-grid,.app.preview-hidden .workspace-grid{grid-template-columns:minmax(0,1fr)}
+ .folder-panel{display:none}
+ .inspector{display:flex;position:fixed;z-index:45;right:0;top:0;bottom:0;width:min(430px,94vw);box-shadow:-12px 0 35px #121a3026;transform:translateX(105%);transition:transform .2s}
+ .inspector.open{transform:translateX(0)}
+ .app.preview-hidden .inspector{display:none}
+}
+@media(max-width:720px){
+ .app.sidebar-hidden{grid-template-columns:minmax(0,1fr)}
+ .app.sidebar-hidden>.sidebar{display:none}
+ .workspace-grid,.app.tree-hidden .workspace-grid,.app.preview-hidden .workspace-grid{grid-template-columns:minmax(0,1fr)}
+ .top-actions .panel-toggle{width:28px;height:30px}
+ .inspector{width:100vw}
+}
