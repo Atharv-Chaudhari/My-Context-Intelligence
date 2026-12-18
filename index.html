@@ -63,30 +63,19 @@
       <p class="desc">Ideas, systems, experiments and discoveries — connected in one evolving workspace. Your context starts here.</p>
       <div class="actions">
         <a class="enter" id="enter" href="https://my-context-intelligence.envisio.workers.dev/">Enter workspace <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <span class="hint">Taking you there in <span id="count">6</span>s</span>
+        <span class="hint">Your workspace is ready when you are.</span>
       </div>
       <div class="progress-wrap"><div class="progress-label">Preparing your environment</div><div class="track"><div class="bar"></div></div></div>
     </section>
     <footer class="footer">Personal knowledge infrastructure <b>·</b> Think deeply. Connect everything.</footer>
   </main>
   <script>
-    (() => {
-      const destination = new URL("https://my-context-intelligence.envisio.workers.dev/");
-      destination.search = window.location.search;
-      destination.hash = window.location.hash;
-      const enter = document.getElementById("enter");
-      enter.href = destination.href;
-      let remaining = 6;
-      const counter = document.getElementById("count");
-      const timer = window.setInterval(() => {
-        remaining -= 1;
-        counter.textContent = String(Math.max(remaining, 0));
-        if (remaining <= 0) {
-          window.clearInterval(timer);
-          window.location.replace(destination.href);
-        }
-      }, 1000);
-    })();
-  </script>
+    // Deliberately no automatic redirect: let the welcome animation finish
+    // and keep this landing page visible until the visitor chooses to enter.
+    const destination = new URL("https://my-context-intelligence.envisio.workers.dev/");
+    destination.search = window.location.search;
+    destination.hash = window.location.hash;
+    document.getElementById("enter").href = destination.href;
+  </script>t>
 </body>
 </html>
