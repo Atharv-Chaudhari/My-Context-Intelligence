@@ -42,7 +42,7 @@ function decodeBase64(value) {
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
-function dataUrlBytes(value) {
+function bytesToBase64(bytes) {\n  let binary = "";\n  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));\n  return btoa(binary);\n}\nfunction dataUrlBytes(value) {
   const match = /^data:([^;,]+)?;base64,([\\s\\S]*)$/.exec(value || "");
   if (!match) throw Object.assign(new Error("Invalid file data URL"), { status: 400 });
   const binary = atob(match[2]);
@@ -160,7 +160,7 @@ export default {
           delete item.blob;
           if (item.kind === "file" && input.fileData) {
             const file = dataUrlBytes(input.fileData);
-            const blobSha = await createBlob(env, btoa(String.fromCharCode(...file.bytes)), "base64");
+            const blobSha = await createBlob(env, bytesToBase64(file.bytes), "base64");
             item.blobSha = blobSha;
             item.mime = file.mime;
           } else if (item.kind === "file" && oldById.has(item.id)) {
