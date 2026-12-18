@@ -21,6 +21,7 @@ async function readManifest(env) {
   return {sha:file.sha,items:Array.isArray(manifest.items)?manifest.items:[],revision:manifest.revision||null};
 }
 function bytesToB64(bytes){let out="";for(let i=0;i<bytes.length;i+=0x8000)out+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(out)}
+async function readBlob(env,path){const file=await readFile(env,path);if(!file)return null;return Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))}
 async function writeFiles(env,changes,expectedRevision) {
   const branch=env.GITHUB_BRANCH||"main";
   const ref=await gh(env,repo(env)+"/git/ref/heads/"+branch);
@@ -63,6 +64,13 @@ export default {
     const incoming=Array.isArray(body.items)?body.items:[];const map=new Map(m.items.map(x=>[x.id,x]));for(const x of incoming)map.set(x.id,x);
     const revision=await writeFiles(env,{[MANIFEST]:JSON.stringify({version:1,updatedAt:new Date().toISOString(),items:[...map.values()]},null,2)},ref.object.sha);
     return json({revision});
+   }
+   const fileMatch=url.pathname.match(/^\\/api\\/files\\/([^/]+)$/);
+   if(fileMatch&&request.method==="GET"){
+    const m=await readManifest(env);const item=m.items.find(x=>x.id===decodeURIComponent(fileMatch[1]));
+    if(!item||!item.blobPath)return json({error:"File not found"},404);
+    const bytes=await readBlob(env,item.blobPath);if(!bytes)return json({error:"File content missing"},404);
+    return new Response(bytes,{headers:{"content-type":item.mime||"application/octet-stream","cache-control":"no-store","access-control-allow-origin":"*"}});
    }
    const itemMatch=url.pathname.match(/^\/api\/workspace\/items\/([^/]+)$/);
    if(itemMatch){
