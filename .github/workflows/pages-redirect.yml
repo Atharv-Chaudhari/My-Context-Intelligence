@@ -26,6 +26,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Fetch the branch ref instead of github.sha. This avoids SHA-256
+          # object-ID fetch issues in checkout's default ref resolution.
+          ref: refs/heads/main
+          fetch-depth: 1
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
