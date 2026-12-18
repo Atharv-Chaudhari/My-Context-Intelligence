@@ -3,74 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f8fc">
+  <meta name="theme-color" content="#f7f9ff">
   <meta name="description" content="My Context Intelligence — a personal space for connected thinking, notes and experiments.">
-  <link rel="canonical" href="https://my-context-intelligence.envisio.workers.dev/">
   <title>Welcome · My Context Intelligence</title>
   <style>
-    :root{color-scheme:light;--ink:#18233b;--muted:#78839a;--blue:#647de8;--lav:#a59af4;--line:rgba(94,112,165,.14)}
+    :root{color-scheme:light;--ink:#24304b;--muted:#78859d;--blue:#748be8;--violet:#a69ae9}
     *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
-    body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 5%,rgba(190,205,255,.55),transparent 42%),radial-gradient(ellipse at 5% 90%,rgba(207,235,244,.7),transparent 36%),radial-gradient(ellipse at 95% 75%,rgba(232,222,255,.7),transparent 35%),#f7f8fc}
-    .ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-    .orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
-    .orb.one{width:330px;height:330px;left:-130px;top:15%;background:linear-gradient(145deg,rgba(173,205,255,.5),rgba(214,222,255,.05))}
-    .orb.two{width:420px;height:420px;right:-180px;bottom:-12%;background:linear-gradient(145deg,rgba(224,205,255,.55),rgba(190,229,241,.08));animation-delay:-7s}
-    .orb.three{width:190px;height:190px;right:18%;top:-100px;background:rgba(255,255,255,.75);filter:blur(20px);animation-delay:-3s}
-    .scene{position:relative;min-height:100svh;display:grid;place-items:center;padding:100px 24px 90px}
-    .top{position:absolute;top:28px;left:clamp(22px,5vw,76px);right:clamp(22px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:16px;animation:fadeDown .9s both}
-    .brand{display:flex;align-items:center;gap:11px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#43516e}
-    .brandmark{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(106,126,190,.2);border-radius:13px;background:rgba(255,255,255,.72);box-shadow:0 7px 22px rgba(76,99,155,.09);color:#6379d9;font-size:11px;letter-spacing:-.05em}
-    .status{display:flex;align-items:center;gap:8px;color:#7e8aa2;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
-    .pulse{width:7px;height:7px;border-radius:50%;background:#65bd9b;box-shadow:0 0 0 4px rgba(101,189,155,.13);animation:pulse 2s infinite}
-    .panel{position:relative;width:min(900px,100%);padding:clamp(30px,6vw,68px) clamp(22px,6vw,70px);border:1px solid rgba(255,255,255,.88);border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.56));box-shadow:0 28px 90px rgba(78,96,145,.13),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(20px);text-align:center;overflow:hidden;animation:arrive 1.1s cubic-bezier(.2,.75,.2,1) both}
-    .panel:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.65) 48%,transparent 70%);transform:translateX(-110%);animation:shine 2.1s .5s ease-out both;pointer-events:none}
-    .watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);font-size:clamp(76px,17vw,190px);font-weight:900;letter-spacing:-.09em;color:rgba(104,124,184,.045);white-space:nowrap;pointer-events:none;user-select:none}
-    .content{position:relative;z-index:1}
-    .symbol{width:86px;height:86px;margin:0 auto 25px;position:relative;display:grid;place-items:center;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(226,233,255,.78));border:1px solid rgba(119,139,204,.2);box-shadow:0 13px 35px rgba(99,119,189,.15),inset 0 1px 0 white;animation:levitate 5s ease-in-out infinite}
-    .symbol:before,.symbol:after{content:"";position:absolute;border:1px solid rgba(113,133,207,.27);border-radius:50%;inset:-10px;animation:spin 16s linear infinite}
-    .symbol:after{inset:-17px;border-style:dashed;border-color:rgba(161,147,224,.24);animation:spinBack 25s linear infinite}
-    .symbol span{font-size:31px;font-weight:800;letter-spacing:-.12em;color:#7083d7;text-shadow:0 4px 18px rgba(112,131,215,.2)}
-    .eyebrow{margin:0 0 16px;color:#7887bd;font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
-    h1{margin:0;font-size:clamp(38px,7vw,72px);line-height:1.02;letter-spacing:-.065em;font-weight:760;color:#202c47}
-    h1 span{display:block;margin-top:7px;background:linear-gradient(100deg,#637bd6,#8d83d9 58%,#79a9c5);background-clip:text;-webkit-background-clip:text;color:transparent}
-    .desc{max-width:560px;margin:22px auto 0;color:#7b879d;font-size:clamp(14px,1.6vw,16px);line-height:1.85}
-    .actions{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:32px}
-    .enter{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 24px;border-radius:999px;background:linear-gradient(105deg,#7188e4,#8e8cde);color:white;text-decoration:none;font-size:13px;font-weight:750;box-shadow:0 10px 28px rgba(108,126,211,.27);transition:transform .2s,box-shadow .2s}
-    .enter:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(108,126,211,.35)}
-    .enter svg{width:16px;height:16px}
-    .hint{font-size:12px;color:#8994a8}
-    .timer{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:28px;color:#929caf;font-size:11px}
-    .timer strong{min-width:22px;color:#6579c8;font-variant-numeric:tabular-nums;font-size:12px}
-    .progress{width:min(230px,65%);height:3px;margin:12px auto 0;border-radius:9px;background:rgba(111,130,190,.13);overflow:hidden}
-    .progress span{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#8bc9d8,#8b8be0);animation:progress 30s linear forwards}
-    .footer{position:absolute;bottom:25px;left:20px;right:20px;text-align:center;color:#9ba5b7;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-    .footer b{color:#7c8fc9;font-weight:650}
-    @keyframes arrive{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-    @keyframes fadeDown{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes shine{0%{transform:translateX(-110%)}65%,100%{transform:translateX(110%)}}
-    @keyframes levitate{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
-    @keyframes spin{to{transform:rotate(360deg)}}@keyframes spinBack{to{transform:rotate(-360deg)}}
-    @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(101,189,155,.04)}}
-    @keyframes drift{to{transform:translate(32px,-22px) scale(1.08)}}
-    @keyframes progress{to{width:100%}}
-    @media(max-width:560px){.scene{padding:88px 16px 74px}.top{top:18px}.brand{font-size:9px;letter-spacing:.1em}.brandmark{width:33px;height:33px}.status{font-size:8px}.panel{border-radius:25px;padding:42px 20px}.symbol{width:72px;height:72px}.desc{max-width:330px}.footer{font-size:8px;line-height:1.6}}
+    html,body{margin:0;width:100%;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+    body{min-height:100vh;min-height:100svh;overflow-x:hidden;background:#f7f9ff}
+    .backdrop{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(135deg,#fbfcff 0%,#f2f5ff 48%,#fbf8ff 100%)}
+    .backdrop:before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg at 50% 50%,rgba(172,197,255,.24),rgba(255,255,255,.12),rgba(214,197,255,.27),rgba(185,231,239,.2),rgba(172,197,255,.24));filter:blur(55px);animation:aurora 26s linear infinite}
+    .glow{position:absolute;width:min(55vw,700px);aspect-ratio:1;border-radius:50%;filter:blur(65px);opacity:.55;animation:floatGlow 17s ease-in-out infinite alternate}
+    .glow.a{left:-18%;top:-28%;background:rgba(172,203,255,.6)}
+    .glow.b{right:-20%;bottom:-35%;background:rgba(218,196,255,.65);animation-delay:-8s}
+    .glow.c{width:min(30vw,360px);left:42%;top:56%;background:rgba(186,230,239,.55);animation-delay:-4s}
+    .mesh{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(126,147,197,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(126,147,197,.12) 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%)}
+    .page{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(20px,3vw,42px) clamp(22px,5vw,76px) 22px}
+    .top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;animation:slideDown .9s both}
+    .brand{display:flex;align-items:center;gap:12px;color:#53617e;font-size:12px;font-weight:760;letter-spacing:.15em;text-transform:uppercase}
+    .brandmark{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(112,135,198,.2);border-radius:14px;background:rgba(255,255,255,.75);box-shadow:0 8px 25px rgba(87,108,162,.1);color:#7085d8;font-size:11px;letter-spacing:-.06em}
+    .status{display:flex;align-items:center;gap:9px;color:#8792a8;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:#6ec3a2;box-shadow:0 0 0 5px rgba(110,195,162,.13);animation:breathe 2s ease-in-out infinite}
+    .hero{flex:1;width:100%;min-height:570px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);align-items:center;gap:clamp(24px,5vw,80px);max-width:1500px;margin:0 auto;padding:clamp(34px,5vh,68px) 0}
+    .copy{position:relative;z-index:2;padding-left:clamp(0px,3vw,44px);animation:revealLeft 1.15s cubic-bezier(.2,.75,.2,1) both}
+    .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 25px;color:#7e8fc9;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,#8e9ee0,transparent)}
+    h1{max-width:850px;margin:0;color:#27334e;font-size:clamp(48px,7.4vw,112px);line-height:.98;letter-spacing:-.075em;font-weight:760}
+    h1 .line{display:block;white-space:normal}
+    h1 .accent{display:block;margin-top:.12em;background:linear-gradient(100deg,#7189df 0%,#9990dc 53%,#77aebf 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .desc{max-width:600px;margin:clamp(22px,3vh,34px) 0 0;color:#7d899f;font-size:clamp(15px,1.45vw,19px);line-height:1.85}
+    .actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(28px,4vh,44px)}
+    .enter{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:16px 25px;border-radius:999px;background:linear-gradient(105deg,#7189e3,#9990df);color:white;text-decoration:none;font-size:13px;font-weight:760;box-shadow:0 12px 32px rgba(112,132,218,.26);transition:transform .25s ease,box-shadow .25s ease}
+    .enter:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(112,132,218,.34)}
+    .enter svg{width:17px;height:17px;transition:transform .25s}.enter:hover svg{transform:translateX(4px)}
+    .hint{color:#929db0;font-size:12px}
+    .countdown{display:flex;align-items:center;gap:9px;margin-top:25px;color:#98a2b4;font-size:11px}
+    .countdown strong{color:#778bd2;font-size:12px;font-variant-numeric:tabular-nums}
+    .meter{width:min(260px,55vw);height:3px;margin-top:12px;border-radius:9px;background:rgba(115,136,194,.15);overflow:hidden}
+    .meter span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#91cbd5,#8e91df);animation:fill 30s linear forwards}
+    .visual{position:relative;display:grid;place-items:center;min-height:min(65vh,650px);animation:revealRight 1.25s .12s cubic-bezier(.2,.75,.2,1) both}
+    .halo{position:absolute;width:min(45vw,560px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(125,149,207,.18);animation:rotate 42s linear infinite}
+    .halo:before,.halo:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(148,150,215,.2);inset:9%}
+    .halo:after{inset:19%;border-style:dashed;border-color:rgba(130,176,196,.28);animation:rotateReverse 30s linear infinite}
+    .halo .satellite{position:absolute;width:11px;height:11px;border-radius:50%;background:#9a9ce4;box-shadow:0 0 20px rgba(126,143,224,.5);top:13%;left:23%}
+    .halo .satellite.two{width:8px;height:8px;top:auto;left:auto;right:12%;bottom:27%;background:#8ec6cf}
+    .emblem{position:relative;width:clamp(180px,24vw,330px);aspect-ratio:1;display:grid;place-items:center;border-radius:34% 66% 58% 42% / 43% 42% 58% 57%;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(222,231,255,.72) 48%,rgba(239,230,255,.8));border:1px solid rgba(255,255,255,.95);box-shadow:0 35px 95px rgba(109,128,190,.18),inset 0 2px 8px white;animation:morph 13s ease-in-out infinite,float 6s ease-in-out infinite}
+    .emblem:before{content:"";position:absolute;inset:13%;border-radius:inherit;border:1px solid rgba(122,146,205,.22);box-shadow:inset 0 0 50px rgba(145,165,226,.12)}
+    .emblem:after{content:"";position:absolute;inset:-12%;border:1px solid rgba(148,157,218,.18);border-radius:50%;animation:rotateReverse 24s linear infinite}
+    .emblem span{font-size:clamp(45px,7vw,82px);font-weight:850;letter-spacing:-.12em;color:#8293d9;text-shadow:0 8px 35px rgba(110,132,212,.2)}
+    .spark{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.45),0 0 25px rgba(131,151,224,.5);animation:twinkle 3s ease-in-out infinite}
+    .spark.s1{top:18%;right:19%}.spark.s2{bottom:19%;left:15%;animation-delay:-1.2s}.spark.s3{top:45%;left:8%;width:6px;height:6px;animation-delay:-2s}
+    .footer{display:flex;justify-content:space-between;align-items:center;gap:15px;color:#a0aabc;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+    .footer b{color:#8797d0;font-weight:650}
+    @keyframes aurora{to{transform:rotate(360deg)}}@keyframes floatGlow{to{transform:translate(5vw,4vh) scale(1.12)}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes revealLeft{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes revealRight{from{opacity:0;transform:translateX(28px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
+    @keyframes rotate{to{transform:rotate(360deg)}}@keyframes rotateReverse{to{transform:rotate(-360deg)}}
+    @keyframes morph{0%,100%{border-radius:34% 66% 58% 42% / 43% 42% 58% 57%}50%{border-radius:57% 43% 39% 61% / 48% 60% 40% 52%}}
+    @keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+    @keyframes breathe{50%{box-shadow:0 0 0 8px rgba(110,195,162,.04)}}
+    @keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+    @keyframes fill{to{width:100%}}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:5px;text-align:center;padding:55px 0 35px}.copy{padding:0}.eyebrow{justify-content:center}.eyebrow:before{display:none}h1{margin-inline:auto}.desc{margin-inline:auto}.actions,.countdown{justify-content:center}.meter{margin-inline:auto}.visual{min-height:300px;grid-row:1}.halo{width:min(70vw,380px)}.emblem{width:clamp(150px,32vw,230px)}.emblem span{font-size:55px}}
+    @media(max-width:560px){.page{padding:17px 20px 18px}.brand{font-size:9px;letter-spacing:.1em}.brandmark{width:34px;height:34px}.status{font-size:8px;letter-spacing:.08em}.hero{min-height:0;padding:36px 0 32px;gap:0}.visual{min-height:220px}.halo{width:210px}.emblem{width:135px}.emblem span{font-size:42px}.eyebrow{font-size:9px;margin-bottom:17px}h1{font-size:clamp(42px,12vw,60px)}.desc{font-size:14px;line-height:1.7}.actions{gap:13px}.enter{padding:14px 20px}.hint{width:100%}.footer{justify-content:center;text-align:center;font-size:8px}.footer span:last-child{display:none}}
+    @media(max-height:720px) and (min-width:851px){.hero{min-height:0;padding:22px 0}.visual{min-height:420px}.emblem{width:min(22vw,260px)}h1{font-size:clamp(48px,6vw,82px)}.desc{margin-top:16px}.actions{margin-top:22px}.countdown{margin-top:15px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
-  <main class="scene">
+  <div class="backdrop" aria-hidden="true"><div class="glow a"></div><div class="glow b"></div><div class="glow c"></div><div class="mesh"></div></div>
+  <main class="page">
     <header class="top">
       <div class="brand"><div class="brandmark">MCI</div><span>My Context Intelligence</span></div>
-      <div class="status"><span class="pulse"></span>Ready to explore</div>
+      <div class="status"><span class="dot"></span>Ready to explore</div>
     </header>
-    <section class="panel" aria-labelledby="welcome-title">
-      <div class="watermark" aria-hidden="true">WELCOME</div>
-      <div class="content">
-        <div class="symbol" aria-hidden="true"><span>MCI</span></div>
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="copy">
         <p class="eyebrow">Your personal knowledge space</p>
-        <h1 id="welcome-title">A warm welcome<span>to your world of ideas.</span></h1>
+        <h1 id="welcome-title"><span class="line">A warm welcome</span><span class="accent">to your world of ideas.</span></h1>
         <p class="desc">A place to collect what you learn, explore what you imagine, and connect the ideas that move you forward. Your knowledge universe is ready.</p>
         <div class="actions">
           <a class="enter" id="enter" href="https://my-context-intelligence.envisio.workers.dev/">Enter your workspace
@@ -78,11 +89,16 @@
           </a>
           <span class="hint">Or relax — we'll take you there shortly.</span>
         </div>
-        <div class="timer">Continuing automatically in <strong id="seconds">30</strong> seconds</div>
-        <div class="progress" aria-hidden="true"><span></span></div>
+        <div class="countdown">Continuing automatically in <strong id="seconds">30</strong> seconds</div>
+        <div class="meter" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="halo"><i class="satellite"></i><i class="satellite two"></i></div>
+        <div class="emblem"><span>MCI</span></div>
+        <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
       </div>
     </section>
-    <footer class="footer">Curiosity · Connection · Continuous discovery</footer>
+    <footer class="footer"><span>Curiosity · Connection · Continuous discovery</span><span>Personal knowledge infrastructure <b>·</b> MCI</span></footer>
   </main>
   <script>
     (() => {
