@@ -198,7 +198,7 @@ export default {
           delete item.blob;
           if (body.fileData) {
             const file = dataUrlBytes(body.fileData);
-            item.blobSha = await createBlob(env, btoa(String.fromCharCode(...file.bytes)), "base64");
+            item.blobSha = await createBlob(env, bytesToBase64(file.bytes), "base64");
             item.mime = file.mime;
           } else if (item.kind === "file" && current && current.blobSha) {
             item.blobSha = current.blobSha;
